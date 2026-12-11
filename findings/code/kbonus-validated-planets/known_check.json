@@ -1,0 +1,198 @@
+{
+ "date_utc": "2026-12-11T11:41Z",
+ "radius_arcsec": 30.0,
+ "exofop_rows": {
+  "toi": 8183,
+  "ctoi": 5139
+ },
+ "hosts": [
+  {
+   "id": "Gaia DR3 2127186564572468352",
+   "kic": 8745833,
+   "ra_deg": 288.65463567008493,
+   "dec_deg": 44.929889695658105,
+   "nasa_ps": [],
+   "nasa_koi_cumulative": [],
+   "nasa_koi_cumulative_kepid": [],
+   "nasa_dr25_tce_kepid": 0,
+   "nasa_toi": [],
+   "exofop_toi": [],
+   "exofop_ctoi": [],
+   "simbad": [
+    "UCAC4 675-070742 (*, 11.2\")"
+   ],
+   "g_mag": 14.184066,
+   "parallax_mas": 0.9097677408333125,
+   "ruwe": 0.9963545
+  },
+  {
+   "id": "Gaia DR3 2127169041106093184",
+   "kic": 8878385,
+   "ra_deg": 289.0992132029879,
+   "dec_deg": 45.12810072294894,
+   "nasa_ps": [],
+   "nasa_koi_cumulative": [],
+   "nasa_koi_cumulative_kepid": [],
+   "nasa_dr25_tce_kepid": 0,
+   "nasa_toi": [],
+   "exofop_toi": [],
+   "exofop_ctoi": [],
+   "simbad": [
+    "UCAC4 676-069284 (*, 5.4\")"
+   ],
+   "g_mag": 15.522618,
+   "parallax_mas": 0.5329469618756013,
+   "ruwe": 1.0335879
+  },
+  {
+   "id": "Gaia DR3 2127936912539397632",
+   "kic": 10528996,
+   "ra_deg": 289.3229790799673,
+   "dec_deg": 47.76115704155028,
+   "nasa_ps": [],
+   "nasa_koi_cumulative": [],
+   "nasa_koi_cumulative_kepid": [],
+   "nasa_dr25_tce_kepid": 0,
+   "nasa_toi": [],
+   "exofop_toi": [],
+   "exofop_ctoi": [],
+   "simbad": [
+    "UCAC4 689-066595 (*, 7.2\")"
+   ],
+   "g_mag": 14.371283,
+   "parallax_mas": 0.9974657552711679,
+   "ruwe": 1.0471895
+  },
+  {
+   "id": "Gaia DR3 2077554781499350144",
+   "kic": 6699887,
+   "ra_deg": 294.14562164681126,
+   "dec_deg": 42.18796927610987,
+   "nasa_ps": [],
+   "nasa_koi_cumulative": [],
+   "nasa_koi_cumulative_kepid": [],
+   "nasa_dr25_tce_kepid": 0,
+   "nasa_toi": [],
+   "exofop_toi": [],
+   "exofop_ctoi": [],
+   "simbad": [
+    "UCAC4 661-077711 (*, 9.8\")"
+   ],
+   "g_mag": 16.219015,
+   "parallax_mas": 1.1640299827715,
+   "ruwe": 1.087092
+  },
+  {
+   "id": "Gaia DR3 2101047904706267264",
+   "kic": 4829494,
+   "ra_deg": 289.9383351726536,
+   "dec_deg": 39.90427927858044,
+   "nasa_ps": [],
+   "nasa_koi_cumulative": [],
+   "nasa_koi_cumulative_kepid": [],
+   "nasa_dr25_tce_kepid": 0,
+   "nasa_toi": [],
+   "exofop_toi": [],
+   "exofop_ctoi": [],
+   "simbad": [
+    "UCAC4 650-069292 (RG*, 13.5\")"
+   ],
+   "g_mag": 17.737946,
+   "parallax_mas": 0.26838743682598415,
+   "ruwe": 0.98885196
+  },
+  {
+   "id": "Gaia DR3 2104058096963805696",
+   "kic": 6267058,
+   "ra_deg": 284.688460890391,
+   "dec_deg": 41.661154047315854,
+   "nasa_ps": [],
+   "nasa_koi_cumulative": [],
+   "nasa_koi_cumulative_kepid": [],
+   "nasa_dr25_tce_kepid": 0,
+   "nasa_toi": [],
+   "exofop_toi": [],
+   "exofop_ctoi": [],
+   "simbad": [
+    "2MASS J18584608+4139340 (*, 11.5\")"
+   ],
+   "g_mag": 16.225904,
+   "parallax_mas": 0.7462728439114917,
+   "ruwe": 1.0299473
+  }
+ ],
+ "positive_controls": [
+  {
+   "id": "Kepler-10",
+   "kic": 11904151,
+   "ra_deg": 285.679422,
+   "dec_deg": 50.241306,
+   "nasa_ps": [
+    "Kepler-10 b",
+    "Kepler-10 c",
+    "Kepler-10 d"
+   ],
+   "nasa_koi_cumulative": [
+    "K00072.01 CONFIRMED",
+    "K00072.02 CONFIRMED"
+   ],
+   "nasa_koi_cumulative_kepid": [
+    "K00072.01",
+    "K00072.02"
+   ],
+   "nasa_dr25_tce_kepid": 2,
+   "nasa_toi": [
+    "5988.01",
+    "5988.02"
+   ],
+   "exofop_toi": [
+    "5988.01",
+    "5988.02"
+   ],
+   "exofop_ctoi": [],
+   "simbad": [
+    "Kepler-10e (Pl, 0.0\")",
+    "NAME KOI-72.X (Pl?, 0.0\")",
+    "Kepler-10d (Pl, 0.0\")",
+    "Kepler-10c (Pl, 0.0\")",
+    "Kepler-10b (Pl, 0.0\")",
+    "Kepler-10 (Em*, 0.0\")"
+   ]
+  },
+  {
+   "id": "TOI-700",
+   "kic": 0,
+   "ra_deg": 97.096787,
+   "dec_deg": -65.579336,
+   "nasa_ps": [
+    "TOI-700 b",
+    "TOI-700 c",
+    "TOI-700 d",
+    "TOI-700 e"
+   ],
+   "nasa_koi_cumulative": [],
+   "nasa_koi_cumulative_kepid": [],
+   "nasa_dr25_tce_kepid": 0,
+   "nasa_toi": [
+    "700.01",
+    "700.02",
+    "700.03",
+    "700.04"
+   ],
+   "exofop_toi": [
+    "700.01",
+    "700.02",
+    "700.03",
+    "700.04"
+   ],
+   "exofop_ctoi": [],
+   "simbad": [
+    "TOI-700c (Pl, 0.1\")",
+    "TOI-700d (Pl, 0.1\")",
+    "TOI-700e (Pl, 0.1\")",
+    "TOI-700b (Pl, 0.1\")",
+    "TOI-700 (PM*, 0.1\")"
+   ]
+  }
+ ]
+}
