@@ -1,6 +1,6 @@
-"""Skydex images for the ten KBonus planets: a mosaic of the six hosts and the ten folded transits.
+"""Skydex images for the ten KBonus planet candidates: a mosaic of the six hosts and the ten folded transits.
 
-folds.webp: 1080 x 1080, one panel per planet in catalog.csv order (six validated individually, then four through multiplicity). Grey dots
+folds.webp: 1080 x 1080, one panel per candidate in catalog.csv order (six with individual mean FPP below 1.5%, then four in multi-candidate systems). Grey dots
 are single cadences, white dots the 60 bins of folds.json with their errors. Each panel spans 1.45 depths below and
 0.55 above the out-of-transit level. hosts.webp: 512 x 512, the six hosts in catalog.csv order, three per row, each a
 Pan-STARRS1 gri cutout 60″ across, north up, east left, with ticks 12″ to 17″ from the host and its KIC number.
@@ -36,7 +36,7 @@ def raw_points(rows, data):
             w = 1 / err[oot] ** 2
             f_out = np.sum(flux[oot] * w) / np.sum(w)
             sel = use & (np.abs(ph) < 3 * d)
-            out[r["planet"]] = (ph[sel] * 24, (flux[sel] / f_out - 1) * 1e6)
+            out[r["candidate"]] = (ph[sel] * 24, (flux[sel] / f_out - 1) * 1e6)
     return out
 
 
@@ -59,7 +59,7 @@ def panel(draw, box, r, f, raw):
     for h, v in zip(hx, f["fold_ppm"]):
         a, b = X(h), Y(min(max(v, lo), hi))
         draw.ellipse([a - 3, b - 3, a + 3, b + 3], fill=(240, 240, 240))
-    name, per = r["planet"], f"{float(r['period_d']):.2f} d"
+    name, per = r["candidate"], f"{float(r['period_d']):.2f} d"
     f_name, f_dim = sky.font(19), sky.font(16)
     draw.text((x0, y0 + 4), name, font=f_name, fill=sky.INK)
     draw.text((x0 + draw.textlength(name, font=f_name) + 14, y0 + 7), per, font=f_dim, fill=sky.DIM)
@@ -72,7 +72,7 @@ def main():
     cache.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(open(HERE / "catalog.csv")))
-    folds = {p["planet"]: p for p in json.load(open(HERE / "folds.json"))["planets"]}
+    folds = {p["candidate"]: p for p in json.load(open(HERE / "folds.json"))["candidates"]}
     raw = raw_points(rows, cache)
     img = Image.new("RGB", (SIDE, SIDE), (0, 0, 0))
     draw = ImageDraw.Draw(img)
@@ -82,7 +82,7 @@ def main():
     for k, r in enumerate(rows):
         x0 = MARGIN + (k % COLS) * (w + GAP_X)
         y0 = MARGIN + (k // COLS) * (h + GAP_Y)
-        panel(draw, (x0, y0, x0 + w, y0 + h), r, folds[r["planet"]], raw[r["planet"]])
+        panel(draw, (x0, y0, x0 + w, y0 + h), r, folds[r["candidate"]], raw[r["candidate"]])
     sky.save(img, out / "folds.webp")
     hosts = list({r["kic"]: r for r in rows}.values())
     n, gap = 512, 4

@@ -89,7 +89,7 @@ def clear_of_others(time, planets, r):
 def main(data):
     data.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(open(HERE / "catalog.csv")))
-    out = {"source": "MAST HLSP kbonus-bkg v1.0, LIGHTCURVE_STITCHED, SAP_QUALITY == 0", "planets": []}
+    out = {"source": "MAST HLSP kbonus-bkg v1.0, LIGHTCURVE_STITCHED, SAP_QUALITY == 0", "candidates": []}
     for kic, planets in by_host(rows).items():
         time, q, flux, err, intr, column = host_series(kic, planets, data)
         for r in planets:
@@ -136,8 +136,8 @@ def main(data):
                 by.append(round(float((np.median(flux[sel][s]) / f_out - 1) * 1e6), 1))
                 be.append(round(float(1.2533 * sd_out / np.sqrt(s.sum()) * 1e6), 1))
             n_tr = len(np.unique(np.round((time[inn] - t0) / p)))
-            out["planets"].append({
-                "planet": r["planet"],
+            out["candidates"].append({
+                "candidate": r["candidate"],
                 "flux_column": column,
                 "quarters": int(np.unique(q).size),
                 "transits_observed": int(n_tr),
@@ -155,8 +155,8 @@ def main(data):
                 "bin_hours": round(float(2 * half / 60 * 24), 4),
             })
     json.dump(out, open(HERE / "folds.json", "w"), indent=1)
-    for p in out["planets"]:
-        print(f'{p["planet"]:22s} {p["flux_column"]:14s} Q{p["quarters"]:<3d} N{p["transits_observed"]:<4d} '
+    for p in out["candidates"]:
+        print(f'{p["candidate"]:22s} {p["flux_column"]:14s} Q{p["quarters"]:<3d} N{p["transits_observed"]:<4d} '
               f'{p["depth_ppm"]:8.1f} +/- {p["depth_err_ppm"]:.1f} ppm  halves {p["depth_first_half_ppm"]} '
               f'{p["depth_second_half_ppm"]} ({p["split_half_sigma"]} sigma)  control {p["control_sigma"]} sigma  '
               f'{p["depth_by_quarter_range_ppm"]}')

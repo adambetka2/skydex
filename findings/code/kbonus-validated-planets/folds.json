@@ -1,8 +1,8 @@
 {
  "source": "MAST HLSP kbonus-bkg v1.0, LIGHTCURVE_STITCHED, SAP_QUALITY == 0",
- "planets": [
+ "candidates": [
   {
-   "planet": "KIC 8745833 b",
+   "candidate": "KIC 8745833.01",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 7,
    "transits_observed": 124,
@@ -225,7 +225,7 @@
    "bin_hours": 0.2996
   },
   {
-   "planet": "KIC 8878385 b",
+   "candidate": "KIC 8878385.01",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 17,
    "transits_observed": 199,
@@ -452,7 +452,7 @@
    "bin_hours": 0.3999
   },
   {
-   "planet": "KIC 10528996 b",
+   "candidate": "KIC 10528996.01",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 17,
    "transits_observed": 150,
@@ -679,7 +679,7 @@
    "bin_hours": 0.4209
   },
   {
-   "planet": "KIC 10528996 c",
+   "candidate": "KIC 10528996.02",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 17,
    "transits_observed": 92,
@@ -906,7 +906,7 @@
    "bin_hours": 0.4974
   },
   {
-   "planet": "KIC 6699887 b",
+   "candidate": "KIC 6699887.01",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 17,
    "transits_observed": 85,
@@ -1133,7 +1133,7 @@
    "bin_hours": 0.3
   },
   {
-   "planet": "KIC 6699887 c",
+   "candidate": "KIC 6699887.02",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 17,
    "transits_observed": 27,
@@ -1360,7 +1360,7 @@
    "bin_hours": 0.5699
   },
   {
-   "planet": "KIC 4829494 b",
+   "candidate": "KIC 4829494.01",
    "flux_column": "SAP_FLUX",
    "quarters": 16,
    "transits_observed": 76,
@@ -1587,7 +1587,7 @@
    "bin_hours": 0.3998
   },
   {
-   "planet": "KIC 6267058 b",
+   "candidate": "KIC 6267058.01",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 13,
    "transits_observed": 78,
@@ -1814,7 +1814,7 @@
    "bin_hours": 0.2688
   },
   {
-   "planet": "KIC 6267058 c",
+   "candidate": "KIC 6267058.02",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 13,
    "transits_observed": 58,
@@ -2041,7 +2041,7 @@
    "bin_hours": 0.336
   },
   {
-   "planet": "KIC 6267058 d",
+   "candidate": "KIC 6267058.03",
    "flux_column": "PSF_FLAT_FLUX",
    "quarters": 13,
    "transits_observed": 35,
