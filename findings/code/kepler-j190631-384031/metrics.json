@@ -1,0 +1,28 @@
+{
+ "baseline_e_per_s": 48.77413959771925,
+ "peak_excess_e_per_s": 8160.2135070607455,
+ "peak_kp": 15.62523663222712,
+ "rise_10_to_90_d": 0.48431329415348046,
+ "decline_90_to_10_d": 26.85707230537514,
+ "plateau_fade_mag_per_d_days_2_to_25_5": 0.06933862672912831,
+ "final_drop_mag_day_26_to_28_5": 1.06348798286901,
+ "superhump_window_bkjd": [
+  1143.2875762376545,
+  1154.2875762376545
+ ],
+ "superhump_frequency_per_d": 18.255381384534612,
+ "superhump_period_min": 78.88084996240741,
+ "superhump_power": 0.15378782586450637,
+ "superhump_aliases_min": [
+  46.929967617547,
+  21.43023565713136
+ ],
+ "superhump_period_min_days_1_to_6_5": 78.91859097198073,
+ "superhump_period_min_days_6_5_to_12": 78.88713762369566,
+ "controls": {
+  "transient_before_outburst_max_power": 0.032269569182658345,
+  "transient_after_outburst_max_power": 0.038066481444729676,
+  "tyc_3120_527_1_power_near_superhump": 0.0029119218760949436,
+  "tyc_3120_527_1_max_power": 0.04358985710975658
+ }
+}

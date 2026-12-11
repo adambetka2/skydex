@@ -1,0 +1,95 @@
+{
+ "date_utc": "2026-12-11T00:30:28+00:00",
+ "position_icrs_deg": [
+  286.6322727523794,
+  38.675473574591045
+ ],
+ "checks": [
+  {
+   "source": "SIMBAD",
+   "status": "ok",
+   "radius_arcsec": 60,
+   "rows": [
+    [
+     "TYC 3120-527-1",
+     "HB*",
+     9.92
+    ],
+    [
+     "2MASS J19063520+3840202",
+     "*",
+     42.14
+    ]
+   ]
+  },
+  {
+   "source": "VSX (VizieR B/vsx)",
+   "status": "ok",
+   "radius_arcsec": 120,
+   "rows": [
+    [
+     "30.22",
+     "Gaia DR3 2099993305556668672",
+     "S"
+    ],
+    [
+     "50.33",
+     "Gaia DR3 2099993060738959744",
+     "DSCT|GDOR|SXPHE"
+    ]
+   ]
+  },
+  {
+   "source": "VizieR catalogues",
+   "status": "ok",
+   "radius_arcsec": 5,
+   "rows": {
+    "B/cb/cbdata": [],
+    "V/123A/cv": [],
+    "I/358/vclassre": [],
+    "J/MNRAS/508/3877/maincat": [],
+    "V/162/dr11cvl": [],
+    "I/355/gaiadr3": [
+     [
+      "4.211"
+     ]
+    ]
+   },
+   "names": {
+    "B/cb/cbdata": "Ritter & Kolb CV catalogue",
+    "V/123A/cv": "Downes et al. CV catalogue",
+    "I/358/vclassre": "Gaia DR3 variability classification",
+    "J/MNRAS/508/3877/maincat": "Gentile Fusillo et al. 2021 Gaia EDR3 white dwarfs",
+    "V/162/dr11cvl": "LAMOST DR11 CV list",
+    "I/355/gaiadr3": "Gaia DR3"
+   },
+   "control_v585_lyr_rows": {
+    "B/cb/cbdata": 1,
+    "V/123A/cv": 1,
+    "B/vsx/vsx": 1
+   }
+  },
+  {
+   "source": "OpenAlex",
+   "status": "ok",
+   "works": {
+    "KIC 3529597": 0,
+    "KIC 3529599": 0,
+    "TYC 3120-527-1": 0,
+    "KIC 8462852": 423
+   },
+   "control": "KIC 8462852"
+  },
+  {
+   "source": "arXiv",
+   "status": "ok",
+   "papers": {
+    "KIC 3529597": 0,
+    "KIC 3529599": 0,
+    "TYC 3120-527-1": 0,
+    "KIC 8462852": 55
+   },
+   "control": "KIC 8462852"
+  }
+ ]
+}

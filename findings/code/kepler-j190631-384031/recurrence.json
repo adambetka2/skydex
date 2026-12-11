@@ -1,0 +1,423 @@
+{
+ "quarters": {
+  "Q0": {
+   "cadences": 433,
+   "first_bkjd": 120.54,
+   "last_bkjd": 130.246
+  },
+  "Q1": {
+   "cadences": 1369,
+   "first_bkjd": 131.513,
+   "last_bkjd": 164.984
+  },
+  "Q2": {
+   "cadences": 3562,
+   "first_bkjd": 169.786,
+   "last_bkjd": 258.467
+  },
+  "Q3": {
+   "cadences": 2872,
+   "first_bkjd": 260.225,
+   "last_bkjd": 348.004
+  },
+  "Q4": {
+   "cadences": 3564,
+   "first_bkjd": 352.376,
+   "last_bkjd": 442.203
+  },
+  "Q5": {
+   "cadences": 3645,
+   "first_bkjd": 443.92,
+   "last_bkjd": 537.632
+  },
+  "Q6": {
+   "cadences": 3835,
+   "first_bkjd": 539.532,
+   "last_bkjd": 629.296
+  },
+  "Q7": {
+   "cadences": 3606,
+   "first_bkjd": 630.175,
+   "last_bkjd": 719.548
+  },
+  "Q8": {
+   "cadences": 2728,
+   "first_bkjd": 735.363,
+   "last_bkjd": 802.345
+  },
+  "Q9": {
+   "cadences": 3686,
+   "first_bkjd": 808.516,
+   "last_bkjd": 905.927
+  },
+  "Q10": {
+   "cadences": 3923,
+   "first_bkjd": 906.928,
+   "last_bkjd": 1000.269
+  },
+  "Q11": {
+   "cadences": 3636,
+   "first_bkjd": 1001.208,
+   "last_bkjd": 1098.325
+  },
+  "Q12": {
+   "cadences": 3022,
+   "first_bkjd": 1099.408,
+   "last_bkjd": 1182.022
+  },
+  "Q13": {
+   "cadences": 3315,
+   "first_bkjd": 1182.737,
+   "last_bkjd": 1273.057
+  },
+  "Q14": {
+   "cadences": 3892,
+   "first_bkjd": 1274.202,
+   "last_bkjd": 1371.322
+  },
+  "Q15": {
+   "cadences": 3934,
+   "first_bkjd": 1373.488,
+   "last_bkjd": 1471.136
+  },
+  "Q16": {
+   "cadences": 3153,
+   "first_bkjd": 1472.117,
+   "last_bkjd": 1557.959
+  },
+  "Q17": {
+   "cadences": 1183,
+   "first_bkjd": 1559.226,
+   "last_bkjd": 1591.002
+  }
+ },
+ "cadences": 55358,
+ "cadence_days": 1131.2,
+ "span_days": 1470.2,
+ "quarter_day_bins": 5250,
+ "outburst_template_peak_e_per_s": 8279.2,
+ "detections": [
+  {
+   "epoch_bkjd": 1142.5,
+   "template": "empirical",
+   "amplitude_e_per_s": 8063.6,
+   "snr": 781.5,
+   "class": "outburst"
+  },
+  {
+   "epoch_bkjd": 1274.0,
+   "template": "medium",
+   "amplitude_e_per_s": 392.2,
+   "snr": 76.2,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 906.5,
+   "template": "short",
+   "amplitude_e_per_s": 422.1,
+   "snr": 58.3,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 539.5,
+   "template": "short",
+   "amplitude_e_per_s": 168.9,
+   "snr": 44.4,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 1183.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 228.8,
+   "snr": 39.0,
+   "class": "outburst window or decline"
+  },
+  {
+   "epoch_bkjd": 1472.5,
+   "template": "empirical",
+   "amplitude_e_per_s": 174.9,
+   "snr": 36.7,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 808.0,
+   "template": "short",
+   "amplitude_e_per_s": 163.2,
+   "snr": 36.3,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 443.5,
+   "template": "medium",
+   "amplitude_e_per_s": 115.7,
+   "snr": 34.2,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 259.5,
+   "template": "short",
+   "amplitude_e_per_s": 375.1,
+   "snr": 29.0,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 630.0,
+   "template": "short",
+   "amplitude_e_per_s": 259.0,
+   "snr": 28.8,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 1176.5,
+   "template": "medium",
+   "amplitude_e_per_s": 516.3,
+   "snr": 25.3,
+   "class": "outburst window or decline"
+  },
+  {
+   "epoch_bkjd": 1064.5,
+   "template": "empirical",
+   "amplitude_e_per_s": 117.6,
+   "snr": 20.1,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 131.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 156.2,
+   "snr": 17.7,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 188.5,
+   "template": "empirical",
+   "amplitude_e_per_s": 298.3,
+   "snr": 16.9,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 1343.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 127.0,
+   "snr": 14.9,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 400.0,
+   "template": "short",
+   "amplitude_e_per_s": 101.4,
+   "snr": 13.8,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 927.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 190.3,
+   "snr": 13.7,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 281.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 200.4,
+   "snr": 13.0,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 1216.0,
+   "template": "fast",
+   "amplitude_e_per_s": 160.4,
+   "snr": 12.4,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 1019.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 349.5,
+   "snr": 12.2,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 242.0,
+   "template": "medium",
+   "amplitude_e_per_s": 124.6,
+   "snr": 10.9,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 656.0,
+   "template": "medium",
+   "amplitude_e_per_s": 105.2,
+   "snr": 10.9,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 974.5,
+   "template": "empirical",
+   "amplitude_e_per_s": 173.3,
+   "snr": 10.5,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 1001.0,
+   "template": "short",
+   "amplitude_e_per_s": 139.8,
+   "snr": 10.4,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 1295.5,
+   "template": "empirical",
+   "amplitude_e_per_s": 314.1,
+   "snr": 10.1,
+   "class": "quarter edge or gap"
+  },
+  {
+   "epoch_bkjd": 1423.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 183.4,
+   "snr": 9.9,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 1390.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 531.8,
+   "snr": 9.6,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 603.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 136.7,
+   "snr": 8.8,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 1027.0,
+   "template": "medium",
+   "amplitude_e_per_s": 125.5,
+   "snr": 8.7,
+   "class": "baseline excursion"
+  },
+  {
+   "epoch_bkjd": 1099.0,
+   "template": "empirical",
+   "amplitude_e_per_s": 5360.2,
+   "snr": 8.3,
+   "class": "outburst window or decline"
+  },
+  {
+   "epoch_bkjd": 1409.0,
+   "template": "medium",
+   "amplitude_e_per_s": 183.0,
+   "snr": 8.1,
+   "class": "baseline excursion"
+  }
+ ],
+ "class_counts": {
+  "outburst": 1,
+  "outburst window or decline": 3,
+  "quarter edge or gap": 13,
+  "baseline excursion": 14
+ },
+ "largest_other_amplitude_e_per_s": 531.8,
+ "injections": [
+  {
+   "template": "fast",
+   "duration_d": 1,
+   "peak_e_per_s": 1000,
+   "recovered": 154,
+   "trials": 300,
+   "eligible_days": 1158.5
+  },
+  {
+   "template": "fast",
+   "duration_d": 1,
+   "peak_e_per_s": 2000,
+   "recovered": 159,
+   "trials": 300,
+   "eligible_days": 1158.5
+  },
+  {
+   "template": "fast",
+   "duration_d": 1,
+   "peak_e_per_s": 8000,
+   "recovered": 163,
+   "trials": 300,
+   "eligible_days": 1158.5
+  },
+  {
+   "template": "short",
+   "duration_d": 4,
+   "peak_e_per_s": 1000,
+   "recovered": 288,
+   "trials": 300,
+   "eligible_days": 1205.0
+  },
+  {
+   "template": "short",
+   "duration_d": 4,
+   "peak_e_per_s": 2000,
+   "recovered": 297,
+   "trials": 300,
+   "eligible_days": 1205.0
+  },
+  {
+   "template": "short",
+   "duration_d": 4,
+   "peak_e_per_s": 8000,
+   "recovered": 298,
+   "trials": 300,
+   "eligible_days": 1205.0
+  },
+  {
+   "template": "medium",
+   "duration_d": 12,
+   "peak_e_per_s": 1000,
+   "recovered": 298,
+   "trials": 300,
+   "eligible_days": 1195.0
+  },
+  {
+   "template": "medium",
+   "duration_d": 12,
+   "peak_e_per_s": 2000,
+   "recovered": 299,
+   "trials": 300,
+   "eligible_days": 1195.0
+  },
+  {
+   "template": "medium",
+   "duration_d": 12,
+   "peak_e_per_s": 8000,
+   "recovered": 299,
+   "trials": 300,
+   "eligible_days": 1195.0
+  },
+  {
+   "template": "empirical",
+   "duration_d": 35,
+   "peak_e_per_s": 1000,
+   "recovered": 291,
+   "trials": 300,
+   "eligible_days": 1173.0
+  },
+  {
+   "template": "empirical",
+   "duration_d": 35,
+   "peak_e_per_s": 2000,
+   "recovered": 296,
+   "trials": 300,
+   "eligible_days": 1173.0
+  },
+  {
+   "template": "empirical",
+   "duration_d": 35,
+   "peak_e_per_s": 8000,
+   "recovered": 300,
+   "trials": 300,
+   "eligible_days": 1173.0
+  }
+ ]
+}

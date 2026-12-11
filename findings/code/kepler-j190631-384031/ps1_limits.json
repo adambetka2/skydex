@@ -1,0 +1,123 @@
+{
+ "ra_deg": 286.6322727523794,
+ "dec_deg": 38.675473574591045,
+ "calibrator_catalogue_sha256": "1c272ac4da90e976810f152a45fdb6360db86384764ff26de4f56f6e13a188cc",
+ "cutout_pixel_sha256": {
+  "stack_g": "ee3d6352d91a10803f8c3b2bc6e94d5c5c09cc44021c9e3ae11c0947f8be5119",
+  "wt_g": "70a18f64e7e82a7335386d9a09cbc38eea84a42b26c88da3d7db25ea37045eea",
+  "stack_r": "d3d578a3ffffaebf20372f36394a368c3fa62668947d85851e1bdd6e24911175",
+  "wt_r": "99f8ed1e33723b858ee69a6bdf21717dd6d3a90fd594ab081ef4da3930d5782c",
+  "stack_i": "7ad6b4bae0f77221e081000e400df35520b86f470822074dce936998c4b3b928",
+  "wt_i": "c122ee8c6c3686aa23b09303b69503acf7cdc58af482500ccc1d2b803962075c",
+  "stack_z": "bd953d017a8729ae673d06ae4ef4bc64f90ddd2d03bf30575cf94914e0fe367f",
+  "wt_z": "5f11c289904e422d06e8eb154281d9b2442b35c0faecbf0acbadddf70a1729af",
+  "stack_y": "675296d9d4576596614f6faf99abc2734bde32e8b3339fbc93f6728a4299a5f0",
+  "wt_y": "35a9c840348d4a3a9332afc840b840a2039c86af363305963799f4695b4b52c7"
+ },
+ "limit": "max(flux, 0) + 5 max(sigma, control scatter) + model systematic + |control median|, AB",
+ "bands": {
+  "g": {
+   "exptime_s": 1195.0,
+   "calibrators": 6,
+   "zero_point": 32.612,
+   "zero_point_scatter_mag": 0.024,
+   "signed_flux_adu": 2214.0,
+   "formal_sigma_adu": 856.6,
+   "control_median_adu": -2748.9,
+   "control_scatter_adu": 4175.9,
+   "model_systematic_adu": 4871.3,
+   "limit_fixed_position_ab": 21.36,
+   "limit_2arcsec_region_ab": 21.22,
+   "injections_recovered": {
+    "19": "50/50",
+    "20": "50/50",
+    "21": "50/50",
+    "22": "7/50",
+    "23": "0/50"
+   }
+  },
+  "r": {
+   "exptime_s": 876.0,
+   "calibrators": 6,
+   "zero_point": 32.32,
+   "zero_point_scatter_mag": 0.034,
+   "signed_flux_adu": -979.7,
+   "formal_sigma_adu": 642.6,
+   "control_median_adu": -2926.9,
+   "control_scatter_adu": 4996.2,
+   "model_systematic_adu": 9021.7,
+   "limit_fixed_position_ab": 20.87,
+   "limit_2arcsec_region_ab": 20.66,
+   "injections_recovered": {
+    "19": "50/50",
+    "20": "50/50",
+    "21": "44/50",
+    "22": "0/50",
+    "23": "0/50"
+   }
+  },
+  "i": {
+   "exptime_s": 1200.0,
+   "calibrators": 5,
+   "zero_point": 32.63,
+   "zero_point_scatter_mag": 0.03,
+   "signed_flux_adu": 4509.9,
+   "formal_sigma_adu": 1184.5,
+   "control_median_adu": -2226.2,
+   "control_scatter_adu": 4815.4,
+   "model_systematic_adu": 13279.2,
+   "limit_fixed_position_ab": 20.99,
+   "limit_2arcsec_region_ab": 20.82,
+   "injections_recovered": {
+    "19": "50/50",
+    "20": "50/50",
+    "21": "50/50",
+    "22": "8/50",
+    "23": "0/50"
+   }
+  },
+  "z": {
+   "exptime_s": 690.0,
+   "calibrators": 4,
+   "zero_point": 32.004,
+   "zero_point_scatter_mag": 0.009,
+   "signed_flux_adu": 2200.6,
+   "formal_sigma_adu": 1353.0,
+   "control_median_adu": 273.5,
+   "control_scatter_adu": 4631.4,
+   "model_systematic_adu": 11667.6,
+   "limit_fixed_position_ab": 20.54,
+   "limit_2arcsec_region_ab": 20.44,
+   "injections_recovered": {
+    "19": "50/50",
+    "20": "50/50",
+    "21": "29/50",
+    "22": "0/50",
+    "23": "0/50"
+   }
+  },
+  "y": {
+   "exptime_s": 880.0,
+   "calibrators": 4,
+   "zero_point": 32.291,
+   "zero_point_scatter_mag": 0.059,
+   "signed_flux_adu": -6237.6,
+   "formal_sigma_adu": 3772.5,
+   "control_median_adu": -1492.2,
+   "control_scatter_adu": 12462.7,
+   "model_systematic_adu": 18270.8,
+   "limit_fixed_position_ab": 19.95,
+   "limit_2arcsec_region_ab": 19.75,
+   "injections_recovered": {
+    "19": "50/50",
+    "20": "41/50",
+    "21": "0/50",
+    "22": "0/50",
+    "23": "0/50"
+   }
+  }
+ },
+ "quiescent_kp_limit": 20.6,
+ "amplitude_mag_at_least": 4.67,
+ "amplitude_factor_at_least": 74.1
+}
