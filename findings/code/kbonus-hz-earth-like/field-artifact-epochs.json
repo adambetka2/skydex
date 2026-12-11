@@ -1,7 +1,7 @@
 {
  "description": "Field-wide artifact epochs of the KBonus PSF Flat lane: 3-hour mission bins in which more than five times the field's median share of sources dip by 3 sigma at once (median 2.1%; these reach 10-31%), merged where adjacent. Includes BKJD 200.3, 246.2 and 373.2 and the Q2 comb (BKJD 132-160, ~1.71 d).",
  "method": "Per 3-hour mission bin, the fraction of 19,809 KBonus PSF Flat light curves whose binned flux falls 3 sigma below its median; bins are listed where that fraction exceeds 3 times the field median (strong: 5 times).",
- "source": "KeplerX v3 systematics calibration on 19,809 KBonus PSF Flat light curves, 29 October 2026",
+ "source": "Field-study systematics calibration on 19,809 KBonus PSF Flat light curves, 29 October 2026",
  "windows_bkjd": [
   [
    120.5793,

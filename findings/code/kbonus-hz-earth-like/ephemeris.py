@@ -2,7 +2,7 @@
 
 Compares each signal's transit times over the Kepler baseline (BKJD 120-1591) with every Kepler KOI (cumulative table),
 every DR25 TCE, every eclipsing binary in the Kepler Eclipsing Binary Catalog (Kirk+ 2016; eclipses taken every half
-period, so primaries and secondaries both count), and every KeplerX v3 signal on another star within 300 arcsec
+period, so primaries and secondaries both count), and every field-study signal on another star within 300 arcsec
 (neighbours.csv). Two
 ephemerides match when their periods are in an integer ratio n <= 20, the drift |P_long - n P_short| summed over the
 long-period events stays inside the timing tolerance (half the summed durations), and at least 80% of the long-period
@@ -123,7 +123,7 @@ def scan(a, table, label, t0=None, trials=0, rng=None):
     return out, chance
 
 
-def v3_neighbours(ra, dec):
+def field_neighbours(ra, dec):
     s = pd.read_csv(HERE / "neighbours.csv")
     s = s[sep(ra, dec, s.ra_deg.to_numpy(), s.dec_deg.to_numpy()) < NEIGHBOUR_ARCSEC]
     return pd.DataFrame({"name": s.lane + " " + s.signal_id + " " + s.state + " MES " + s.mes.round(2).astype(str),
@@ -144,10 +144,10 @@ def main():
             f, c = scan(a, t, label, trials=200, rng=rng)
             found += f
             chance += np.array(c)
-        nb = v3_neighbours(a["ra"], a["dec"])
-        f, _ = scan(a, nb, "keplerx_v3_300as")
+        nb = field_neighbours(a["ra"], a["dec"])
+        f, _ = scan(a, nb, "field_study_300as")
         near = [m for m in found if m["sep_arcsec"] < NEIGHBOUR_ARCSEC] + f
-        res = {"boi": r["boi"], "v3_neighbour_signals": int(len(nb)), "matches_within_300as": near,
+        res = {"boi": r["boi"], "field_study_neighbour_signals": int(len(nb)), "matches_within_300as": near,
                "kepler_field_matches": len(found), "kepler_field_chance_mean": round(float(chance.mean()), 2),
                "kepler_field_chance_p_ge_observed": round(float((chance >= len(found)).mean()), 3),
                "kepler_field_matches_n_le_5": [m for m in found if m["n"] <= 5]}

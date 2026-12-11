@@ -12,7 +12,7 @@
  "signals": [
   {
    "boi": "BOI-2076270655003194240-1",
-   "v3_neighbour_signals": 854,
+   "field_study_neighbour_signals": 854,
    "matches_within_300as": [],
    "kepler_field_matches": 1,
    "kepler_field_chance_mean": 1.94,
@@ -21,7 +21,7 @@
   },
   {
    "boi": "BOI-2105266765182103168-1",
-   "v3_neighbour_signals": 138,
+   "field_study_neighbour_signals": 138,
    "matches_within_300as": [],
    "kepler_field_matches": 3,
    "kepler_field_chance_mean": 4.51,
@@ -30,7 +30,7 @@
   },
   {
    "boi": "BOI-2051295759473814016-2",
-   "v3_neighbour_signals": 1050,
+   "field_study_neighbour_signals": 1050,
    "matches_within_300as": [],
    "kepler_field_matches": 1,
    "kepler_field_chance_mean": 1.67,
@@ -39,7 +39,7 @@
   },
   {
    "boi": "BOI-2051086409880874112-1",
-   "v3_neighbour_signals": 592,
+   "field_study_neighbour_signals": 592,
    "matches_within_300as": [],
    "kepler_field_matches": 2,
    "kepler_field_chance_mean": 4.0,
@@ -48,7 +48,7 @@
   },
   {
    "boi": "BOI-2128211309412286336-2",
-   "v3_neighbour_signals": 335,
+   "field_study_neighbour_signals": 335,
    "matches_within_300as": [],
    "kepler_field_matches": 5,
    "kepler_field_chance_mean": 6.5,
@@ -57,7 +57,7 @@
   },
   {
    "boi": "BOI-2075374484307610496-2",
-   "v3_neighbour_signals": 1408,
+   "field_study_neighbour_signals": 1408,
    "matches_within_300as": [],
    "kepler_field_matches": 10,
    "kepler_field_chance_mean": 8.4,

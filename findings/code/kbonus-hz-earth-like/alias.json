@@ -1,5 +1,5 @@
 {
- "source": "MAST HLSP kbonus-bkg v1.0, LIGHTCURVE_STITCHED, PSF_FLAT_FLUX, KeplerX v3 cadence rules",
+ "source": "MAST HLSP kbonus-bkg v1.0, LIGHTCURVE_STITCHED, PSF_FLAT_FLUX, field-study cadence rules",
  "method": "box depth over the central 70% of the duration against a line fitted 0.75-2.5 durations out",
  "signals": [
   {

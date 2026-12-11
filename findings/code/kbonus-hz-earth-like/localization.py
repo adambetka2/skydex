@@ -1,8 +1,8 @@
-"""Which star the dip sits on: the KeplerX v3 pixel localization of each signal against every Gaia DR3 star nearby.
+"""Which star the dip sits on: the field-study pixel localization of each signal against every Gaia DR3 star nearby.
 
-localization.csv holds each signal's PRF fit from KeplerX v3 phase B (difference-image centre and its RA and Dec errors,
+localization.csv holds each signal's PRF fit from the field study's localization stage (difference-image centre and its RA and Dec errors,
 fitted jointly over the listed quarters). For every Gaia DR3 source within 15 arcsec of that centre this prints the
-Mahalanobis distance sqrt((dRA cos Dec / sRA)^2 + (dDec / sDec)^2), the same statistic as phase B's "mahalanobis", and
+Mahalanobis distance sqrt((dRA cos Dec / sRA)^2 + (dDec / sDec)^2), the same statistic as the field study's "mahalanobis", and
 the same distance with the errors scaled by sqrt(chi2 / dof) of the fit.
 
 Usage: python3 localization.py

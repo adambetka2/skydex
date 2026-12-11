@@ -2,7 +2,7 @@
 
 For each signal in catalog.csv this fetches the KBonus v1.0 light curve from MAST and measures a box depth at every
 predicted epoch against a local straight-line baseline fitted 0.75 to 2.5 durations from mid-transit. Cadences follow
-the KeplerX v3 photometry rules: PSF_FLAT_FLUX, quality and flatten bits other than 16, 128, 8192, 131072 and 262144
+the field-study photometry rules: PSF_FLAT_FLUX, quality and flatten bits other than 16, 128, 8192, 131072 and 262144
 rejected, 5-sigma outliers among the flagged cadences rejected, the field-wide artifact windows of
 field-artifact-epochs.json removed, each quarter divided by its median. Depth errors are scaled by the robust scatter
 of depth/error at ten control phases (0.07 ... 0.93, clear of every j/n with n <= 5). From the single-epoch depths it
@@ -12,7 +12,7 @@ tests:
   2P and 3P       odd against even epochs, and the three epoch classes k mod 3;
   phase 0.5       already part of P/2;
   Kepler orbit    the ratio of P to the 372.53 d Kepler orbital period, and how many of the four seasons hold events;
-  same star       whether any other KeplerX v3 signal on the same star (siblings.csv) shares the signal's epochs.
+  same star       whether any other field-study signal on the same star (siblings.csv) shares the signal's epochs.
 
 Usage: python3 alias.py CACHE_DIR
 Needs: numpy, astropy. Writes alias.json next to this file.
@@ -147,7 +147,7 @@ def main(cache):
     cache.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(open(HERE / "catalog.csv")))
     siblings = list(csv.DictReader(open(HERE / "siblings.csv")))
-    out = {"source": "MAST HLSP kbonus-bkg v1.0, LIGHTCURVE_STITCHED, PSF_FLAT_FLUX, KeplerX v3 cadence rules",
+    out = {"source": "MAST HLSP kbonus-bkg v1.0, LIGHTCURVE_STITCHED, PSF_FLAT_FLUX, field-study cadence rules",
            "method": "box depth over the central 70% of the duration against a line fitted 0.75-2.5 durations out",
            "signals": []}
     for r in rows:
