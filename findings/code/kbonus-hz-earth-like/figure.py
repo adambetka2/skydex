@@ -1,10 +1,10 @@
 """Skydex images for the six KBonus habitable-zone signals.
 
-figure.webp: 1080 x 1080, one panel per signal in catalog.csv order. Left: the folded transit, every predicted epoch
-normalised by its own straight-line baseline (alias.py cadences); grey dots are single cadences, white dots 20 bins
-spanning five durations with their errors. Right: the S/N of each single transit in time order, white above zero and
-grey below, with the 0 and 3 sigma levels dotted. hosts.webp: 512 x 512, the six hosts in catalog.csv order, three per
-row, Pan-STARRS1 gri cutouts 60 arcsec across, north up, east left.
+figure.webp: 1080 x 1080, one panel per signal in catalog.csv order, labelled with its designation. Left: the folded
+transit, every predicted epoch normalised by its own straight-line baseline (alias.py cadences); grey dots are single
+cadences, white dots 20 bins spanning five durations with their errors. Right: the S/N of each single transit in time
+order, white above zero and grey below, with the 0 and 3 sigma levels dotted. hosts.webp: 512 x 512, the six hosts in
+catalog.csv order, three per row, Pan-STARRS1 gri cutouts 60 arcsec across, north up, east left.
 
 Usage: python3 figure.py CACHE_DIR OUT_DIR
 Needs: numpy, scipy, astropy, pillow. Reads catalog.csv and alias.json; fetches the KBonus files and PS1 stacks.
@@ -62,7 +62,7 @@ def dotted(draw, x0, x1, y, fill, step=6):
 def panel(draw, box, r, a, data):
     x0, y0, x1, y1 = box
     f_name, f_dim = sky.font(17), sky.font(15)
-    name = r["boi"].replace("BOI-", "")
+    name = r["designation"]
     draw.text((x0, y0), name, font=f_name, fill=sky.INK)
     sub = f'{float(r["period_d"]):.2f} d · {float(r["radius_earth"]):.2f} R⊕ · {float(r["insolation_earth"]):.2f} S⊕'
     draw.text((x0, y0 + 24), sub, font=f_dim, fill=sky.DIM)
