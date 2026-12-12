@@ -1,0 +1,82 @@
+{
+  "target": {
+    "parent_id": "wisea-j010754-cassiopeia-midir-outburst",
+    "followup_id": "spherex-dr1-l2-spectrum-2025-2026",
+    "name": "WISEA J010754.97+653944.5",
+    "ra_deg": 16.9791771,
+    "dec_deg": 65.6623051
+  },
+  "mjd_split": 60980.0,
+  "n_obscore_total": 301,
+  "control_stars": [
+    {
+      "source_name": "J010758.37+654046.1",
+      "ra": 16.993218,
+      "dec": 65.679476,
+      "sep_as": 65.23,
+      "dra_as": 20.83,
+      "ddec_as": 61.82,
+      "w1": 10.642,
+      "w2": 10.629,
+      "w1_w2": 0.013,
+      "f_w1_mjy": 17.1363,
+      "f_w2_mjy": 9.6248,
+      "ab_flags": "00"
+    },
+    {
+      "source_name": "J010759.41+653841.0",
+      "ra": 16.997561,
+      "dec": 65.644746,
+      "sep_as": 68.85,
+      "dra_as": 27.28,
+      "ddec_as": -63.21,
+      "w1": 11.113,
+      "w2": 11.208,
+      "w1_w2": -0.095,
+      "f_w1_mjy": 11.105,
+      "f_w2_mjy": 5.6466,
+      "ab_flags": "00"
+    }
+  ],
+  "blank_sky_coord": {
+    "ra": 17.084032,
+    "dec": 65.619093,
+    "min_catwise_sep_as": 17.2
+  },
+  "neighbors_15as": [
+    {
+      "source_name": "J010755.00+653944.2",
+      "ra": 16.979177,
+      "dec": 65.662305,
+      "sep_as": 0.0,
+      "dra_as": 0.0,
+      "ddec_as": 0.0,
+      "w1": 14.189,
+      "w2": 13.069,
+      "w1_w2": 1.12,
+      "f_w1_mjy": 0.6533,
+      "f_w2_mjy": 1.0172,
+      "ab_flags": "00"
+    },
+    {
+      "source_name": "J010756.76+653946.9",
+      "ra": 16.986505,
+      "dec": 65.663039,
+      "sep_as": 11.19,
+      "dra_as": 10.87,
+      "ddec_as": 2.64,
+      "w1": 16.528,
+      "w2": 17.061,
+      "w1_w2": -0.533,
+      "f_w1_mjy": 0.0758,
+      "f_w2_mjy": 0.0257,
+      "ab_flags": "00"
+    }
+  ],
+  "neighbor_yso": null,
+  "archival_queries": {
+    "spherex_obscore_tap": "https://irsa.ipac.caltech.edu/TAP/sync -> SELECT TOP 600 obs_id, t_min, em_min, em_max, access_url FROM ivoa.ObsCore WHERE obs_collection = 'spherex_dr1' AND dataproduct_type = 'image' AND CONTAINS(POINT('ICRS', 16.979177, 65.662305), s_region) = 1",
+    "spherex_ibe_cutout": "https://irsacloud.ipac.caltech.edu/ibe/cutout (size=0.030 deg, native 6.15\"/px L2 IMAGE + FLAGS + WCS-WAVE)",
+    "catwise_tap": "https://irsa.ipac.caltech.edu/TAP/sync -> catwise_2020 5' cone for 15\" neighbor census, 2 isolated steady control stars (|W1-W2| <= 0.15), and blank-sky coordinate"
+  }
+}
