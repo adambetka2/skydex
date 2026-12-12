@@ -1,0 +1,108 @@
+source,group,days,zero,best,best_shifts,unique,flux_shift,at_prediction,empty_archive,empty_zero,empty_pred
+V709_Cas,unselected,20,13,20,3,True,,,16,10,
+Mrk_348,unselected,20,16,20,3,True,,,16,13,
+Gamma_Cas,unselected,20,12,20,4,True,,,16,9,
+SMC_X-1,reference,20,1,20,4,True,4,20,16,1,16
+2S_0114+650,unselected,20,13,20,4,True,,,16,9,
+4U_0115+634,unselected,20,13,20,4,True,,,16,9,
+CC_Eri,unselected,20,7,20,5,True,,,16,5,
+GK_Per,unselected,20,8,19,4,True,,,16,5,
+BQ_Cam,unselected,20,6,19,4,True,,,16,3,
+X_Per,unselected,20,9,19,5,True,,,16,6,
+LSV+44_17,unselected,20,10,19,2,True,,,16,9,
+LMC_X-4,flux prediction,20,5,19,4,True,4,19,16,5,16
+Crab_Nebula_Pulsar,unselected,20,6,19,7,True,,,16,5,
+1A_0535+262,unselected,20,7,19,7,True,,,16,6,
+LMC_X-3,unselected,20,3,20,4,True,,,16,3,
+NGC_2110,unselected,20,2,19,7,True,,,16,1,
+4U_0614+091,unselected,20,3,19,7,True,,,16,2,
+MXB_0656-072,unselected,20,1,19,7,True,,,16,0,
+EXO_0748-676,unselected,20,9,20,4,True,,,16,8,
+Vela_Pulsar,unselected,20,8,20,4,True,,,16,7,
+GS_0834-430,unselected,20,8,20,4,True,,,16,7,
+Vela_X-1,flux prediction,20,10,20,3,True,3,20,16,9,16
+MCG_-05-23-016,unselected,20,8,20,5,True,,,16,7,
+GRO_J1008-57,unselected,20,8,20,5,True,,,16,7,
+NGC_3227,unselected,18,3,11,8;9,False,,,16,3,
+Mrk_421,unselected,20,2,19,-6,True,,,16,2,
+NGC_3516,unselected,20,2,19,4,True,,,16,1,
+XTE_J1118+480,unselected,20,2,19,4,True,,,16,1,
+Cen_X-3,reference,20,7,20,5,True,5,20,16,4,16
+NGC_3783,unselected,20,8,20,7,True,,,16,6,
+1E_1145.1-6141,unselected,20,5,20,5,True,,,16,2,
+NGC_4151,unselected,20,2,19,-8,True,,,16,2,
+GX_301-2,flux prediction,20,3,20,5,True,5,20,16,0,16
+3C_273,unselected,20,0,20,7,True,,,16,0,
+GX_304-1,unselected,20,3,20,4,True,,,16,1,
+Cen_A,unselected,20,2,20,7,True,,,16,0,
+4U_1323-619,unselected,20,2,20,5,True,,,16,0,
+IC_4329A,unselected,20,1,20,7,True,,,16,0,
+NGC_5506,unselected,20,0,20,7,True,,,16,0,
+PSR_B1509-58,unselected,20,2,20,5,True,,,16,1,
+Cir_X-1,flux prediction,20,2,20,5,True,5,20,16,1,16
+H_1538-522,unselected,20,5,20,5,True,,,16,4,
+1E_1547.0-5408,unselected,20,5,20,5,True,,,16,4,
+H_1553-542,unselected,20,4,20,5,True,,,16,3,
+4U_1608-522,flux prediction,20,2,20,5,True,5,20,16,1,16
+Sco_X-1,flux prediction,20,4,20,3,True,3,20,16,3,16
+SWIFT_J1626.6-5156,unselected,20,3,20,5,True,,,16,2,
+4U_1624-490,unselected,20,5,20,5,True,,,16,4,
+4U_1626-67,unselected,20,2,20,4,True,,,16,1,
+4U_1636-536,unselected,20,2,20,5,True,,,16,1,
+GX_340+0,flux prediction,20,3,20,5,True,5,20,16,3,16
+GRO_J1655-40,unselected,20,4,20,4,True,,,16,3,
+Her_X-1,flux prediction,20,14,20,1,True,1,20,16,13,16
+OAO_1657-415,reference,20,7,20,4,True,4,20,16,6,16
+XTE_J1701-407,unselected,20,6,20,4,True,,,16,5,
+GX_339-4,unselected,20,3,20,5,True,,,16,2,
+GX_349+2,flux prediction,20,2,20,4,True,4,20,16,1,16
+4U_1705-440,unselected,20,7,20,3,True,,,16,6,
+4U_1722-30,unselected,20,2,20,4,True,,,16,1,
+GX_9+9,unselected,20,1,20,4,True,,,16,1,
+4U_1728-34,unselected,20,2,20,4,True,,,16,1,
+GX_1+4,unselected,20,2,20,4,True,,,16,1,
+MXB_1730-335,unselected,20,2,20,4,True,,,16,1,
+SLX_1735-269,unselected,20,2,20,4,True,,,16,1,
+4U_1735-44,unselected,20,6,20,4,True,,,16,5,
+SGR_A____Gal_center_complex,unselected,20,2,20,4,True,,,16,1,
+2E_1742.9-2929,unselected,20,2,20,4,True,,,16,1,
+XTE_J17464-3213,unselected,20,2,20,4,True,,,16,1,
+GX_3+1,unselected,20,2,20,4,True,,,16,1,
+EXO_1745-248,unselected,20,2,20,4,True,,,16,1,
+SWIFT_J1753.5-0127,unselected,20,4,20,4,True,,,16,3,
+GX_5-1,flux prediction,20,2,20,4,True,4,20,16,1,16
+GX_9+1,flux prediction,20,2,20,4,True,4,20,16,1,16
+SAX_J1808.4-3658,unselected,20,6,20,4,True,,,16,5,
+XTE_J1810-189,unselected,20,2,20,4,True,,,16,1,
+SAX_J1810.8-2609,unselected,20,2,20,4,True,,,16,1,
+GX_13+1,unselected,20,2,20,4,True,,,16,1,
+GX_17+2,flux prediction,20,2,20,4,True,4,20,16,1,16
+4U_1820-30,flux prediction,20,7,20,4,True,4,20,16,6,16
+4U_1822-371,unselected,20,7,20,4,True,,,16,6,
+Ginga_1826-24,unselected,20,2,20,4,True,,,16,1,
+XB_1832-330,unselected,20,9,20,4,True,,,16,8,
+Ser_X-1,unselected,20,4,20,4,True,,,16,4,
+Ginga_1843+00,unselected,20,3,20,4,True,,,16,3,
+4U_1850-086,unselected,20,3,20,4,True,,,16,2,
+V1223_Sgr,unselected,20,10,20,4,True,,,16,8,
+XTE_J1855-026,unselected,20,3,20,4,True,,,16,2,
+XTE_J1856+053,unselected,20,7,20,4,True,,,16,7,
+HETE_J1900.1-2455,unselected,20,9,20,4,True,,,16,8,
+SWIFT_J1910.2-0546,unselected,20,3,20,4,True,,,16,2,
+Aql_X-1,unselected,20,3,20,4,True,,,16,3,
+SS_433,unselected,20,8,20,4,True,,,16,8,
+GRS_1915+105,flux prediction,20,10,20,4,True,4,20,16,9,16
+4U_1916-053,unselected,20,3,20,4,True,,,16,2,
+SWIFT_J1922.7-1716,unselected,20,5,20,4,True,,,16,4,
+4U_1954+31,unselected,20,17,20,1,True,,,16,14,
+Cyg_X-1,flux prediction,20,17,20,1,True,1,20,16,14,16
+Cygnus_A,unselected,20,20,20,0,True,,,16,16,
+V404_Cyg,unselected,20,17,20,1,True,,,16,14,
+EXO_2030+375,flux prediction,20,17,20,1,True,1,20,16,14,16
+Cyg_X-3,reference,20,20,20,0,True,0,20,16,16,16
+SAX_J2103.5+4545,unselected,20,17,20,-1,True,,,16,14,
+Ginga_2138+56,unselected,20,12,20,4,True,,,16,9,
+Cyg_X-2,flux prediction,20,17,20,1,True,1,20,16,14,16
+NGC_7172,unselected,20,1,20,4,True,,,16,1,
+4U_2206+54,unselected,20,13,20,4,True,,,16,10,
+II_Peg,unselected,20,17,20,1,True,,,16,14,

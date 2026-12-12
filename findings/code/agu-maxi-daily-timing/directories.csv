@@ -1,0 +1,39 @@
+mjd,group,low,med,url,sha256
+55071,adjacent,True,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD55000/MJD55071/events/,182382fb904a08fc5246c45ace8506b6c16d96fb6829646f044c4ce08be190d6
+55072,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD55000/MJD55072/events/,d190b92cd7f422c48e82b8bdd7c34cc062474fb8fc36f47acc449079ffc536d0
+55073,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD55000/MJD55073/events/,2778aa6beafe9266b65447a09f28e53dd05cc0f8c72b6bc68ce3dcc65cdc1a65
+57036,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD57000/MJD57036/events/,02620a259cb13f73c5272abc183ac8fdb8f7cde218790629bb3dd5f220a29474
+57037,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD57000/MJD57037/events/,ce2d45b282597f51ec6ebdadae98f3170b4590ac84bb13bef8671f1d7e9e88f2
+57038,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD57000/MJD57038/events/,32c8a9c9d4e2abdd8c2d0c7a61b7bd59eb5a7393f47c9e7009215d292b388759
+57039,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD57000/MJD57039/events/,ac8be59db530a659bfa6ad84fa9b986773923179f9ea36378e0e1c7574dea0b9
+57040,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD57000/MJD57040/events/,8bcd5a392ecde9b8a8d2a89c920707ee153fd03df4ebcc9d2113e71771130b0b
+57041,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD57000/MJD57041/events/,fc0227adc761d008a14f8032fea61b96e4dfd2f65bff91c3f2e4c05a9079fd25
+58774,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD58000/MJD58774/events/,c5e2a6b1bf247c34622200375ec57be0d8ebad77f642618d2261d141abdae7da
+58775,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD58000/MJD58775/events/,f11507ddf245c7a1b402b41ade56529b2d2d571ee97aeae763b0c832da25faab
+58776,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD58000/MJD58776/events/,3d20790614ff74c0a00530b0ed552b005de7e0ff70ea2db6e78be10f8f62ecaf
+58777,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD58000/MJD58777/events/,6447e1718f8d83433f6caef7d9658f081022a19993811ba3196000940f40ee70
+59586,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59586/events/,b1607b7ed6830b7b70016ca01126e1617413c4e0464f691db47f2a3c1aeb4eb0
+59587,joint gap,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59587/events/,1f8d2f56f9bebe2bd8374ea062bc1d7d0a3371653786f8d65d541119e9863634
+59588,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59588/events/,a2eb02582d311828d516d395dae713b858895917b32bcb3bec59f7090ebe4d81
+59589,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59589/events/,bdaacfbff4b5ade32a220e69094fd8d0f8b8fe2f8f0b48a0c958c84335b42a2c
+59590,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59590/events/,a2f9e536a0763706c813f0f50590cd6ff9c3af55dc08ec107e2d2dfd5daf10d6
+59591,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59591/events/,5d374c246296221cfc7f5b1d329df873effd53e3c12a7156f943a3577edefeca
+59592,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59592/events/,af9b45102090ff21efccf1f1857812b8c7d977ae9a2284534d73e9da61f0f390
+59636,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59636/events/,94144ea32276e52ae92e78b09244d47f47085503a60ae6b211041ce7586a803b
+59637,joint gap,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59637/events/,278452fac25937b1b1225e0480108185ef82280559a545c8a7756f2295dbc957
+59638,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59638/events/,81d037f41b0f012c403f4768570f001adb2120f51ea929374ed044e40448db9d
+59733,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59733/events/,b2b8944b50aac583fbda66c36c24b48c01615fc94238e5240587d309583ff54c
+59734,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59734/events/,c1ebafbd782ddaa86b6f606e8e235c3608665a7812efb210527321cae2c05b02
+59735,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59735/events/,626a23a1e9ca517ab605fa2ee77bcb142af707208308c6d87d8f880b4aa000d4
+59736,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59736/events/,2bb1835322c0f164b521438c9b8de541fffcc69b5e86be11150b0d9022859742
+59737,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59737/events/,78e5d8308f19e084d286024fba1a511ae754757649276b94ac5d99378165220d
+59751,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59751/events/,9a4987afd2debe98ea1f9b2b32f4dde8b4305a6700d9e67915de4d3c88140a88
+59752,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59752/events/,4e24b1b1a4672ef19b4577078c9660941c0a412a56e4c31a9af7d5fa2f9832f4
+59753,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD59000/MJD59753/events/,0dc63c8772c1cf36edbee165cf88c143fedb775445eff66bbb5ee5b6c78cb443
+60177,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD60000/MJD60177/events/,f1a649cf8ef3d754b3439bab2d4431f0b890c9b479578f02f8f1e42b27023b64
+60178,joint gap,False,False,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD60000/MJD60178/events/,ecdd7148b7113566221c149c63c5725f3829a5c5b6a98f0a51474d02113d6b10
+60179,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD60000/MJD60179/events/,8e53f3550b3f9062a2519b684607f2205ca25d4d5b74e8e25bf77ce3782eea05
+60525,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD60000/MJD60525/events/,1d1cb60a471d2a93ec98ba340de64b5f00e0fddbf923a122afd07aef7adfcf0d
+60526,joint gap,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD60000/MJD60526/events/,19db916bbf968d419982bd53ad5dcc77734fac607320ecc68e3fcc04709f9944
+60527,joint gap,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD60000/MJD60527/events/,d1cf970e83e867542837da1629a1d584293f62fe5a3d0e28be2610e4d9c3075d
+60528,adjacent,True,True,https://heasarc.gsfc.nasa.gov/FTP/maxi/data/obs/MJD60000/MJD60528/events/,cf6fda638bf2148f0e3105dd2bd81db367bb964fd0103a1fe66944822599768e
