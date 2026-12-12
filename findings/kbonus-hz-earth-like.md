@@ -1,6 +1,6 @@
 ---
 id: kbonus-hz-earth-like
-name: KIC 10016864
+name: KIC 10016864.01
 batch_count: 6
 short_description: Six Earth-sized transit signals in the habitable zones of Kepler background stars
 claim: I report six periodic transit signals of Earth-sized bodies (0.56–1.51 R⊕) in the habitable zones of five K
@@ -36,6 +36,8 @@ identifiers:
 - KIC 2156099
 - KIC 10016864
 - KIC 6470373
+- TIC 1880370199
+- TIC 1876772137
 summary_rows:
 - label: signals
   value: 6 on 6 stars
@@ -60,7 +62,7 @@ reproduce:
     localization.py && python3 known_check.py && python3 figure.py cache ../../assets/kbonus-hz-earth-like
   files:
   - path: findings/code/kbonus-hz-earth-like/catalog.csv
-    label: The six signals, ephemerides, depths and host parameters
+    label: The six signals with their designations and BOI IDs, ephemerides, depths and host parameters
   - path: findings/code/kbonus-hz-earth-like/selection.csv
     label: The 28 repeating Earth-sized habitable-zone signals with all selection quantities; the six flagged
   - path: findings/code/kbonus-hz-earth-like/vetting.csv
@@ -131,25 +133,27 @@ I remeasured every transit in the public KBonus v1.0 light curves (`alias.py`), 
 
 ## Measured
 
+I designate each signal by its host's KIC number, or by its TIC number for the two hosts that are not in the KIC, with the suffix .01. `catalog.csv` maps each designation to its field-study BOI.
+
 | Signal | P (d) | T0 (BKJD) | Depth (ppm) | Good / observed transits | Max. single-event fraction | MES (PSF, SAP) | Seasonal-depth p (PSF, SAP) |
 |---|---:|---:|---:|---:|---:|---|---|
-| BOI-2076270655003194240-1 | 159.2482 | 275.0752 | 469 ± 56 | 6 / 6 | 0.40 | 8.4, 7.6 | 0.026, 0.00064 |
-| BOI-2105266765182103168-1 | 85.3094 | 122.8100 | 449 ± 56 | 11 / 15 | 0.23 | 8.1, 4.4 | 0.68, 0.0069 |
-| BOI-2051295759473814016-2 | 169.2894 | 195.1944 | 179 ± 23 | 7 / 8 | 0.43 | 7.8, 5.5 | 0.24, 0.077 |
-| BOI-2051086409880874112-1 | 83.4965 | 226.8512 | 576 ± 80 | 8 / 10 | 0.43 | 7.2, 4.8 | 0.0004, 0.42 |
-| BOI-2128211309412286336-2 | 75.7729 | 193.6739 | 422 ± 68 | 13 / 17 | 0.39 | 6.2, 6.3 | 1.0, 0.58 |
-| BOI-2075374484307610496-2 | 24.4750 | 135.0631 | 358 ± 62 | 39 / 56 | 0.16 | 5.8, 5.7 | 0.36, 0.90 |
+| TIC 1880370199.01 | 159.2482 | 275.0752 | 469 ± 56 | 6 / 6 | 0.40 | 8.4, 7.6 | 0.026, 0.00064 |
+| KIC 7939167.01 | 85.3094 | 122.8100 | 449 ± 56 | 11 / 15 | 0.23 | 8.1, 4.4 | 0.68, 0.0069 |
+| TIC 1876772137.01 | 169.2894 | 195.1944 | 179 ± 23 | 7 / 8 | 0.43 | 7.8, 5.5 | 0.24, 0.077 |
+| KIC 2156099.01 | 83.4965 | 226.8512 | 576 ± 80 | 8 / 10 | 0.43 | 7.2, 4.8 | 0.0004, 0.42 |
+| KIC 10016864.01 | 75.7729 | 193.6739 | 422 ± 68 | 13 / 17 | 0.39 | 6.2, 6.3 | 1.0, 0.58 |
+| KIC 6470373.01 | 24.4750 | 135.0631 | 358 ± 62 | 39 / 56 | 0.16 | 5.8, 5.7 | 0.36, 0.90 |
 
 I measured depths and MES from single events in PSF photometry and SAP at the same transit times. The maximum single-event fraction is the largest contribution of one transit to the MES². I quote PSF depths; the KBonus SAP depths of these sources exceed them by factors of 1.4–28.
 
 | Signal | Vetting score | Odd–even σ (vetter, v1.0) | Strongest dip outside transit, MES (phase) | Strongest brightening, MES | Temporal χ²_red |
 |---|---:|---|---|---:|---:|
-| BOI-2076270655003194240-1 | −0.30 | 0.50, 0.36 | 3.15 (0.18) | 3.65 | 0.68 |
-| BOI-2105266765182103168-1 | −1.40 | 1.70, 0.71 | 2.90 (0.11) | 4.24 | 2.47 |
-| BOI-2051295759473814016-2 | −1.42 | 0.74, 0.41 | 3.80 (0.47) | 5.02 | 0.89 |
-| BOI-2051086409880874112-1 | −1.98 | 1.79, 2.57 | 3.58 (0.03) | 4.17 | 2.34 |
-| BOI-2128211309412286336-2 | −2.00 | 0.25, 1.37 | 3.27 (0.25) | 5.01 | 4.91 |
-| BOI-2075374484307610496-2 | −2.11 | 0.45, 0.77 | 4.12 (0.65) | 4.66 | 2.88 |
+| TIC 1880370199.01 | −0.30 | 0.50, 0.36 | 3.15 (0.18) | 3.65 | 0.68 |
+| KIC 7939167.01 | −1.40 | 1.70, 0.71 | 2.90 (0.11) | 4.24 | 2.47 |
+| TIC 1876772137.01 | −1.42 | 0.74, 0.41 | 3.80 (0.47) | 5.02 | 0.89 |
+| KIC 2156099.01 | −1.98 | 1.79, 2.57 | 3.58 (0.03) | 4.17 | 2.34 |
+| KIC 10016864.01 | −2.00 | 0.25, 1.37 | 3.27 (0.25) | 5.01 | 4.91 |
+| KIC 6470373.01 | −2.11 | 0.45, 0.77 | 4.12 (0.65) | 4.66 | 2.88 |
 
 I list the field-study vetting statistics in PSF photometry; `vetting.csv` also holds the model comparisons and durations. The sealed policy retains signals with score ≥ −2.16, and three of the six lie within 0.2 of the cut. The odd–even column gives the vetter fit (its box-model value where the fit failed) and my remeasurement in KBonus v1.0. The strongest brightening exceeds the strongest dip outside transit in every light curve, so I detect no secondary eclipse, and a transit model fits better than a ramp or a sudden pixel-sensitivity dropout in all six. The temporal χ²_red measures how consistently the individual transits contribute to the MES (Seader et al. 2013).
 
@@ -157,12 +161,12 @@ I list the field-study vetting statistics in PSF photometry; `vetting.csv` also 
 
 | Signal | Rp (R⊕) | S (S⊕) | Habitable zone | Teff (K) | R★ (R☉) | M★ (M☉) | d (pc) | G |
 |---|---:|---:|---|---:|---:|---:|---:|---:|
-| BOI-2076270655003194240-1 | 1.38 ± 0.12 | 0.70 | conservative | 4922 | 0.585 | 0.691 | 1996 | 18.38 |
-| BOI-2105266765182103168-1 | 1.45 ± 0.13 | 1.01 | optimistic | 4196 | 0.627 | 0.654 | 954 | 17.60 |
-| BOI-2051295759473814016-2 | 0.95 ± 0.07 | 0.75 | conservative | 4867 | 0.649 | 0.702 | 1540 | 17.49 |
-| BOI-2051086409880874112-1 | 1.51 ± 0.13 | 0.78 | conservative | 4011 | 0.578 | 0.599 | 542 | 16.88 |
-| BOI-2128211309412286336-2 | 1.39 ± 0.12 | 0.96 | optimistic | 4002 | 0.621 | 0.660 | 464 | 16.55 |
-| BOI-2075374484307610496-2 | 0.56 ± 0.06 | 0.73 | conservative | 3301 | 0.273 | 0.252 | 90 | 16.02 |
+| TIC 1880370199.01 | 1.38 ± 0.12 | 0.70 | conservative | 4922 | 0.585 | 0.691 | 1996 | 18.38 |
+| KIC 7939167.01 | 1.45 ± 0.13 | 1.01 | optimistic | 4196 | 0.627 | 0.654 | 954 | 17.60 |
+| TIC 1876772137.01 | 0.95 ± 0.07 | 0.75 | conservative | 4867 | 0.649 | 0.702 | 1540 | 17.49 |
+| KIC 2156099.01 | 1.51 ± 0.13 | 0.78 | conservative | 4011 | 0.578 | 0.599 | 542 | 16.88 |
+| KIC 10016864.01 | 1.39 ± 0.12 | 0.96 | optimistic | 4002 | 0.621 | 0.660 | 464 | 16.55 |
+| KIC 6470373.01 | 0.56 ± 0.06 | 0.73 | conservative | 3301 | 0.273 | 0.252 | 90 | 16.02 |
 
 I derived Rp from the PSF depth and the FLAME stellar radius, assuming an undiluted signal on the host and a circular orbit. All six hosts have Gaia DR4 RUWE = 0.94–1.06.
 
@@ -172,12 +176,12 @@ I cannot validate these signals with Kepler Bonus data alone. The hosts are G = 
 
 | Signal | Caveats |
 |---|---|
-| BOI-2076270655003194240-1 | Host 2.0″ from the Kepler target KIC 4575220 (G = 15.19); centroid offset 2.4σ from the host and 4.4σ from the target. SAP seasonal depths inconsistent (p = 0.00064). |
-| BOI-2105266765182103168-1 | Host 26.4″ from KIC 7939145 (Kp = 6.45); PRF centroid fit failed (χ²/dof = 675). Depth scatter χ² = 36.5 for 14 dof. SAP MES 4.4; SAP seasonal depths inconsistent (p = 0.0069). |
-| BOI-2051295759473814016-2 | Centroid 3.7″ north of the host, 11.5σ (9.7σ with χ²-scaled errors); 4.9σ from the Kepler target KIC 2708489 (G = 14.14, 4.1″) and 3.3σ from a G = 14.81 star (7.9″). |
-| BOI-2051086409880874112-1 | PSF seasonal depths inconsistent (p = 0.0004); depth scatter χ² = 33.9 for 9 dof; odd–even difference 2.6σ; strongest transit coincident with a rejected 481 d SAP signal. |
-| BOI-2128211309412286336-2 | Vetter temporal χ²_red = 4.9, although the KBonus v1.0 single-event depths scatter as expected (χ² = 18.1 for 16 dof). Centroid 0.5σ from the host and ≥ 5σ from every other source; P/2 and P/3 excluded at 2.5σ. |
-| BOI-2075374484307610496-2 | Centroid constrains Dec only (σRA = 150″) and does not exclude the Kepler target KIC 6470362 (G = 15.28, 7.2″). P/2 excluded at 2.5σ. |
+| TIC 1880370199.01 | Host 2.0″ from the Kepler target KIC 4575220 (G = 15.19); centroid offset 2.4σ from the host and 4.4σ from the target. SAP seasonal depths inconsistent (p = 0.00064). |
+| KIC 7939167.01 | Host 26.4″ from KIC 7939145 (Kp = 6.45); PRF centroid fit failed (χ²/dof = 675). Depth scatter χ² = 36.5 for 14 dof. SAP MES 4.4; SAP seasonal depths inconsistent (p = 0.0069). |
+| TIC 1876772137.01 | Centroid 3.7″ north of the host, 11.5σ (9.7σ with χ²-scaled errors); 4.9σ from the Kepler target KIC 2708489 (G = 14.14, 4.1″) and 3.3σ from a G = 14.81 star (7.9″). |
+| KIC 2156099.01 | PSF seasonal depths inconsistent (p = 0.0004); depth scatter χ² = 33.9 for 9 dof; odd–even difference 2.6σ; strongest transit coincident with a rejected 481 d SAP signal. |
+| KIC 10016864.01 | Vetter temporal χ²_red = 4.9, although the KBonus v1.0 single-event depths scatter as expected (χ² = 18.1 for 16 dof). Centroid 0.5σ from the host and ≥ 5σ from every other source; P/2 and P/3 excluded at 2.5σ. |
+| KIC 6470373.01 | Centroid constrains Dec only (σRA = 150″) and does not exclude the Kepler target KIC 6470362 (G = 15.28, 7.2″). P/2 excluded at 2.5σ. |
 
 Where a Kepler target is the alternative source, I estimate a diluted depth of 8–180 ppm on it, below the sensitivity of the Kepler pipeline, so the absence of a TCE does not exclude it. PSF and SAP photometry share pixels, so their agreement rules out a PSF-fit artifact but does not constitute an independent detection.
 
@@ -212,4 +216,4 @@ The other 22 repeating Earth-sized habitable-zone signals, below the MES criteri
 
 ## Corrections
 
-None.
+- 2026-12-12: I name the six signals by their hosts' KIC numbers (TIC for the two hosts that are not in the KIC) with the suffix .01, in place of their Gaia DR3-based BOI IDs, and list the page under Exoplanets. Measurements are unchanged; the figure changes only in its panel labels.
