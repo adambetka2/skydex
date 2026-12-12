@@ -1,0 +1,5 @@
+grism exposure 3: start 2026-11-16T21:30:20.856 exptime 77.11738; SATURATED pixels in the 121x121 px box 1418, DO_NOT_USE 85; data over SATURATED pixels: median 18.7 DN/s (min 13.5, max 204.9); over the others: median 16.9, 99.9th percentile 70.2 DN/s
+grism exposure 2: start 2026-11-16T21:28:27.991 exptime 77.11738; SATURATED pixels in the 121x121 px box 0, DO_NOT_USE 85; data over SATURATED pixels: median nan DN/s (min nan, max nan); over the others: median 9.5, 99.9th percentile 20.9 DN/s
+saturated region: 1418 px, x 61..75, y 0..120 of the box (object at 60.3, 60.5); bounding box 15 x 121 px
+F158 exposure 37 min later (nJy/pixel; pixels within 5 px of the object left out): median inside the saturated region 93.15 +- 0.80 (n 1390), in the ring 2-8 px outside it 91.04 +- 0.71 (n 1420); difference 2.11 +- 1.07 nJy/pixel
+a uniform latent of that surface brightness adds 21.9 +- 11.2 nJy to the raw 0.2 arcsec aperture before the local background is removed (which removes it again if it is smooth over 1-2 arcsec); the object's flux in this exposure is 448 +- 163 nJy
