@@ -2994,6 +2994,10 @@
       "at": "2026-12-12T07:14:37Z",
       "sha": "c2e8bba"
     },
+    "roman-1083-orion-capricornus-tracklets/j201408.0-194948": {
+      "at": "2026-12-12T07:16:26Z",
+      "sha": "dee0669"
+    },
     "roman-1083-tnos-mpc-2026-12-10/second-batch": {
       "at": "2026-12-11T06:52:23Z",
       "sha": "d3e5920"
@@ -3307,6 +3311,11 @@
       "findings/followups/roman-1083-orion-capricornus-tracklets/assets/j201324.9-194643/cutout.webp",
       "findings/followups/roman-1083-orion-capricornus-tracklets/assets/j201324.9-194643/field.webp",
       "findings/followups/roman-1083-orion-capricornus-tracklets/assets/j201324.9-194643/motion.webp"
+    ],
+    "roman-1083-orion-capricornus-tracklets/j201408.0-194948": [
+      "findings/followups/roman-1083-orion-capricornus-tracklets/assets/j201408.0-194948/cutout.webp",
+      "findings/followups/roman-1083-orion-capricornus-tracklets/assets/j201408.0-194948/field.webp",
+      "findings/followups/roman-1083-orion-capricornus-tracklets/assets/j201408.0-194948/motion.webp"
     ],
     "roman-1083-tnos-mpc-2026-12-10/second-batch": [
       "findings/followups/roman-1083-tnos-mpc-2026-12-10/assets/second-batch/PBR312_pixcheck.webp",
