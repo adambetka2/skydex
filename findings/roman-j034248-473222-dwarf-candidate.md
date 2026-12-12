@@ -9,7 +9,7 @@ claim_type: new discovery
 status: candidate
 kind: dwarf-galaxy-candidate
 moving: false
-discoverer: '@pmcao, Anna Cao, Alex Cao'
+discoverer: '@pmcao, Anna Cao, Alex Cao, Ayan Mitra'
 discovered_date: '2026-12-12'
 viewer: data-plot
 images:
@@ -226,8 +226,8 @@ reproduce:
 credit:
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning program 1089 ''CAR-922: Gap Filling Opportunities 1'' (PI Christina Hedges, as listed by MAST); data processed and
     served by the Roman Science Operations Center at STScI (MAST). Independent images: DESI Legacy Imaging Surveys DR10 (DECam).'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
+  measured_by: '@pmcao, Anna Cao, Alex Cao and Ayan Mitra, with the analysis carried out by Claude (AI agents) on the public products'
+  found_by: '@pmcao, Anna Cao, Alex Cao and Ayan Mitra, with Claude (AI agents)'
 data:
   survey: Roman Space Telescope WFI commissioning data, program 1089 (field containing NGC 1433)
   release: First public commissioning release; bucket listing of 2026-12-11
@@ -292,4 +292,4 @@ reported_to: not yet
 The scripts under findings/code/roman-j034248-473222-dwarf-candidate/ are the ones that were run; run_all.sh lists the commands in order. They read the public Roman products by HTTP range requests and need numpy, scipy, pandas, astropy, matplotlib, pillow and requests. a14_candidate.py, a12_exposure_check.py, a16_assets.py and a17_make_entry.py produce the numbers, cutouts and this page for the candidate; a02 to a11 are the search.
 
 ## Corrections
-None.
+- 2026-12-12: Ayan Mitra added to the credit lines. No change to the measurements or the claim.
