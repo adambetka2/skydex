@@ -1,0 +1,284 @@
+### published sample: eligibility.csv
+cls,n,two_A,one_B,eligible,median_nA,median_nB
+F,15597,0.4538,0.1988,0.1175,1.0,0.0
+P_C75only,198,0.9242,0.1515,0.1465,4.0,0.0
+P_T1,6795,0.8296,0.5166,0.4175,2.0,1.0
+P_T2,1184,0.8674,0.3699,0.3218,2.0,0.0
+S,8390,0.6589,0.6633,0.4797,2.0,1.0
+
+### published sample: g1like_SF.csv
+comparison,sep_lo,sep_hi,n_parents,obs,exp_from_controls,exp_err,n_controls,control_companions,p_poisson,sigma,cls
+"pooled, as published (every object)",0.274,0.6,6773,2,5.3768,1.3215,23987,23,0.9705,-1.7446,P_T1
+"pooled, as published (every object)",0.6,1.2,6773,2,5.4045,1.3932,23987,21,0.9712,-1.715,P_T1
+"pooled, as published (every object)",1.2,2.5,6773,15,14.5912,4.2185,23987,42,0.492,0.0714,P_T1
+"pooled, as published (every object)",2.5,5.0,6773,50,29.4549,3.6957,23987,86,0.0003,2.575,P_T1
+"pooled, as published (every object)",0.274,1.2,6773,4,10.7812,1.9202,23987,44,0.9942,-2.4458,P_T1
+"pooled, as published (every object)",0.274,5.0,6773,69,54.8273,5.928,23987,172,0.036,1.3888,P_T1
+"pooled, eligible objects only",0.274,0.6,2831,2,7.7451,1.8601,5846,23,0.9962,-2.4587,P_T1
+"pooled, eligible objects only",0.6,1.2,2831,2,8.1823,2.1048,5846,21,0.9974,-2.4381,P_T1
+"pooled, eligible objects only",1.2,2.5,2831,15,20.2156,4.4054,5846,41,0.9032,-0.8892,P_T1
+"pooled, eligible objects only",2.5,5.0,2831,50,41.9273,4.9088,5846,84,0.1227,0.9378,P_T1
+"pooled, eligible objects only",0.274,1.2,2831,4,15.9275,2.8089,5846,44,0.9999,-3.4591,P_T1
+"pooled, eligible objects only",0.274,5.0,2831,69,78.0704,7.1689,5846,169,0.8615,-0.8267,P_T1
+"same field, as published (every object)",0.274,0.6,6369,2,1.9975,0.749,23693,23,0.5933,0.0016,P_T1
+"same field, as published (every object)",0.6,1.2,6369,1,7.145,3.008,23693,21,0.9992,-1.9386,P_T1
+"same field, as published (every object)",1.2,2.5,6369,13,7.5326,1.6165,23693,42,0.0439,1.3837,P_T1
+"same field, as published (every object)",2.5,5.0,6369,45,19.1154,2.6594,23693,86,0.0,3.587,P_T1
+"same field, as published (every object)",0.274,1.2,6369,3,9.1425,3.0998,23693,44,0.9944,-1.7298,P_T1
+"same field, as published (every object)",0.274,5.0,6369,61,35.7905,4.3926,23693,172,0.0001,2.8133,P_T1
+"same field, eligible objects only",0.274,0.6,2340,2,3.4843,1.4401,5631,23,0.8624,-0.7354,P_T1
+"same field, eligible objects only",0.6,1.2,2340,1,7.6735,3.4156,5631,20,0.9995,-1.8751,P_T1
+"same field, eligible objects only",1.2,2.5,2340,12,11.61,2.6548,5631,38,0.4932,0.0894,P_T1
+"same field, eligible objects only",2.5,5.0,2340,37,32.5671,5.1054,5631,78,0.2405,0.5582,P_T1
+"same field, eligible objects only",0.274,1.2,2340,3,11.1579,3.7068,5631,43,0.9989,-1.9939,P_T1
+"same field, eligible objects only",0.274,5.0,2340,52,55.3349,6.8449,5631,159,0.6911,-0.3354,P_T1
+"pooled, eligible, matched in number of usable exposures",0.274,0.6,2786,2,8.379,2.094,5744,23,0.9978,-2.5245,P_T1
+"pooled, eligible, matched in number of usable exposures",0.6,1.2,2786,2,12.1596,2.9728,5744,21,0.9999,-3.0861,P_T1
+"pooled, eligible, matched in number of usable exposures",1.2,2.5,2786,15,20.135,3.7178,5744,41,0.9003,-0.9565,P_T1
+"pooled, eligible, matched in number of usable exposures",2.5,5.0,2786,50,40.9931,5.4176,5744,81,0.0948,1.0111,P_T1
+"pooled, eligible, matched in number of usable exposures",0.274,1.2,2786,4,20.5386,3.6363,5744,44,1.0,-3.9852,P_T1
+"pooled, eligible, matched in number of usable exposures",0.274,5.0,2786,69,81.6667,7.5096,5744,166,0.9306,-1.1312,P_T1
+"pooled, as published (every object)",0.274,0.6,1181,0,1.0248,0.2617,23987,23,1.0,-0.9914,P_T2
+"pooled, as published (every object)",0.6,1.2,1181,0,1.0431,0.2761,23987,21,1.0,-1.0055,P_T2
+"pooled, as published (every object)",1.2,2.5,1181,3,2.5325,0.555,23987,42,0.4645,0.257,P_T2
+"pooled, as published (every object)",2.5,5.0,1181,5,5.2669,0.6225,23987,86,0.605,-0.115,P_T2
+"pooled, as published (every object)",0.274,1.2,1181,0,2.0679,0.3804,23987,44,1.0,-1.9328,P_T2
+"pooled, as published (every object)",0.274,5.0,1181,8,9.8673,0.9166,23987,172,0.7676,-0.628,P_T2
+"pooled, eligible objects only",0.274,0.6,380,0,1.6147,0.3993,5825,23,1.0,-1.4996,P_T2
+"pooled, eligible objects only",0.6,1.2,380,0,1.2607,0.3408,5825,21,1.0,-1.1933,P_T2
+"pooled, eligible objects only",1.2,2.5,380,3,2.4034,0.4979,5825,41,0.4312,0.331,P_T2
+"pooled, eligible objects only",2.5,5.0,380,5,5.0146,0.7191,5825,84,0.5621,-0.0062,P_T2
+"pooled, eligible objects only",0.274,1.2,380,0,2.8754,0.525,5825,44,1.0,-2.5459,P_T2
+"pooled, eligible objects only",0.274,5.0,380,8,10.2935,1.0201,5825,169,0.8051,-0.7628,P_T2
+"same field, as published (every object)",0.274,0.6,1146,0,0.5436,0.1726,22058,20,1.0,-0.5357,P_T2
+"same field, as published (every object)",0.6,1.2,1146,0,3.3721,2.487,22058,18,1.0,-1.258,P_T2
+"same field, as published (every object)",1.2,2.5,1146,3,2.0778,0.4562,22058,41,0.3444,0.5149,P_T2
+"same field, as published (every object)",2.5,5.0,1146,5,4.3531,0.6903,22058,81,0.4398,0.2764,P_T2
+"same field, as published (every object)",0.274,1.2,1146,0,3.9157,2.4929,22058,38,1.0,-1.4578,P_T2
+"same field, as published (every object)",0.274,5.0,1146,8,10.3466,2.6267,22058,160,0.8094,-0.6079,P_T2
+"same field, eligible objects only",0.274,0.6,302,0,0.5823,0.1537,4857,20,1.0,-0.5756,P_T2
+"same field, eligible objects only",0.6,1.2,302,0,1.1848,0.5692,4857,17,1.0,-1.0297,P_T2
+"same field, eligible objects only",1.2,2.5,302,3,1.7377,0.4026,4857,34,0.2528,0.7098,P_T2
+"same field, eligible objects only",2.5,5.0,302,5,2.7813,0.5339,4857,54,0.1494,0.9651,P_T2
+"same field, eligible objects only",0.274,1.2,302,0,1.7672,0.5896,4857,37,1.0,-1.5223,P_T2
+"same field, eligible objects only",0.274,5.0,302,8,6.2863,0.8915,4857,125,0.2963,0.5779,P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,0.6,376,0,1.8485,0.4283,5307,23,1.0,-1.6993,P_T2
+"pooled, eligible, matched in number of usable exposures",0.6,1.2,376,0,1.8764,0.4412,5307,21,1.0,-1.7167,P_T2
+"pooled, eligible, matched in number of usable exposures",1.2,2.5,376,3,2.5376,0.484,5307,38,0.4658,0.2571,P_T2
+"pooled, eligible, matched in number of usable exposures",2.5,5.0,376,5,4.8425,0.66,5307,72,0.5314,0.0676,P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,1.2,376,0,3.725,0.6149,5307,44,1.0,-3.1731,P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,5.0,376,8,11.105,1.0237,5307,154,0.8635,-1.0323,P_T2
+"pooled, as published (every object)",0.274,0.6,7954,2,6.4016,1.5828,23987,23,0.9877,-2.0737,P_T1+P_T2
+"pooled, as published (every object)",0.6,1.2,7954,2,6.4475,1.6681,23987,21,0.9882,-2.0337,P_T1+P_T2
+"pooled, as published (every object)",1.2,2.5,7954,18,17.1238,4.7515,23987,42,0.4479,0.1376,P_T1+P_T2
+"pooled, as published (every object)",2.5,5.0,7954,55,34.7218,4.2613,23987,86,0.0009,2.3708,P_T1+P_T2
+"pooled, as published (every object)",0.274,1.2,7954,4,12.8491,2.2995,23987,44,0.9988,-2.9037,P_T1+P_T2
+"pooled, as published (every object)",0.274,5.0,7954,77,64.6946,6.784,23987,172,0.074,1.1094,P_T1+P_T2
+"pooled, eligible objects only",0.274,0.6,3211,2,9.3598,2.2462,5846,23,0.9991,-2.7728,P_T1+P_T2
+"pooled, eligible objects only",0.6,1.2,3211,2,9.4431,2.4204,5846,21,0.9992,-2.6551,P_T1+P_T2
+"pooled, eligible objects only",1.2,2.5,3211,18,22.6191,4.8309,5846,41,0.8609,-0.7184,P_T1+P_T2
+"pooled, eligible objects only",2.5,5.0,3211,55,46.9419,5.5322,5846,84,0.1359,0.8709,P_T1+P_T2
+"pooled, eligible objects only",0.274,1.2,3211,4,18.8029,3.3021,5846,44,1.0,-3.8344,P_T1+P_T2
+"pooled, eligible objects only",0.274,5.0,3211,77,88.3639,8.0527,5846,169,0.8986,-0.9542,P_T1+P_T2
+"same field, as published (every object)",0.274,0.6,7515,2,2.5411,0.8955,23693,23,0.721,-0.3232,P_T1+P_T2
+"same field, as published (every object)",0.6,1.2,7515,1,10.5171,4.818,23693,21,1.0,-1.9341,P_T1+P_T2
+"same field, as published (every object)",1.2,2.5,7515,16,9.6103,2.0242,23693,42,0.0365,1.4253,P_T1+P_T2
+"same field, as published (every object)",2.5,5.0,7515,50,23.4686,3.2311,23693,86,0.0,3.4127,P_T1+P_T2
+"same field, as published (every object)",0.274,1.2,7515,3,13.0582,4.9005,23693,44,0.9998,-1.9352,P_T1+P_T2
+"same field, as published (every object)",0.274,5.0,7515,69,46.1371,6.2091,23693,172,0.001,2.2046,P_T1+P_T2
+"same field, eligible objects only",0.274,0.6,2642,2,4.0667,1.5221,5631,23,0.9132,-0.9947,P_T1+P_T2
+"same field, eligible objects only",0.6,1.2,2642,1,8.8584,3.9739,5631,20,0.9999,-1.9177,P_T1+P_T2
+"same field, eligible objects only",1.2,2.5,2642,15,13.3477,2.9171,5631,38,0.3608,0.3408,P_T1+P_T2
+"same field, eligible objects only",2.5,5.0,2642,42,35.3484,5.3694,5631,78,0.1506,0.7903,P_T1+P_T2
+"same field, eligible objects only",0.274,1.2,2642,3,12.9251,4.2554,5631,43,0.9998,-2.1602,P_T1+P_T2
+"same field, eligible objects only",0.274,5.0,2642,60,61.6212,7.4464,5631,159,0.5989,-0.1509,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,0.6,3162,2,10.2276,2.5087,5744,23,0.9996,-2.8569,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",0.6,1.2,3162,2,14.036,3.3974,5744,21,1.0,-3.2706,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",1.2,2.5,3162,18,22.6725,4.1498,5744,41,0.8633,-0.7873,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",2.5,5.0,3162,55,45.8356,5.9966,5744,81,0.1027,0.9609,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,1.2,3162,4,24.2636,4.2233,5744,44,1.0,-4.3364,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,5.0,3162,77,92.7717,8.4271,5744,166,0.9577,-1.2964,P_T1+P_T2
+
+### published sample: rates_allq_SF.csv
+comparison,sep_lo,sep_hi,n_parents,obs,exp_from_controls,exp_err,n_controls,control_companions,p_poisson,sigma,cls
+"pooled, as published (every object)",0.07,0.15,6773,3,17.2758,3.0747,23987,48,1.0,-4.0453,P_T1
+"pooled, as published (every object)",0.15,0.3,6773,16,24.8814,5.0977,23987,60,0.9765,-1.3707,P_T1
+"pooled, as published (every object)",0.3,0.6,6773,24,27.2193,5.0936,23987,76,0.7572,-0.4555,P_T1
+"pooled, as published (every object)",0.6,1.2,6773,64,31.1676,4.9205,23987,123,0.0,3.4957,P_T1
+"pooled, as published (every object)",1.2,2.5,6773,207,95.3085,7.5993,23987,425,0.0,6.8644,P_T1
+"pooled, as published (every object)",2.5,5.0,6773,630,288.3474,13.8132,23987,1353,0.0,11.9252,P_T1
+"pooled, objects with two usable filter-A exposures",0.07,0.15,5624,3,29.7267,8.4264,12606,48,1.0,-3.1068,P_T1
+"pooled, objects with two usable filter-A exposures",0.15,0.3,5624,16,29.9634,5.958,12606,60,0.998,-1.9458,P_T1
+"pooled, objects with two usable filter-A exposures",0.3,0.6,5624,24,38.791,8.0975,12606,76,0.9956,-1.5629,P_T1
+"pooled, objects with two usable filter-A exposures",0.6,1.2,5624,64,43.658,6.0886,12606,123,0.0023,2.0234,P_T1
+"pooled, objects with two usable filter-A exposures",1.2,2.5,5624,207,144.1892,9.9921,12606,425,0.0,3.5857,P_T1
+"pooled, objects with two usable filter-A exposures",2.5,5.0,5624,630,445.5381,18.0987,12606,1353,0.0,5.9611,P_T1
+"same field, objects with two usable filter-A exposures",0.07,0.15,5013,2,22.0067,8.9671,12276,48,1.0,-2.2039,P_T1
+"same field, objects with two usable filter-A exposures",0.15,0.3,5013,15,24.4564,6.7114,12276,60,0.984,-1.2204,P_T1
+"same field, objects with two usable filter-A exposures",0.3,0.6,5013,21,28.9097,8.0856,12276,73,0.9472,-0.8511,P_T1
+"same field, objects with two usable filter-A exposures",0.6,1.2,5013,60,43.0159,8.8709,12276,116,0.0082,1.4422,P_T1
+"same field, objects with two usable filter-A exposures",1.2,2.5,5013,185,123.733,8.5818,12276,384,0.0,3.8095,P_T1
+"same field, objects with two usable filter-A exposures",2.5,5.0,5013,565,434.6037,21.0989,12276,1249,0.0,4.1027,P_T1
+"pooled, as published (every object)",0.07,0.15,7954,3,19.9326,3.4389,23987,48,1.0,-4.3975,P_T1+P_T2
+"pooled, as published (every object)",0.15,0.3,7954,17,28.3044,5.6379,23987,60,0.9912,-1.6185,P_T1+P_T2
+"pooled, as published (every object)",0.3,0.6,7954,30,31.3147,5.6757,23987,76,0.6169,-0.1667,P_T1+P_T2
+"pooled, as published (every object)",0.6,1.2,7954,75,36.7941,5.5714,23987,123,0.0,3.7102,P_T1+P_T2
+"pooled, as published (every object)",1.2,2.5,7954,276,114.1965,8.7205,23987,425,0.0,8.6236,P_T1+P_T2
+"pooled, as published (every object)",2.5,5.0,7954,806,344.4644,15.6975,23987,1353,0.0,14.227,P_T1+P_T2
+"pooled, objects with two usable filter-A exposures",0.07,0.15,6648,3,33.5793,8.7633,12606,48,1.0,-3.4232,P_T1+P_T2
+"pooled, objects with two usable filter-A exposures",0.15,0.3,6648,17,34.6127,6.6279,12606,60,0.9997,-2.2564,P_T1+P_T2
+"pooled, objects with two usable filter-A exposures",0.3,0.6,6648,30,44.6999,8.7341,12606,76,0.9918,-1.4259,P_T1+P_T2
+"pooled, objects with two usable filter-A exposures",0.6,1.2,6648,75,52.3722,7.0015,12606,123,0.0019,2.0319,P_T1+P_T2
+"pooled, objects with two usable filter-A exposures",1.2,2.5,6648,276,174.8529,11.6723,12606,425,0.0,4.9817,P_T1+P_T2
+"pooled, objects with two usable filter-A exposures",2.5,5.0,6648,806,539.0046,20.9563,12606,1353,0.0,7.5664,P_T1+P_T2
+"same field, objects with two usable filter-A exposures",0.07,0.15,5977,2,26.1118,10.036,12292,48,1.0,-2.379,P_T1+P_T2
+"same field, objects with two usable filter-A exposures",0.15,0.3,5977,16,28.1302,7.1876,12292,60,0.9949,-1.4747,P_T1+P_T2
+"same field, objects with two usable filter-A exposures",0.3,0.6,5977,27,37.944,10.0003,12292,73,0.9736,-0.9711,P_T1+P_T2
+"same field, objects with two usable filter-A exposures",0.6,1.2,5977,71,55.0936,11.6485,12292,116,0.0222,1.1064,P_T1+P_T2
+"same field, objects with two usable filter-A exposures",1.2,2.5,5977,250,159.3932,12.0548,12292,385,0.0,4.5571,P_T1+P_T2
+"same field, objects with two usable filter-A exposures",2.5,5.0,5977,732,558.8745,27.9264,12292,1250,0.0,4.4525,P_T1+P_T2
+
+### published sample: control_companions_by_kind.csv
+sep_lo,sep_hi,kind,n_eligible,companions,per_1000
+0.274,0.6,S,4025,22,5.466
+0.274,0.6,F,1832,1,0.546
+0.6,1.2,S,4025,17,4.224
+0.6,1.2,F,1832,4,2.183
+1.2,2.5,S,4025,23,5.714
+1.2,2.5,F,1832,19,10.371
+2.5,5.0,S,4025,37,9.193
+2.5,5.0,F,1832,49,26.747
+0.274,1.2,S,4025,39,9.689
+0.274,1.2,F,1832,5,2.729
+0.274,5.0,S,4025,99,24.596
+0.274,5.0,F,1832,73,39.847
+
+### published sample, no field left out: g1like_SF.csv
+comparison,sep_lo,sep_hi,n_parents,obs,exp_from_controls,exp_err,n_controls,control_companions,p_poisson,sigma,cls
+"pooled, as published (every object)",0.274,0.6,7443,3,7.4573,1.6218,24819,29,0.9791,-1.8785,P_T1
+"pooled, as published (every object)",0.6,1.2,7443,5,11.4961,3.3997,24819,34,0.9892,-1.5964,P_T1
+"pooled, as published (every object)",1.2,2.5,7443,33,24.5889,4.8072,24819,86,0.0604,1.1229,P_T1
+"pooled, as published (every object)",2.5,5.0,7443,88,68.9218,6.7049,24819,247,0.0151,1.6546,P_T1
+"pooled, as published (every object)",0.274,1.2,7443,8,18.9534,3.7667,24819,63,0.9984,-2.3253,P_T1
+"pooled, as published (every object)",0.274,5.0,7443,129,112.4641,9.0694,24819,396,0.0676,1.1377,P_T1
+"pooled, eligible objects only",0.274,0.6,3220,3,11.2557,2.4708,5974,27,0.999,-2.736,P_T1
+"pooled, eligible objects only",0.6,1.2,3220,5,12.2181,2.6612,5974,27,0.9935,-2.0766,P_T1
+"pooled, eligible objects only",1.2,2.5,3220,33,38.7736,5.696,5974,68,0.8435,-0.7137,P_T1
+"pooled, eligible objects only",2.5,5.0,3220,88,99.2267,7.8949,5974,169,0.8819,-0.9157,P_T1
+"pooled, eligible objects only",0.274,1.2,3220,8,23.4738,3.6314,5974,54,0.9999,-3.3617,P_T1
+"pooled, eligible objects only",0.274,5.0,3220,129,161.4742,10.3904,5974,291,0.9963,-2.1096,P_T1
+"same field, as published (every object)",0.274,0.6,6926,3,13.505,6.1348,24530,29,0.9999,-1.6479,P_T1
+"same field, as published (every object)",0.6,1.2,6926,4,17.4837,4.4267,24530,34,1.0,-2.7758,P_T1
+"same field, as published (every object)",1.2,2.5,6926,30,54.9232,10.4287,24530,86,0.9999,-2.1158,P_T1
+"same field, as published (every object)",2.5,5.0,6926,83,180.4861,19.7758,24530,247,1.0,-4.4773,P_T1
+"same field, as published (every object)",0.274,1.2,6926,7,30.9887,7.5651,24530,63,1.0,-2.9932,P_T1
+"same field, as published (every object)",0.274,5.0,6926,120,266.398,23.6024,24530,396,1.0,-5.6262,P_T1
+"same field, eligible objects only",0.274,0.6,2700,3,21.6043,9.499,5746,27,1.0,-1.9268,P_T1
+"same field, eligible objects only",0.6,1.2,2700,4,22.0485,6.7902,5746,26,1.0,-2.5497,P_T1
+"same field, eligible objects only",1.2,2.5,2700,29,96.2163,17.7244,5746,65,1.0,-3.6285,P_T1
+"same field, eligible objects only",2.5,5.0,2700,75,310.2486,32.8519,5746,163,1.0,-6.9243,P_T1
+"same field, eligible objects only",0.274,1.2,2700,7,43.6528,11.6763,5746,53,1.0,-3.0615,P_T1
+"same field, eligible objects only",0.274,5.0,2700,111,450.1178,39.1119,5746,281,1.0,-8.372,P_T1
+"pooled, eligible, matched in number of usable exposures",0.274,0.6,3173,3,12.8963,3.0607,5882,27,0.9998,-2.814,P_T1
+"pooled, eligible, matched in number of usable exposures",0.6,1.2,3173,5,20.2603,4.4072,5882,28,1.0,-3.0879,P_T1
+"pooled, eligible, matched in number of usable exposures",1.2,2.5,3173,33,43.0498,6.3007,5882,70,0.951,-1.1787,P_T1
+"pooled, eligible, matched in number of usable exposures",2.5,5.0,3173,88,116.6198,10.9515,5882,166,0.9975,-1.9847,P_T1
+"pooled, eligible, matched in number of usable exposures",0.274,1.2,3173,8,33.1566,5.3657,5882,55,1.0,-4.1475,P_T1
+"pooled, eligible, matched in number of usable exposures",0.274,5.0,3173,129,192.8262,13.7268,5882,291,1.0,-3.5824,P_T1
+"pooled, as published (every object)",0.274,0.6,1428,3,1.5403,0.3455,24663,28,0.2013,0.8265,P_T2
+"pooled, as published (every object)",0.6,1.2,1428,3,2.8042,1.2628,24663,31,0.5316,0.0913,P_T2
+"pooled, as published (every object)",1.2,2.5,1428,14,7.3193,1.5266,24663,86,0.018,1.6532,P_T2
+"pooled, as published (every object)",2.5,5.0,1428,55,23.0959,2.318,24663,241,0.0,4.1061,P_T2
+"pooled, as published (every object)",0.274,1.2,1428,6,4.3445,1.3092,24663,59,0.2708,0.5961,P_T2
+"pooled, as published (every object)",0.274,5.0,1428,75,34.7597,3.0689,24663,386,0.0,4.3797,P_T2
+"pooled, eligible objects only",0.274,0.6,489,3,2.1386,0.4868,5961,27,0.3608,0.4788,P_T2
+"pooled, eligible objects only",0.6,1.2,489,3,1.7674,0.4201,5961,27,0.2607,0.6916,P_T2
+"pooled, eligible objects only",1.2,2.5,489,14,4.433,0.664,5961,68,0.0002,2.5176,P_T2
+"pooled, eligible objects only",2.5,5.0,489,55,11.3918,1.0421,5961,169,0.0,5.8229,P_T2
+"pooled, eligible objects only",0.274,1.2,489,6,3.906,0.6429,5961,54,0.2004,0.8269,P_T2
+"pooled, eligible objects only",0.274,5.0,489,75,19.7308,1.3929,5961,291,0.0,6.301,P_T2
+"same field, as published (every object)",0.274,0.6,1368,3,4.8334,2.3395,22868,26,0.8606,-0.6299,P_T2
+"same field, as published (every object)",0.6,1.2,1368,3,5.4478,2.6106,22868,29,0.9083,-0.7813,P_T2
+"same field, as published (every object)",1.2,2.5,1368,14,18.16,3.8075,22868,85,0.8654,-0.7793,P_T2
+"same field, as published (every object)",2.5,5.0,1368,55,64.407,7.3539,22868,239,0.8938,-0.9007,P_T2
+"same field, as published (every object)",0.274,1.2,1368,6,10.2812,3.5055,22868,55,0.9428,-1.0011,P_T2
+"same field, as published (every object)",0.274,5.0,1368,75,92.8482,8.9925,22868,379,0.9747,-1.4296,P_T2
+"same field, eligible objects only",0.274,0.6,403,3,6.4408,3.1462,4972,24,0.955,-0.958,P_T2
+"same field, eligible objects only",0.6,1.2,403,3,4.0598,1.3044,4972,23,0.7705,-0.4888,P_T2
+"same field, eligible objects only",1.2,2.5,403,14,23.8728,5.2212,4972,61,0.9886,-1.537,P_T2
+"same field, eligible objects only",2.5,5.0,403,55,77.8779,9.8826,4972,139,0.9973,-1.8516,P_T2
+"same field, eligible objects only",0.274,1.2,403,6,10.5007,3.4059,4972,47,0.9496,-1.0728,P_T2
+"same field, eligible objects only",0.274,5.0,403,75,112.2514,11.6845,4972,247,0.9999,-2.5613,P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,0.6,486,3,2.552,0.5699,5433,26,0.4694,0.2457,P_T2
+"pooled, eligible, matched in number of usable exposures",0.6,1.2,486,3,3.0354,0.6676,5433,25,0.5847,-0.0191,P_T2
+"pooled, eligible, matched in number of usable exposures",1.2,2.5,486,14,5.4693,0.866,5433,58,0.0016,2.2212,P_T2
+"pooled, eligible, matched in number of usable exposures",2.5,5.0,486,55,15.0764,1.4613,5433,145,0.0,5.2817,P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,1.2,486,6,5.5873,0.8777,5433,51,0.486,0.1586,P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,5.0,486,75,26.133,1.912,5433,254,0.0,5.51,P_T2
+"pooled, as published (every object)",0.274,0.6,8871,6,8.9975,1.9604,24819,29,0.8842,-0.9554,P_T1+P_T2
+"pooled, as published (every object)",0.6,1.2,8871,8,14.3004,3.9776,24819,34,0.9732,-1.2909,P_T1+P_T2
+"pooled, as published (every object)",1.2,2.5,8871,47,31.9082,5.7978,24819,86,0.0073,1.6809,P_T1+P_T2
+"pooled, as published (every object)",2.5,5.0,8871,143,92.0176,8.0102,24819,247,0.0,3.5421,P_T1+P_T2
+"pooled, as published (every object)",0.274,1.2,8871,14,23.2979,4.4344,24819,63,0.9849,-1.6025,P_T1+P_T2
+"pooled, as published (every object)",0.274,5.0,8871,204,147.2237,10.837,24819,396,0.0,3.1668,P_T1+P_T2
+"pooled, eligible objects only",0.274,0.6,3709,6,13.3943,2.9313,5974,27,0.9917,-1.9357,P_T1+P_T2
+"pooled, eligible objects only",0.6,1.2,3709,8,13.9855,3.0505,5974,27,0.9681,-1.4388,P_T1+P_T2
+"pooled, eligible objects only",1.2,2.5,3709,47,43.2066,6.2988,5974,68,0.3015,0.4075,P_T1+P_T2
+"pooled, eligible objects only",2.5,5.0,3709,143,110.6185,8.8404,5974,169,0.0018,2.1775,P_T1+P_T2
+"pooled, eligible objects only",0.274,1.2,3709,14,27.3798,4.2306,5974,54,0.9982,-2.369,P_T1+P_T2
+"pooled, eligible objects only",0.274,5.0,3709,204,181.2049,11.6501,5974,291,0.0509,1.2367,P_T1+P_T2
+"same field, as published (every object)",0.274,0.6,8294,6,18.3384,8.4658,24530,29,0.9997,-1.4,P_T1+P_T2
+"same field, as published (every object)",0.6,1.2,8294,7,22.9315,6.1801,24530,34,1.0,-2.3698,P_T1+P_T2
+"same field, as published (every object)",1.2,2.5,8294,44,73.0832,14.1432,24530,86,0.9999,-1.8617,P_T1+P_T2
+"same field, as published (every object)",2.5,5.0,8294,138,244.8931,26.8915,24530,247,1.0,-3.6426,P_T1+P_T2
+"same field, as published (every object)",0.274,1.2,8294,13,41.2699,10.4816,24530,63,1.0,-2.5504,P_T1+P_T2
+"same field, as published (every object)",0.274,5.0,8294,195,359.2462,32.1411,24530,396,1.0,-4.6869,P_T1+P_T2
+"same field, eligible objects only",0.274,0.6,3103,6,28.0451,12.6109,5746,27,1.0,-1.716,P_T1+P_T2
+"same field, eligible objects only",0.6,1.2,3103,7,26.1084,8.0861,5746,26,1.0,-2.2459,P_T1+P_T2
+"same field, eligible objects only",1.2,2.5,3103,43,120.0891,22.8081,5746,65,1.0,-3.2483,P_T1+P_T2
+"same field, eligible objects only",2.5,5.0,3103,130,388.1265,42.4809,5746,163,1.0,-5.8686,P_T1+P_T2
+"same field, eligible objects only",0.274,1.2,3103,13,54.1535,14.9806,5746,53,1.0,-2.6708,P_T1+P_T2
+"same field, eligible objects only",0.274,5.0,3103,186,562.3692,50.4902,5746,281,1.0,-7.1964,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,0.6,3659,6,15.4483,3.6072,5882,27,0.998,-2.1669,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",0.6,1.2,3659,8,23.2957,5.0441,5882,28,0.9999,-2.6449,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",1.2,2.5,3659,47,48.5191,7.109,5882,70,0.6056,-0.1538,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",2.5,5.0,3659,143,131.6961,12.343,5882,166,0.1728,0.6577,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,1.2,3659,14,38.7439,6.2012,5882,55,1.0,-3.4164,P_T1+P_T2
+"pooled, eligible, matched in number of usable exposures",0.274,5.0,3659,204,218.9592,15.5352,5882,291,0.8522,-0.7089,P_T1+P_T2
+
+### published sample, the two positive-control-only objects removed (14_grade.py --dropobj): g1like_vs_controls.csv
+cls,sep_lo,sep_hi,n_parents,obs_g1like,exp_from_controls,exp_err,p_poisson
+P_T1,0.274,0.6,6773,2,5.376763220242178,1.3214591787803756,0.9705217502408358
+P_T1,0.6,1.2,6773,2,5.404471454619725,1.3931560675600563,0.9712027402351949
+P_T1,1.2,2.5,6773,15,14.591221163861617,4.218506239737382,0.49197185985647357
+P_T1,2.5,5.0,6773,50,29.45485420480703,3.6957107837934915,0.0003496067074191132
+P_T1,0.274,5.0,6773,69,54.82731004353055,5.928002301105578,0.036048721111171224
+P_T2,0.274,0.6,1181,0,1.024810152623852,0.26169788694587964,1.0
+P_T2,0.6,1.2,1181,0,1.043071988329172,0.27606549927212165,1.0
+P_T2,1.2,2.5,1181,3,2.53252922475638,0.5550136485586487,0.46450358838515177
+P_T2,2.5,5.0,1181,5,5.266915989122695,0.6224845880093127,0.6050304612247925
+P_T2,0.274,5.0,1181,8,9.8673273548321,0.916637963601667,0.7675898257015853
+P_C75only,0.274,0.6,198,0,0.04042996522328698,0.0217014725724084,1.0
+P_C75only,0.6,1.2,198,0,0.08352679037731,0.032765100333759796,1.0
+P_C75only,1.2,2.5,198,0,0.2935386157699749,0.06795315649044915,1.0
+P_C75only,2.5,5.0,198,0,0.8120878871479795,0.11467270285600757,1.0
+P_C75only,0.274,5.0,198,0,1.2295832585185515,0.13896749968611372,1.0
+
+### published sample, the two positive-control-only objects removed: g1like_field_matched.csv
+cls,sep_lo,sep_hi,n_parents,obs_g1like,exp_from_controls,exp_err,p_poisson
+P_T1,0.274,0.6,6369,2,1.997497570895201,0.7489647223182773,0.5933163926420094
+P_T1,0.6,1.2,6369,1,7.14500398390826,3.0080066751228887,0.9992112049136033
+P_T1,1.2,2.5,6369,13,7.532587651857622,1.6165486212851226,0.0438694584989793
+P_T1,2.5,5.0,6369,45,19.115415661171507,2.659411792662747,3.2484062542752827e-07
+P_T1,0.274,5.0,6369,61,35.790504867832595,4.39257929248792,7.823592531213613e-05
+P_T2,0.274,0.6,1146,0,0.5435740399982789,0.17260000481480325,1.0
+P_T2,0.6,1.2,1146,0,3.372126549741497,2.4869562760352797,1.0
+P_T2,1.2,2.5,1146,3,2.077756183235295,0.45618181457466306,0.3443594961536687
+P_T2,2.5,5.0,1146,5,4.35314486967366,0.6902678317443022,0.4398138987233488
+P_T2,0.274,5.0,1146,8,10.346601642648729,2.626654489662268,0.809392818832569
+P_C75only,0.274,0.6,198,0,0.028169014084507043,0.010646886563640203,1.0
+P_C75only,0.6,1.2,198,0,0.008048289738430584,0.00569100025099837,1.0
+P_C75only,1.2,2.5,198,0,0.38984583718431093,0.13354267096248695,1.0
+P_C75only,2.5,5.0,198,0,0.7211904155625724,0.17692024991316815,1.0
+P_C75only,0.274,5.0,198,0,1.1472535565698208,0.2219913590086083,1.0
+

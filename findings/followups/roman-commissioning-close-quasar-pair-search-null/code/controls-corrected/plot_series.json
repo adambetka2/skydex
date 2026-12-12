@@ -1,0 +1,89 @@
+{
+ "mode": "scatter",
+ "x_label": "Separation (arcsec, bin centre)",
+ "y_label": "Similar-colour companions per separation bin",
+ "x_log": true,
+ "series": [
+  {
+   "label": "Strong parents with the needed exposures (observed)",
+   "color": "#257de0",
+   "style": "points",
+   "points": [
+    [
+     0.405,
+     2,
+     1.41
+    ],
+    [
+     0.849,
+     1,
+     1.0
+    ],
+    [
+     1.732,
+     12,
+     3.46
+    ],
+    [
+     3.536,
+     37,
+     6.08
+    ]
+   ]
+  },
+  {
+   "label": "Expected from controls with the needed exposures (corrected)",
+   "color": "#f47230",
+   "style": "line+points",
+   "points": [
+    [
+     0.405,
+     3.48,
+     1.44
+    ],
+    [
+     0.849,
+     7.67,
+     3.42
+    ],
+    [
+     1.732,
+     11.61,
+     2.65
+    ],
+    [
+     3.536,
+     32.57,
+     5.11
+    ]
+   ]
+  },
+  {
+   "label": "Expected as in the entry, for all its strong parents (every control counted)",
+   "color": "#00b894",
+   "style": "line+points",
+   "points": [
+    [
+     0.405,
+     2.0,
+     0.75
+    ],
+    [
+     0.849,
+     7.14,
+     3.01
+    ],
+    [
+     1.732,
+     7.53,
+     1.62
+    ],
+    [
+     3.536,
+     19.12,
+     2.66
+    ]
+   ]
+  }
+ ]
+}
