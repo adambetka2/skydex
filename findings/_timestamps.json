@@ -3114,6 +3114,10 @@
       "at": "2026-12-12T00:25:00Z",
       "sha": "6aedaab"
     },
+    "roman-j052226-692032-hour-long-brightening/second-search-moving-object-test": {
+      "at": "2026-12-12T09:25:09Z",
+      "sha": "62b8fb4"
+    },
     "roman-j092338-265538-transient/latent-image-check": {
       "at": "2026-12-12T06:06:17Z",
       "sha": "96c3fa4"
@@ -3428,6 +3432,9 @@
       "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_controls.webp",
       "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_linesearch.webp",
       "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_spectrum.webp"
+    ],
+    "roman-j052226-692032-hour-long-brightening/second-search-moving-object-test": [
+      "findings/followups/roman-j052226-692032-hour-long-brightening/assets/second-search-moving-object-test/halfshift_wfi04_d1_46793.png"
     ],
     "roman-white-dwarf-infrared-excess-search/companion-tests": [
       "findings/followups/roman-white-dwarf-infrared-excess-search/assets/companion-tests/j1701_tests.webp"
