@@ -1,0 +1,34 @@
+# version=2022
+# observatory
+! mpcCode 289
+! name Nancy Grace Roman Space Telescope
+# submitter
+! name Henry Paradiz
+# observers
+! name Nancy Grace Roman Space Telescope
+# measurers
+! name Henry Paradiz
+# telescope
+! name Nancy Grace Roman Space Telescope
+! design Three-mirror anastigmat
+! aperture 2.4
+! detector WFI H4RG-10 HgCdTe CMOS
+# software
+! astrometry Roman L4 PSF centroids registered to local F146 stars with Gaia DR3 WCS
+! photometry Roman L4 catalog PSF flux
+! objectDetection Navi Harness with GPT 6-2/6.3 Astra
+# fundingSource personal
+# comment
+! line Local candidate J053523.2-054906 (HPF35232). Unconfirmed, one observing night.
+! line Roman Program 1083, WFI06. WFI Level 2 calibration version 1.2.0.
+! line UTC midpoints. Geocentric ICRF positions from JPL Horizons, target -211, center 399.
+! line Magnitudes are AB. Roman filter names and frame counts are in remarks.
+trkSub|obsSubID|mode|stn|sys|ctr|pos1|pos2|pos3|obsTime|ra|dec|rmsRA|rmsDec|astCat|mag|rmsMag|band|exp|notes|remarks
+HPF35232|HPF35232-F062-E0002|CMO|289|ICRF_KM|399|1416055.100|-244468.910|-292817.574|2026-10-08T10:19:57.858000Z|83.84804574|-5.81525305|||Gaia3|26.215|0.1649|UNK|294.1|Z|Roman 1083 WFI06 F062 E0002, single exposure, 118.599 nJy AB
+HPF35232|HPF35232-F062-E0003|CMO|289|ICRF_KM|399|1416090.151|-244435.685|-292786.917|2026-10-08T10:25:29.866000Z|83.84802945|-5.81530549|||Gaia3|25.971|0.1346|UNK|294.1|Z|Roman 1083 WFI06 F062 E0003, single exposure, 148.417 nJy AB
+HPF35232|HPF35232-F106-E0003|CMO|289|ICRF_KM|399|1417527.539|-243061.449|-291519.047|2026-10-08T14:13:16.112000Z|83.84706334|-5.81788134|||Gaia3|25.464|0.1073|IR|294.1|Z|Roman 1083 WFI06 F106 E0003, single exposure, 236.779 nJy AB
+HPF35232|HPF35232-F158-E0002|CMO|289|ICRF_KM|399|1417813.941|-242784.860|-291263.911|2026-10-08T14:58:51.163999Z|83.84687216|-5.81838737|||Gaia3|25.729|0.1512|IR|294.1|Z|Roman 1083 WFI06 F158 E0002, single exposure, 185.599 nJy AB
+HPF35232|HPF35232-F158-E0003|CMO|289|ICRF_KM|399|1417848.679|-242751.249|-291232.909|2026-10-08T15:04:23.170999Z|83.84684112|-5.81845981|||Gaia3|25.144|0.0897|IR|294.1|Z|Roman 1083 WFI06 F158 E0003, single exposure, 318.078 nJy AB
+HPF35232|HPF35232-F146-E0001|CMO|289|ICRF_KM|399|1419155.610|-241476.630|-290057.398|2026-10-08T18:33:17.694000Z|83.84596161|-5.82080480|||Gaia3|25.014|0.0444|IR|294.1|Z|Roman 1083 WFI06 F146 E0001, single exposure, 358.349 nJy AB
+HPF35232|HPF35232-F146-E0002|CMO|289|ICRF_KM|399|1419190.107|-241442.717|-290026.127|2026-10-08T18:38:49.701500Z|83.84593834|-5.82086343|||Gaia3|24.774|0.0349|IR|294.1|Z|Roman 1083 WFI06 F146 E0002, single exposure, 446.962 nJy AB
+HPF35232|HPF35232-F146-E0003|CMO|289|ICRF_KM|399|1419224.598|-241408.797|-289994.850|2026-10-08T18:44:21.709000Z|83.84591408|-5.82093102|||Gaia3|24.504|0.0293|IR|294.1|Z|Roman 1083 WFI06 F146 E0003, single exposure, 573.456 nJy AB
