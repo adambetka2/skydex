@@ -445,13 +445,13 @@ def verify_masses_and_light(data, orb, k1, k1_err):
     check("pair Ks fraction", pair_ks, lum["pair_ks_fraction"])
     sep_single = (ratio - (1 - single_g / b)) / ratio_err
     sep_pair = (ratio - (1 - pair_g / b)) / ratio_err
-    check("single-dwarf exclusion (sigma)", sep_single, lum["single_dwarf_separation_sigma"], rel_tol=1e-6)
+    check("single-dwarf template separation (formal sigma)", sep_single, lum["single_dwarf_separation_sigma"], rel_tol=1e-6)
     check("pair tension (sigma)", sep_pair, lum["pair_separation_sigma"], rel_tol=1e-6)
     check("pair Ks contrast", (mk2 - 2.5 * math.log10(2)) - (abs_ks + 2.5 * math.log10(1 - pair_ks)), lum["pair_delta_ks_mag"])
     require(sep_single > 5 and sep_pair < 3, "Light-budget conclusions changed")
     print(f"a0/a1 = {ratio:.4f} +- {ratio_err:.4f} (corrected parallax), {ratio_raw:.4f} (raw); companion G light < {100 * beta3:.2f}% (3 sigma)")
     print(f"Mass function {f_ast:.5f} Msun; M2 = {m2:.4f} Msun dark, {m2_rv:.4f} Msun from the RV orbit (M1 = {m1:.4f})")
-    print(f"Single {m2:.3f} Msun dwarf: G fraction {100 * single_g:.2f}% -> excluded at {sep_single:.1f} sigma; "
+    print(f"Single {m2:.3f} Msun dwarf: G fraction {100 * single_g:.2f}% -> {sep_single:.1f} formal sigma (fixed luminosity); "
           f"pair of {m2 / 2:.3f} Msun dwarfs: {100 * pair_g:.2f}% -> {sep_pair:.1f} sigma (not excluded)")
     return m2, b, beta3
 
@@ -485,7 +485,7 @@ def verify_white_dwarf(data, m2, beta3):
     limit_g = data["photometry"]["phot_g_mean_mag"] - 2.5 * math.log10(beta3)
     t_g = teff_at(limit_g, wd["g_lambda_m"], radius, dist)
     check("G-light temperature limit", t_g, wd["wd_teff_max_g_light_k"], rel_tol=1e-6)
-    print(f"White dwarf (R = {radius:.4f} Rsun at {dist:.2f} pc): Teff < {t_fuv:,.0f} K from GALEX FUV, < {t_g:,.0f} K from the optical light bound")
+    print(f"If a white dwarf (R = {radius:.4f} Rsun at {dist:.2f} pc): Teff < {t_fuv:,.0f} K from GALEX FUV, < {t_g:,.0f} K from the optical light bound")
 
 
 def verify_long_baseline(data, orb):
