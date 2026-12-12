@@ -1,0 +1,17 @@
+star,ra,dec,inst_mag,amp_p2p,eta,shape,t_faint_h,t_bright_h,confidence,eta_group_shuffled_min,passes_rule_added_later
+12718,266.644722,-29.226361,-11.365025,0.247544,0.086056,steady brightening over 5 h (0.26 mag),0.045591,4.277498,normal,0.379954,False
+16720,266.572750,-29.249633,-12.462591,0.264132,0.095554,steady fading over 5 h (0.26 mag),5.006916,0.000000,normal,0.499148,False
+22454,266.577703,-29.154019,-10.598032,0.176744,0.116663,steady fading over 5 h (0.18 mag),5.006916,0.000000,normal,0.492282,False
+20321,266.591163,-29.171481,-10.280959,0.222193,0.140195,steady fading over 5 h (0.24 mag),4.984121,0.068386,lower (pixel ratio below catalog),0.566171,False
+20392,266.664256,-29.217600,-10.076948,0.303483,0.149472,"0.3 mag rise over 2.5 h, then flat",0.091182,3.138511,lower (pixel ratio below catalog),0.277573,False
+15817,266.675883,-29.209017,-11.022136,0.262542,0.150862,single dip (eclipse-like) inside the window,1.660438,4.984121,normal,0.317900,False
+20271,266.651865,-29.245238,-11.309445,0.264151,0.161455,single dip (eclipse-like) inside the window,3.229693,0.022796,normal,0.356897,False
+15081,266.542427,-29.179858,-11.949374,0.333027,0.183507,"flat for ~2.5 h, then fading 0.3 mag",4.652911,0.022796,normal,0.627532,True
+16744,266.657676,-29.193222,-11.010037,0.294832,0.185566,"smooth 0.3 mag dip, minimum at ~2.4 h (eclipse-like or pulsation)",2.445944,0.807152,"normal (brighter neighbour at 1.47"" is itself flat)",0.371425,False
+5974,266.592305,-29.154062,-12.274717,0.279694,0.222118,"flat, then 0.25 mag drop starting ~3.5 h (possible eclipse ingress)",4.277498,2.400353,lower (passes only via the later-added range rule; 29 points; dither residuals repeat),0.556294,True
+24625,266.585021,-29.209198,-10.706475,0.144601,0.228170,fading 0.15 mag in steps over 5 h,3.945313,0.068386,normal,0.428458,False
+4152,266.570332,-29.182037,-13.629543,0.541027,0.278599,known EB OGLE-BLG-ECL-098452 (canary),2.377557,4.652911,known,0.188328,True
+18966,266.649152,-29.226137,-10.531660,0.106010,0.290268,0.1 mag fade then partial recovery (shallow dip),3.589422,0.045591,"lower (equal-brightness neighbour at 0.88"")",0.445219,False
+11502,266.575058,-29.222086,-12.764627,0.185848,0.302007,"single 0.19 mag brightening, peak at ~2.5 h",0.000000,2.445944,normal,0.425083,False
+17751,266.556368,-29.215067,-12.184510,0.145134,0.322462,"0.17 mag rise over 3.5 h, then slight fall",0.045591,3.945313,normal,0.445269,False
+12785,266.625890,-29.226423,-11.617264,0.182492,0.377517,short ~1 h dip of 0.17 mag at ~1.6 h (eclipse-like),1.569256,3.589422,normal,0.321201,True

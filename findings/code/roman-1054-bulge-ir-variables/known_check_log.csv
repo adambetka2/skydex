@@ -1,0 +1,147 @@
+star,radius_arcsec,service,ra,dec,queried_utc,canary,status,detail
+12718,2.0,simbad,266.6447219508756,-29.22636100664397,2026-12-11T17:01:48+00:00,theta1 Ori C,error,"DALServiceError: Unable to access the capabilities endpoint at:
+- https://simbad.harvard.edu/simbad/sim-tap/capabilities: Connection failed (Possible causes: incorrect URL, DNS issue, or service is do"
+12718,1.0,gaia,266.6447219508756,-29.22636100664397,2026-12-11T17:49:42+00:00,HD 209458,no-match,
+12718,5.0,vsx,266.6447219508756,-29.22636100664397,2026-12-11T17:49:54+00:00,Betelgeuse,no-match,
+12718,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.6447219508756,-29.22636100664397,2026-12-11T17:49:57+00:00,ok,no-match,
+12718,2.0,OGLE bulge periodic (II/213),266.6447219508756,-29.22636100664397,2026-12-11T17:49:58+00:00,none available (coverage unknown),no-match,
+16720,2.0,simbad,266.5727500450672,-29.249632819944836,2026-12-11T17:49:59+00:00,theta1 Ori C,no-match,
+16720,1.0,gaia,266.5727500450672,-29.249632819944836,2026-12-11T17:50:05+00:00,HD 209458,no-match,
+16720,5.0,vsx,266.5727500450672,-29.249632819944836,2026-12-11T17:50:19+00:00,Betelgeuse,no-match,
+16720,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.5727500450672,-29.249632819944836,2026-12-11T17:50:24+00:00,ok,no-match,
+16720,2.0,OGLE bulge periodic (II/213),266.5727500450672,-29.249632819944836,2026-12-11T17:50:26+00:00,none available (coverage unknown),no-match,
+22454,2.0,simbad,266.57770348907843,-29.154018778108565,2026-12-11T17:50:29+00:00,theta1 Ori C,no-match,
+22454,1.0,gaia,266.57770348907843,-29.154018778108565,2026-12-11T17:50:37+00:00,HD 209458,no-match,
+22454,5.0,vsx,266.57770348907843,-29.154018778108565,2026-12-11T17:50:52+00:00,Betelgeuse,no-match,
+22454,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.57770348907843,-29.154018778108565,2026-12-11T17:50:56+00:00,ok,no-match,
+22454,2.0,OGLE bulge periodic (II/213),266.57770348907843,-29.154018778108565,2026-12-11T17:50:58+00:00,none available (coverage unknown),no-match,
+20321,2.0,simbad,266.59116330260235,-29.1714806918352,2026-12-11T17:51:01+00:00,theta1 Ori C,no-match,
+20321,1.0,gaia,266.59116330260235,-29.1714806918352,2026-12-11T17:51:10+00:00,HD 209458,no-match,
+20321,5.0,vsx,266.59116330260235,-29.1714806918352,2026-12-11T17:51:29+00:00,Betelgeuse,no-match,
+20321,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.59116330260235,-29.1714806918352,2026-12-11T17:51:34+00:00,ok,no-match,
+20321,2.0,OGLE bulge periodic (II/213),266.59116330260235,-29.1714806918352,2026-12-11T17:51:36+00:00,none available (coverage unknown),no-match,
+20392,2.0,simbad,266.66425604525193,-29.21760049460854,2026-12-11T17:51:38+00:00,theta1 Ori C,no-match,
+20392,1.0,gaia,266.66425604525193,-29.21760049460854,2026-12-11T17:51:46+00:00,HD 209458,no-match,
+20392,5.0,vsx,266.66425604525193,-29.21760049460854,2026-12-11T17:52:00+00:00,Betelgeuse,no-match,
+20392,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.66425604525193,-29.21760049460854,2026-12-11T17:52:01+00:00,ok,no-match,
+20392,2.0,OGLE bulge periodic (II/213),266.66425604525193,-29.21760049460854,2026-12-11T17:52:03+00:00,none available (coverage unknown),no-match,
+15817,2.0,simbad,266.6758828963274,-29.209017317214105,2026-12-11T17:52:04+00:00,theta1 Ori C,no-match,
+15817,1.0,gaia,266.6758828963274,-29.209017317214105,2026-12-11T17:52:10+00:00,HD 209458,no-match,
+15817,5.0,vsx,266.6758828963274,-29.209017317214105,2026-12-11T17:52:23+00:00,Betelgeuse,no-match,
+15817,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.6758828963274,-29.209017317214105,2026-12-11T17:52:25+00:00,ok,no-match,
+15817,2.0,OGLE bulge periodic (II/213),266.6758828963274,-29.209017317214105,2026-12-11T17:52:26+00:00,none available (coverage unknown),no-match,
+20271,2.0,simbad,266.65186466637107,-29.2452383541068,2026-12-11T17:52:28+00:00,theta1 Ori C,no-match,
+20271,1.0,gaia,266.65186466637107,-29.2452383541068,2026-12-11T17:52:35+00:00,HD 209458,no-match,
+20271,5.0,vsx,266.65186466637107,-29.2452383541068,2026-12-11T17:52:50+00:00,Betelgeuse,no-match,
+20271,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.65186466637107,-29.2452383541068,2026-12-11T17:52:54+00:00,ok,no-match,
+20271,2.0,OGLE bulge periodic (II/213),266.65186466637107,-29.2452383541068,2026-12-11T17:52:56+00:00,none available (coverage unknown),no-match,
+15081,2.0,simbad,266.5424265744638,-29.179858073648187,2026-12-11T17:52:58+00:00,theta1 Ori C,no-match,
+15081,1.0,gaia,266.5424265744638,-29.179858073648187,2026-12-11T17:53:07+00:00,HD 209458,no-match,
+15081,5.0,vsx,266.5424265744638,-29.179858073648187,2026-12-11T17:53:22+00:00,Betelgeuse,no-match,
+15081,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.5424265744638,-29.179858073648187,2026-12-11T17:53:24+00:00,ok,no-match,
+15081,2.0,OGLE bulge periodic (II/213),266.5424265744638,-29.179858073648187,2026-12-11T17:53:25+00:00,none available (coverage unknown),no-match,
+16744,2.0,simbad,266.65767609678034,-29.193222096532885,2026-12-11T17:53:26+00:00,theta1 Ori C,no-match,
+16744,1.0,gaia,266.65767609678034,-29.193222096532885,2026-12-11T17:53:34+00:00,HD 209458,no-match,
+16744,5.0,vsx,266.65767609678034,-29.193222096532885,2026-12-11T17:53:52+00:00,Betelgeuse,no-match,
+16744,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.65767609678034,-29.193222096532885,2026-12-11T17:53:55+00:00,ok,no-match,
+16744,2.0,OGLE bulge periodic (II/213),266.65767609678034,-29.193222096532885,2026-12-11T17:53:57+00:00,none available (coverage unknown),no-match,
+5974,2.0,simbad,266.59230503995525,-29.15406173866811,2026-12-11T17:53:58+00:00,theta1 Ori C,no-match,
+5974,1.0,gaia,266.59230503995525,-29.15406173866811,2026-12-11T17:54:04+00:00,HD 209458,no-match,
+5974,5.0,vsx,266.59230503995525,-29.15406173866811,2026-12-11T17:54:20+00:00,Betelgeuse,no-match,
+5974,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.59230503995525,-29.15406173866811,2026-12-11T17:54:23+00:00,ok,no-match,
+5974,2.0,OGLE bulge periodic (II/213),266.59230503995525,-29.15406173866811,2026-12-11T17:54:25+00:00,none available (coverage unknown),no-match,
+24625,2.0,simbad,266.5850209744562,-29.209198367577983,2026-12-11T17:54:27+00:00,theta1 Ori C,no-match,
+24625,1.0,gaia,266.5850209744562,-29.209198367577983,2026-12-11T17:54:35+00:00,HD 209458,no-match,
+24625,5.0,vsx,266.5850209744562,-29.209198367577983,2026-12-11T17:54:54+00:00,Betelgeuse,no-match,
+24625,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.5850209744562,-29.209198367577983,2026-12-11T17:54:58+00:00,ok,no-match,
+24625,2.0,OGLE bulge periodic (II/213),266.5850209744562,-29.209198367577983,2026-12-11T17:55:00+00:00,none available (coverage unknown),no-match,
+4152,2.0,simbad,266.570332202173,-29.1820371262211,2026-12-11T17:55:02+00:00,theta1 Ori C,match,OGLE BLG-ECL-98452
+4152,1.0,gaia,266.570332202173,-29.1820371262211,2026-12-11T17:55:10+00:00,HD 209458,match,Gaia DR3 4057464404923117696
+4152,5.0,vsx,266.570332202173,-29.1820371262211,2026-12-11T17:55:26+00:00,Betelgeuse,match,OGLE-BLG-ECL-098452
+4152,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.570332202173,-29.1820371262211,2026-12-11T17:55:28+00:00,ok,no-match,
+4152,2.0,OGLE bulge periodic (II/213),266.570332202173,-29.1820371262211,2026-12-11T17:55:29+00:00,none available (coverage unknown),no-match,
+18966,2.0,simbad,266.64915172656254,-29.226137419981388,2026-12-11T17:55:33+00:00,theta1 Ori C,no-match,
+18966,1.0,gaia,266.64915172656254,-29.226137419981388,2026-12-11T17:55:40+00:00,HD 209458,no-match,
+18966,5.0,vsx,266.64915172656254,-29.226137419981388,2026-12-11T17:56:05+00:00,Betelgeuse,no-match,
+18966,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.64915172656254,-29.226137419981388,2026-12-11T17:56:06+00:00,ok,no-match,
+18966,2.0,OGLE bulge periodic (II/213),266.64915172656254,-29.226137419981388,2026-12-11T17:56:08+00:00,none available (coverage unknown),no-match,
+11502,2.0,simbad,266.57505765754206,-29.22208606453026,2026-12-11T17:56:09+00:00,theta1 Ori C,no-match,
+11502,1.0,gaia,266.57505765754206,-29.22208606453026,2026-12-11T17:56:15+00:00,HD 209458,no-match,
+11502,5.0,vsx,266.57505765754206,-29.22208606453026,2026-12-11T17:56:35+00:00,Betelgeuse,no-match,
+11502,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.57505765754206,-29.22208606453026,2026-12-11T17:56:37+00:00,ok,no-match,
+11502,2.0,OGLE bulge periodic (II/213),266.57505765754206,-29.22208606453026,2026-12-11T17:56:39+00:00,none available (coverage unknown),no-match,
+17751,2.0,simbad,266.55636779017675,-29.21506731202106,2026-12-11T17:56:42+00:00,theta1 Ori C,no-match,
+17751,1.0,gaia,266.55636779017675,-29.21506731202106,2026-12-11T17:56:57+00:00,HD 209458,no-match,
+17751,5.0,vsx,266.55636779017675,-29.21506731202106,2026-12-11T17:57:22+00:00,Betelgeuse,no-match,
+17751,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.55636779017675,-29.21506731202106,2026-12-11T17:57:26+00:00,ok,no-match,
+17751,2.0,OGLE bulge periodic (II/213),266.55636779017675,-29.21506731202106,2026-12-11T17:57:28+00:00,none available (coverage unknown),no-match,
+12785,2.0,simbad,266.6258904478838,-29.22642250148267,2026-12-11T17:57:30+00:00,theta1 Ori C,no-match,
+12785,1.0,gaia,266.6258904478838,-29.22642250148267,2026-12-11T17:57:37+00:00,HD 209458,no-match,
+12785,5.0,vsx,266.6258904478838,-29.22642250148267,2026-12-11T17:58:03+00:00,Betelgeuse,no-match,
+12785,1.0,Dong+2017 GC variables (J/MNRAS/470/3427),266.6258904478838,-29.22642250148267,2026-12-11T17:58:06+00:00,ok,no-match,
+12785,2.0,OGLE bulge periodic (II/213),266.6258904478838,-29.22642250148267,2026-12-11T17:58:08+00:00,none available (coverage unknown),no-match,
+12718,1.0,VVV DR2 (II/348) source match,266.6447219508756,-29.22636100664397,2026-12-11T18:01:26+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+16720,1.0,VVV DR2 (II/348) source match,266.5727500450672,-29.249632819944836,2026-12-11T18:01:27+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+22454,1.0,VVV DR2 (II/348) source match,266.57770348907843,-29.154018778108565,2026-12-11T18:01:29+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+20321,1.0,VVV DR2 (II/348) source match,266.59116330260235,-29.1714806918352,2026-12-11T18:01:31+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+20392,1.0,VVV DR2 (II/348) source match,266.66425604525193,-29.21760049460854,2026-12-11T18:01:34+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+15817,1.0,VVV DR2 (II/348) source match,266.6758828963274,-29.209017317214105,2026-12-11T18:01:37+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+20271,1.0,VVV DR2 (II/348) source match,266.65186466637107,-29.2452383541068,2026-12-11T18:01:40+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+15081,1.0,VVV DR2 (II/348) source match,266.5424265744638,-29.179858073648187,2026-12-11T18:01:42+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+16744,1.0,VVV DR2 (II/348) source match,266.65767609678034,-29.193222096532885,2026-12-11T18:01:44+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+5974,1.0,VVV DR2 (II/348) source match,266.59230503995525,-29.15406173866811,2026-12-11T18:01:46+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+24625,1.0,VVV DR2 (II/348) source match,266.5850209744562,-29.209198367577983,2026-12-11T18:01:48+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+4152,1.0,VVV DR2 (II/348) source match,266.570332202173,-29.1820371262211,2026-12-11T18:01:49+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",match,0.094 r=0.09 Ksmag3=-- Ksperrbits=0
+18966,1.0,VVV DR2 (II/348) source match,266.64915172656254,-29.226137419981388,2026-12-11T18:01:51+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,"nearest VVV DR2 source 0.832 r=0.83 Ksmag3=14.847 Ksperrbits=4096 arcsec away: a neighbour, not this star (astrometric scatter 0.024"")"
+11502,1.0,VVV DR2 (II/348) source match,266.57505765754206,-29.22208606453026,2026-12-11T18:01:53+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+17751,1.0,VVV DR2 (II/348) source match,266.55636779017675,-29.21506731202106,2026-12-11T18:01:55+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+12785,1.0,VVV DR2 (II/348) source match,266.6258904478838,-29.22642250148267,2026-12-11T18:01:58+00:00,"ok: in-loop canary star 4152 (OGLE-BLG-ECL-098452) matched at 0.09""",no-match,
+12718,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.644722,-29.226361,2026-12-11T18:43:01+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+16720,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.57275,-29.249633,2026-12-11T18:43:02+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13562841003937, 'ra': 266.573, 'de': -29.25, 'phot_ks_mean_mag': 15.708999633789062, 'phot_ks_std_mag': 0.20999999344348907, 'phot_ks_n_epochs': 215, 'ks_skew': -0.39800000190734863, 'sep': 0.101}"
+22454,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.577703,-29.154019,2026-12-11T18:43:03+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13554649002141, 'ra': 266.578, 'de': -29.154, 'phot_ks_mean_mag': 16.951000213623047, 'phot_ks_std_mag': 0.21199999749660492, 'phot_ks_n_epochs': 88, 'ks_skew': -0.26499998569488525, 'sep': 0.306}"
+20321,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.591163,-29.171481,2026-12-11T18:43:04+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13554649020709, 'ra': 266.591, 'de': -29.171, 'phot_ks_mean_mag': 17.187999725341797, 'phot_ks_std_mag': 0.13699999451637268, 'phot_ks_n_epochs': 53, 'ks_skew': 0.032999999821186066, 'sep': 0.048}"
+20392,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.664256,-29.2176,2026-12-11T18:43:04+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13554650001870, 'ra': 266.664, 'de': -29.218, 'phot_ks_mean_mag': 17.134000778198242, 'phot_ks_std_mag': 0.11299999803304672, 'phot_ks_n_epochs': 54, 'ks_skew': -0.3840000033378601, 'sep': 0.062}"
+15817,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.675883,-29.209017,2026-12-11T18:43:05+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13554650015876, 'ra': 266.676, 'de': -29.209, 'phot_ks_mean_mag': 16.461999893188477, 'phot_ks_std_mag': 0.16599999368190765, 'phot_ks_n_epochs': 190, 'ks_skew': 0.3630000054836273, 'sep': 0.063}"
+20271,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.651865,-29.245238,2026-12-11T18:43:06+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13562842000995, 'ra': 266.652, 'de': -29.245, 'phot_ks_mean_mag': 16.80500030517578, 'phot_ks_std_mag': 0.2070000022649765, 'phot_ks_n_epochs': 95, 'ks_skew': -0.6069999933242798, 'sep': 0.036}"
+15081,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.542427,-29.179858,2026-12-11T18:43:06+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13554649013920, 'ra': 266.542, 'de': -29.18, 'phot_ks_mean_mag': 16.159000396728516, 'phot_ks_std_mag': 0.1860000044107437, 'phot_ks_n_epochs': 233, 'ks_skew': 0.5950000286102295, 'sep': 0.048}"
+16744,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.657676,-29.193222,2026-12-11T18:43:07+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13554650003062, 'ra': 266.658, 'de': -29.193, 'phot_ks_mean_mag': 17.02899932861328, 'phot_ks_std_mag': 0.1940000057220459, 'phot_ks_n_epochs': 61, 'ks_skew': -0.6510000228881836, 'sep': 0.42}"
+5974,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.592305,-29.154062,2026-12-11T18:43:08+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13550553002162, 'ra': 266.592, 'de': -29.154, 'phot_ks_mean_mag': 16.554000854492188, 'phot_ks_std_mag': 0.13899999856948853, 'phot_ks_n_epochs': 143, 'ks_skew': 0.527999997138977, 'sep': 0.069}"
+24625,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.585021,-29.209198,2026-12-11T18:43:08+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+4152,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.570332,-29.182037,2026-12-11T18:43:09+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13554649020144, 'ra': 266.57, 'de': -29.182, 'phot_ks_mean_mag': 15.687999725341797, 'phot_ks_std_mag': 0.17499999701976776, 'phot_ks_n_epochs': 381, 'ks_skew': 0.8500000238418579, 'sep': 0.043}"
+18966,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.649152,-29.226137,2026-12-11T18:43:09+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nearest at 0.84"" (neighbour)"
+11502,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.575058,-29.222086,2026-12-11T18:43:10+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13554649007810, 'ra': 266.575, 'de': -29.222, 'phot_ks_mean_mag': 15.770999908447266, 'phot_ks_std_mag': 0.17599999904632568, 'phot_ks_n_epochs': 158, 'ks_skew': -0.4819999933242798, 'sep': 0.278}"
+17751,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.556368,-29.215067,2026-12-11T18:43:11+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13558744000764, 'ra': 266.556, 'de': -29.215, 'phot_ks_mean_mag': 16.038000106811523, 'phot_ks_std_mag': 0.13600000739097595, 'phot_ks_n_epochs': 196, 'ks_skew': 0.8870000243186951, 'sep': 0.085}"
+12785,1.0,VIRAC2 (ESO VVVX_VIRAC_V2_SOURCES),266.62589,-29.226423,2026-12-11T18:43:12+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 13558745009153, 'ra': 266.626, 'de': -29.226, 'phot_ks_mean_mag': 16.700000762939453, 'phot_ks_std_mag': 0.12399999797344208, 'phot_ks_n_epochs': 89, 'ks_skew': 0.2770000100135803, 'sep': 0.036}"
+12718,1.0,VVV variable list (ESO VVV_VAR_V2),266.644722,-29.226361,2026-12-11T18:43:12+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+16720,1.0,VVV variable list (ESO VVV_VAR_V2),266.57275,-29.249633,2026-12-11T18:43:14+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+22454,1.0,VVV variable list (ESO VVV_VAR_V2),266.577703,-29.154019,2026-12-11T18:43:15+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+20321,1.0,VVV variable list (ESO VVV_VAR_V2),266.591163,-29.171481,2026-12-11T18:43:16+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+20392,1.0,VVV variable list (ESO VVV_VAR_V2),266.664256,-29.2176,2026-12-11T18:43:17+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+15817,1.0,VVV variable list (ESO VVV_VAR_V2),266.675883,-29.209017,2026-12-11T18:43:17+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+20271,1.0,VVV variable list (ESO VVV_VAR_V2),266.651865,-29.245238,2026-12-11T18:43:18+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+15081,1.0,VVV variable list (ESO VVV_VAR_V2),266.542427,-29.179858,2026-12-11T18:43:18+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+16744,1.0,VVV variable list (ESO VVV_VAR_V2),266.657676,-29.193222,2026-12-11T18:43:19+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+5974,1.0,VVV variable list (ESO VVV_VAR_V2),266.592305,-29.154062,2026-12-11T18:43:20+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+24625,1.0,VVV variable list (ESO VVV_VAR_V2),266.585021,-29.209198,2026-12-11T18:43:20+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+4152,1.0,VVV variable list (ESO VVV_VAR_V2),266.570332,-29.182037,2026-12-11T18:43:21+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+18966,1.0,VVV variable list (ESO VVV_VAR_V2),266.649152,-29.226137,2026-12-11T18:43:22+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+11502,1.0,VVV variable list (ESO VVV_VAR_V2),266.575058,-29.222086,2026-12-11T18:43:22+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+17751,1.0,VVV variable list (ESO VVV_VAR_V2),266.556368,-29.215067,2026-12-11T18:43:23+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+12785,1.0,VVV variable list (ESO VVV_VAR_V2),266.62589,-29.226423,2026-12-11T18:43:24+00:00,CANARY FAILED: treat results as unverified,unverified,canary OGLE-BLG-ECL-098452 not in this table: a no-match here is not evidence of novelty
+12718,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.644722,-29.226361,2026-12-11T18:43:24+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+16720,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.57275,-29.249633,2026-12-11T18:43:26+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 3332102897.0, 'j': 18.754, 'k': 15.055, 'sep': 0.259}"
+22454,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.577703,-29.154019,2026-12-11T18:43:27+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+20321,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.591163,-29.171481,2026-12-11T18:43:28+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+20392,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.664256,-29.2176,2026-12-11T18:43:29+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+15817,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.675883,-29.209017,2026-12-11T18:43:29+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+20271,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.651865,-29.245238,2026-12-11T18:43:30+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+15081,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.542427,-29.179858,2026-12-11T18:43:30+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 3332126294.0, 'j': 19.2, 'k': 15.553, 'sep': 0.076}"
+16744,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.657676,-29.193222,2026-12-11T18:43:31+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+5974,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.592305,-29.154062,2026-12-11T18:43:32+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nearest at 0.81"" (neighbour)"
+24625,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.585021,-29.209198,2026-12-11T18:43:32+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nothing within 1"""
+4152,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.570332,-29.182037,2026-12-11T18:43:33+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 3332131716.0, 'j': 16.625, 'k': 15.134, 'sep': 0.149}"
+18966,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.649152,-29.226137,2026-12-11T18:43:34+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),no-match,"nearest at 0.78"" (neighbour)"
+11502,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.575058,-29.222086,2026-12-11T18:43:34+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 3332115553.0, 'j': 17.83, 'k': 15.404, 'sep': 0.224}"
+17751,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.556368,-29.215067,2026-12-11T18:43:35+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 3332114225.0, 'j': 19.622, 'k': 15.706, 'sep': 0.2}"
+12785,1.0,VVV bulge PSF photometry (ESO MW_BULGE_PSFPHOT_V1),266.62589,-29.226423,2026-12-11T18:43:35+00:00,ok (star 4152 = OGLE-BLG-ECL-098452 matched),match,"{'sourceid': 3332125394.0, 'j': 19.365, 'k': 16.154, 'sep': 0.261}"
+12718,2.0,simbad,266.644722,-29.226361,2026-12-11T18:47:02+00:00,theta1 Ori C,no-match,retry of the 2026-12-11 error; canary theta1 Ori C returned
