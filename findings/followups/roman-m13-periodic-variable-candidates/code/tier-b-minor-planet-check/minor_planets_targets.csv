@@ -1,0 +1,13 @@
+name,kind,ra,dec,date,event_mjd,queries,queries_ok,nearest_object,nearest_sep_arcsec,nearest_mjd,nearest_V,possible_match,status
+R279888,tier B,250.15207,36.5481,0,,3,3,,inf,,,False,checked
+R206548,tier B,250.72209,36.3962,0,,3,3,,inf,,,False,checked
+R299428,tier B,249.95337,36.50208,0,,3,3,,inf,,,False,checked
+R370521,tier B,250.50467,36.4511,1,,3,3,,inf,,,False,checked
+R200756,tier B,250.79549,36.2442,0,,3,3,,inf,,,False,checked
+R344388,tier B,250.93328,36.8563,1,,3,3,,inf,,,False,checked
+wfi14_d1_16873,near-miss,250.482317,36.43564,1,61348.51468,4,4,,inf,,,False,checked
+wfi01_d1_2904,near-miss,250.81631,36.525485,1,61349.16754,4,4,,inf,,,False,checked
+wfi01_d0_4627,near-miss,250.415628,36.336612,0,61315.63537,4,4,,inf,,,False,checked
+wfi02_d0_41816,near-miss,250.445837,36.49326,0,61315.69327,4,4,,inf,,,False,checked
+wfi09_d1_1917,near-miss,250.888258,36.844923,1,61348.77003,4,4,,inf,,,False,checked
+wfi05_d1_59,near-miss,250.880734,36.682996,1,61348.82954,4,4,,inf,,,False,checked

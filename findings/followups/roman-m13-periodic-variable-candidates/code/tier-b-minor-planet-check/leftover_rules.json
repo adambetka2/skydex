@@ -1,0 +1,41 @@
+{
+ "_status": "Rules for the M13 leftovers (two-date flux changes, one-date sources, unchecked dips, minor-planet check, image-level injections). Written 2026-12-12T03:43:02Z, before any of these steps was run. Amendments are appended to 'history' with date and reason.",
+ "TWO_DATE": {
+  "sample": "stars of the M13 search that pass the quality cut on both dates (startable.parquet: qual, both_dates, qual_other) and the 'searched' cut on the first date",
+  "flux_types": [
+   "psf",
+   "ap04"
+  ],
+  "dm": "dm_T = -2.5 log10(median flux of type T on date 1 / median flux of type T on date 0), the SAME flux type on both dates (the 2026-12-11 list compared each date's own best flux type)",
+  "nonvariables": "used only to derive the correction: not in any list of the M13 search (PR, PS, PSV, dips D/DL, the 2026-12-11 SL list), no match in the known-variable tables (Clement, VSX, Gaia DR3 variables, SIMBAD variable types), nearest catalogued neighbour >= 1.0 arcsec on both dates, no saturated epoch, red-noise factor beta12 <= 1.5 on both dates",
+  "correction": "per detector pair with >= 300 non-variables: running median of dm in 0.5 mag bins (linear interpolation between bin centres) plus a quadratic two-dimensional polynomial in the date-0 detector position fitted to the residuals with three rounds of 3-sigma clipping. Pairs with fewer non-variables are not tested.",
+  "scatter": "per flux type: 1.4826 x MAD of the corrected dm of ALL sample stars in cells of 0.5 mag x crowding class (nearest neighbour < 0.6, 0.6 to 1.2, >= 1.2 arcsec; the smaller of the two dates); cells with fewer than 50 stars are merged over crowding class",
+  "k_sigma": 6.0,
+  "dm_min": 0.05,
+  "agree": "candidate = |dm_corr| >= max(k_sigma x scatter, dm_min) in BOTH flux types with the same sign, and the two corrected changes within a factor 2 of each other",
+  "control": "the same statistic between the first and the second half of each date (same detector): gives the false-alarm count from photometric noise and within-date systematics; it does not test the detector change, so every candidate also needs the pixel test",
+  "pixel_test": "differential aperture photometry (r = 3 pixels, local sky) of the target against the 5 to 20 nearest catalogue stars within 4.5 arcsec that are non-variables, on 12 exposures of each date; pixel-confirmed if the differential change has the sign of the catalogue change, is >= 0.5 of it and >= 5 times the scatter of the same statistic measured on control stars (same number of stars, matched in detector pair and magnitude, |corrected dm| < 1 sigma). If more than 150 stars pass the catalogue rule only the 150 with the largest significance are pixel-tested and the rest are listed as untested."
+ },
+ "ONE_DATE": {
+  "sample": "the 85 sources of var_ONE.csv",
+  "test": "cutouts (half-width 12 pixels, 12 exposures) on both dates at the catalogue position; aperture flux r = 3 pixels with local sky on the per-date median image",
+  "classes": "no_coverage: >= 50 percent of the aperture pixels of the other date are off the detector or flagged DO_NOT_USE in all exposures; saturated: any aperture pixel flagged saturated in more than half of the exposures of either date; present_both: other-date flux >= 0.5 of the catalogued-date flux (a catalogue omission, not a change); changed: other-date flux < 0.5 of the catalogued-date flux and the catalogued-date flux >= 10 sigma; artefact: more than 60 percent of the catalogued-date flux in one pixel. Only 'changed' sources are candidates, and each needs the moving-object test before it is called one."
+ },
+ "DIPS": {
+  "sample": "the 9 dips of bycatch_dips_final.csv marked 'not checked at pixel level'",
+  "test": "07_vet.py --sign -1 with the frozen vetting rules V1 to V6 of the M13 search (unchanged)"
+ },
+ "MINOR_PLANETS": {
+  "sample": "the six tier B periodic candidates (signal on one date only) and the six near-miss positions of the null entry",
+  "test": "JPL small-body identification with the spacecraft's own heliocentric state (image header ephemeris minus the Sun), one request at a time: field-wide boxes (half-width 0.6 deg) at the start, middle and end of each date, and a 0.05 deg box at each near-miss position at its event time. A catalogued object within 30 arcsec of a target at any time of the date it varied (linear motion from the returned rates) counts as a possible match.",
+  "control": "(1) Ceres at an epoch inside the observations, asked for with the geocentre given by observatory code and with the geocentre's state passed as an explicit vector (must return Ceres both ways; a field one degree away must not); the control must pass before any target result is used."
+ },
+ "IMAGE_INJECTION": {
+  "sample": "stars of the searched sample inside one strip of detector rows on the cluster-centre detector of each date (wfi02 date 0, wfi14 date 1) and one outer detector",
+  "method": "the event flux F_star x (A(t) - 1) x PSF is added to the calibrated pixels (empirical PSF built from isolated stars of the same strip); the 0.2 and 0.4 arcsec aperture fluxes and a PSF-weighted flux are measured on the pixels with and without the event at the catalogue position of the target and of every catalogue star within 3 arcsec; the differences are added to the catalogue fluxes of those stars; the changed light curves go through the same detrending, trigger, cut metrics and frozen E selection; the same events are also injected at catalogue level (flux x magnification) for a paired comparison. The pixel-level vetting statistics (difference-image flux, centroid offset, neighbour triggers) are computed for the image-level events that pass.",
+  "report": "paired efficiency, catalogue level against image level, in the Einstein-time bins of the null entry; fraction of image-level events that pass E and then fail the pixel or neighbour tests"
+ },
+ "history": [
+  "2026-12-12T04:11Z ONE_DATE amendment, made after the first 24 sources were classified and the two classed 'changed' (wfi02 date 0, stars 63411 and 91508) were looked at: both positions lie on the wing or a diffraction spike of a bright star and show no point source on the catalogued date; the spikes fall elsewhere on the other date because the roll angle differs. New class 'not_a_point_source': the flux is significant on the catalogued date but the median image has less than 45 percent of the 3-pixel aperture flux inside 1.5 pixels (a point source has about 70 percent) or its brightest pixel is more than 1.5 pixels from the catalogued position. 'changed' now requires a point source. The download lane was also re-ordered (concurrent requests to the public bucket kept at 10); no result depends on that."
+ ]
+}

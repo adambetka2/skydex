@@ -1,0 +1,36 @@
+sb_ident control run 2026-12-12T03:43:04Z for epoch 2026-10-02T12:00:00
+Horizons: Ceres geocentric astrometric RA 107.57480 Dec 23.23651
+(a) geocentre by observatory code 500: ok 2026-12-12T03:45:48Z ['1 Ceres (A801 AA)', '259172 (2003 AZ)'] -> Ceres: True
+(b) geocentre as explicit heliocentric state (the path used for Roman): ok 2026-12-12T03:48:46Z ['1 Ceres (A801 AA)', '259172 (2003 AZ)'] -> Ceres: True offset from Horizons 0.05 arcsec
+(c) negative control, one degree east: ok 2026-12-12T03:53:02Z n = 5 -> Ceres: False
+CONTROL PASSED
+
+                  query         ra       dec  hw_deg          mjd       state_from_exposure                  status  n_objects
+         field_d0_start 250.374430 36.396150    0.60 61315.168255 r0105501001001004001_0001 ok 2026-12-12T03:54:28Z          0
+        field_d0_middle 250.374430 36.396150    0.60 61315.533541 r0105501001001009001_0001 ok 2026-12-12T03:55:44Z          0
+           field_d0_end 250.374430 36.396150    0.60 61315.898827 r0105501001001013012_0006 ok 2026-12-12T03:57:12Z          0
+         field_d1_start 250.707798 36.645970    0.60 61348.474755 r0105502001001008001_0001 ok 2026-12-12T03:58:43Z          0
+        field_d1_middle 250.707798 36.645970    0.60 61348.822142 r0105502001001012001_0001 ok 2026-12-12T04:00:25Z          0
+           field_d1_end 250.707798 36.645970    0.60 61349.169529 r0105502001001015001_0091 ok 2026-12-12T04:02:21Z          0
+nearmiss_wfi14_d1_16873 250.482317 36.435640    0.05 61348.514680 r0105502001001008001_0043 ok 2026-12-12T04:03:36Z          0
+ nearmiss_wfi01_d1_2904 250.816310 36.525485    0.05 61349.167540 r0105502001001015001_0089 ok 2026-12-12T04:06:08Z          0
+ nearmiss_wfi01_d0_4627 250.415628 36.336612    0.05 61315.635370 r0105501001001010005_0005 ok 2026-12-12T04:08:33Z          0
+nearmiss_wfi02_d0_41816 250.445837 36.493260    0.05 61315.693270 r0105501001001011003_0002 ok 2026-12-12T04:09:46Z          0
+ nearmiss_wfi09_d1_1917 250.888258 36.844923    0.05 61348.770030 r0105502001001011001_0037 ok 2026-12-12T04:11:28Z          0
+   nearmiss_wfi05_d1_59 250.880734 36.682996    0.05 61348.829540 r0105502001001012001_0008 ok 2026-12-12T04:12:42Z          0
+
+objects returned: 0 (unique names 0)
+
+          name      kind         ra       dec  date   event_mjd  queries  queries_ok nearest_object  nearest_sep_arcsec  nearest_mjd  nearest_V  possible_match  status
+       R279888    tier B 250.152070 36.548100     0         NaN        3           3                                inf          NaN        NaN           False checked
+       R206548    tier B 250.722090 36.396200     0         NaN        3           3                                inf          NaN        NaN           False checked
+       R299428    tier B 249.953370 36.502080     0         NaN        3           3                                inf          NaN        NaN           False checked
+       R370521    tier B 250.504670 36.451100     1         NaN        3           3                                inf          NaN        NaN           False checked
+       R200756    tier B 250.795490 36.244200     0         NaN        3           3                                inf          NaN        NaN           False checked
+       R344388    tier B 250.933280 36.856300     1         NaN        3           3                                inf          NaN        NaN           False checked
+wfi14_d1_16873 near-miss 250.482317 36.435640     1 61348.51468        4           4                                inf          NaN        NaN           False checked
+ wfi01_d1_2904 near-miss 250.816310 36.525485     1 61349.16754        4           4                                inf          NaN        NaN           False checked
+ wfi01_d0_4627 near-miss 250.415628 36.336612     0 61315.63537        4           4                                inf          NaN        NaN           False checked
+wfi02_d0_41816 near-miss 250.445837 36.493260     0 61315.69327        4           4                                inf          NaN        NaN           False checked
+ wfi09_d1_1917 near-miss 250.888258 36.844923     1 61348.77003        4           4                                inf          NaN        NaN           False checked
+   wfi05_d1_59 near-miss 250.880734 36.682996     1 61348.82954        4           4                                inf          NaN        NaN           False checked

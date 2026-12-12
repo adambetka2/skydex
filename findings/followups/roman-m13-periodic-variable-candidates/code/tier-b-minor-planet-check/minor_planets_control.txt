@@ -1,0 +1,6 @@
+sb_ident control run 2026-12-12T03:43:04Z for epoch 2026-10-02T12:00:00
+Horizons: Ceres geocentric astrometric RA 107.57480 Dec 23.23651
+(a) geocentre by observatory code 500: ok 2026-12-12T03:45:48Z ['1 Ceres (A801 AA)', '259172 (2003 AZ)'] -> Ceres: True
+(b) geocentre as explicit heliocentric state (the path used for Roman): ok 2026-12-12T03:48:46Z ['1 Ceres (A801 AA)', '259172 (2003 AZ)'] -> Ceres: True offset from Horizons 0.05 arcsec
+(c) negative control, one degree east: ok 2026-12-12T03:53:02Z n = 5 -> Ceres: False
+CONTROL PASSED
