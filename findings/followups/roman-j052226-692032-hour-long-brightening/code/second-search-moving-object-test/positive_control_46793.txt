@@ -1,0 +1,5 @@
+positive control named before unblinding: wfi04 date B star 46793 (Roman J052226.92-692032.8)
+recovered by the frozen selection E: yes; trigger S/N 31.2, width at half maximum 0.875 h, peak 11.7 percent
+verdict by the vetting rules as frozen: rejected (V6 mover)
+verdict with the V6 amendment: candidate (nan)
+V6 note: half shift of 0.78 pix is not seen in the catalogue centroid: predicted 0.075 pix, measured +0.0049 +- 0.0055 and +0.0094 +- 0.0080; attributed to frame-to-reference displacement

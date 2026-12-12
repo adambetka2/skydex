@@ -1,0 +1,15 @@
+wfi04 date 1 star 46793: 27 in-event exposures 345 to 371, centre 357.6, half-width 13.5
+pointing (detector position of the star) in the first half: x 2931.42 to 2935.69, y 952.30 to 955.86; second half: x 2931.31 to 2935.61, y 952.21 to 956.12
+centroid of the mean difference image, r <= 3.5 pix (as in V6a): first half (-0.442, -0.004), second half (+0.326, +0.151); shift 0.783 pix
+centroid of the mean difference image, r <= 2 pix: first half (-0.363, +0.015), second half (+0.297, +0.076); shift 0.662 pix
+centroid of the mean difference image, r <= 6 pix: first half (-0.522, -0.116), second half (-0.123, +0.277); shift 0.561 pix
+odd against even in-event exposures: shift 0.151 pix
+control: 9 out-of-event windows of the same length with the event's mean difference image added: half shift median 0.135, 90th percentile 0.397, largest 0.468 pix
+catalogue centroid dx: first half -0.0038, second half +0.0012, out of event +0.0030 +- 0.0116 per exposure
+catalogue centroid dy: first half -0.0031, second half +0.0064, out of event -0.0015 +- 0.0173 per exposure
+displacement between the halves from the pixels (second minus first half projected on the image gradient), noise 4.2 nJy/pixel:
+   target: dx +0.1212 +- 0.0050, dy +0.0126 +- 0.0049 pix
+   neighbour 34397 at (+8.1, +0.5) pix, flux 1.6 x target: dx +0.1162 +- 0.0030, dy -0.0259 +- 0.0032 pix
+   registration from 1 neighbours: dx +0.1162 +- 0.0030, dy -0.0259 +- 0.0032 pix; target minus registration: dx +0.0050 +- 0.0058, dy +0.0385 +- 0.0058 pix
+   a displacement d of the whole star image moves the centroid of the positive difference by about d x (star flux / event flux) = d x 8.6: the registration alone gives 1.00 pix in x; measured half shift in x 0.77 pix
+difference flux, first half 445 nJy, second half 431 nJy

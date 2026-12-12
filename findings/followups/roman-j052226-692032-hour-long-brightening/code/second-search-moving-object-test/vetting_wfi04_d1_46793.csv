@@ -1,0 +1,30 @@
+quantity,value
+name,wfi04_d1_46793
+ra,80.61218233006753
+dec,-69.34243333972438
+mag,22.154415
+S_pos,31.241556
+peak_frac,0.1173463633168676
+fwhm_h,0.8754108319908169
+verdict_rules_as_frozen,rejected
+failed_tests_rules_as_frozen,V6 mover
+verdict,candidate
+V1_centroid_ok,True
+V2_neighbours_ok,True
+V3_flags_ok,True
+V4_pixel_confirms,True
+V4b_on_star,True
+V6_not_mover,False
+V6_amended,True
+half_shift_pix,0.7833935831387593
+half_shift_percentile,100.0
+mover_best_snr,22.28302579615432
+mover_flux_ratio,0.1312514902501211
+predicted_catalogue_shift_pix,0.074979292065375
+cat_dx_shift,0.0049471855163574
+cat_dx_err,0.0055319510613236
+cat_dy_shift,0.0094203948974609
+cat_dy_err,0.0079804622196969
+V7_not_fixed_pixel,True
+V10_latent,latent excluded: no saturated or bright star and no saturated pixel within the reach of 11.1 pixels
+n_exposures_fetched,221.0

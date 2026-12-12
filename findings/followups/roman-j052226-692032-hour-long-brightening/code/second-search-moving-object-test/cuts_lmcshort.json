@@ -1,0 +1,73 @@
+{
+ "_status": "FROZEN 2026-12-12T04:01:52Z, before any real (positive) pre-trigger of the LMC light curves was evaluated by this pipeline (the pilot runs used --noreal: no real table was written). Selection E is the frozen M13 selection (code/m13/cuts.json of 2026-12-11T22:49:59Z) with no threshold changed. LMC-specific settings, fixed from the pilot on detector wfi01 (controls and injections only): per-star pixel-phase (Fourier) decorrelation on both dates; the dither comb test (E4) uses the 12-exposure dither cycle of this program.",
+ "mag_min": 15.5,
+ "mag_max": 25.0,
+ "iso_frac_max": 0.01,
+ "edge_pix": 20,
+ "E": {
+  "S_trig": 8.0,
+  "dchi2_min": 80.0,
+  "a_min": 3.0,
+  "n_run_min": 4,
+  "n_in_min": 5,
+  "drop2_frac_min": 0.5,
+  "dropphase_frac_min": 0.6,
+  "n_base_min": 20,
+  "mad_out_max": 1.3,
+  "base_step_max": 3.5,
+  "S_res_max": 8.0,
+  "sres_frac": 0.25,
+  "chi2_in_red_max": 3.0,
+  "chi2in_frac": 0.1,
+  "flare_dchi2_min": 0.0,
+  "asym_max": 3.0,
+  "asymres_frac": 0.1,
+  "skew_dchi2_max": 9.0,
+  "skew_frac": 0.0,
+  "ap_snr_min": 3.0,
+  "ap_ratio_min": 0.5,
+  "ap_ratio_max": 2.0,
+  "dpoly6_min": 0.0,
+  "uniq_min": 2.5,
+  "n_cluster_max": 3,
+  "cluster_tol_exp": 2,
+  "cluster_hw_ratio": 1.5,
+  "base_step_frac": 0.12
+ },
+ "history": [
+  "2026-12-12T03:40Z: draft written before the search ran. Prior knowledge disclosed: the first LMC search (code/lmc) of the same catalogue light curves is finished and its outcome is known to this analysis (9 real survivors of its post-unblinding selection against 1,916 inverted and 0 scrambled; one of them, wfi04 sid 46793, is published as roman-j052226-692032-hour-long-brightening). This search is therefore not blind to the existence of that event; it is blind to which stars pass the M13 selection.",
+  "2026-12-12T04:01:52Z: pilot on wfi01 finished (controls and injections only, --noreal); detrending chosen by the rule in 'detrending'; no E threshold changed; vetting, asymmetric-list, positive-control and image-level rules written; file frozen.",
+  "2026-12-12T04:23Z (after the freeze; no cut or rule changed): number of injections per set reduced from 12,000 point-lens + 2,000 flare to 4,000 + 500 for the 28 sets not yet started, because the first eight sets showed the injection stage would take about three hours in all on the shared machine. The eight sets already running (date B detectors 1 to 5, date A detectors 9 to 11) keep 12,000 + 2,000. The efficiency is weighted by searched stars per set, so unequal injection counts do not bias it.",
+  "2026-12-12T04:40Z amendment (after the freeze): vetting test V10 (latent image of a saturated star) added on a project-wide instruction issued at 04:30 UTC; the latent fractions (1.2e-4 of the star's flux one exposure later, 0.19 of that after two) are those measured by the transient search of this project in program 1084 and were not re-measured here. At that time the frozen selection had been applied to the 8 finished sets (3 real survivors, among them the positive control); no survivor had been vetted. No other rule changed.",
+  "2026-12-12T05:11Z amendment (after the freeze, after unblinding and after the first vetting result): the half-shift part of V6 was found to be unsound for events that add a small fraction to the star's flux. Seen at that time: the selection had been applied to 14 of 36 sets (6 real survivors); the positive control (wfi04 date B star 46793) passed V1 to V4b and V7 and failed V6 with a half shift of 0.78 pixel at the 100th percentile; the second survivor vetted (wfi02 date B star 89779) passed V6. Diagnosis (07b_halfshift_diag.py, cached cutouts): between the two halves of the event the frames are displaced against their phase-matched references by +0.121 +- 0.005 pixel on the target and by +0.116 +- 0.003 pixel on a neighbour 8 pixels away that has no event, so the displacement is one of registration (the references agree in sub-pixel position only within 0.15 pixel); multiplied by the star-to-event flux ratio (8.6) it gives the measured half shift. The catalogue centroid of the star, measured per exposure without reference frames, moves by +0.005 +- 0.006 and +0.009 +- 0.008 pixel between the halves, against 0.075 pixel expected if the excess light had moved. Rule added: vetting.V6_amendment. The same statistics are computed for injected events, which do not move (imginj.py vet), to measure how often the frozen test fails on a stationary source."
+ ],
+ "frozen_utc": "2026-12-12T04:01:52Z",
+ "detrending": {
+  "date0": "fourier",
+  "date1": "fourier",
+  "rule": "written before the comparison: the option with the larger sum of injection efficiencies over the Einstein-time bins 0.1 to 5 h on date B, if the scrambled control leaves 0 survivors in both; a tie goes to the pixel-phase fit, the method of the first LMC search",
+  "pilot": "wfi01 date B, 6000 injections each: pixel-phase fit 3.071 (bins 0.406, 0.696, 0.758, 0.696, 0.515), 36-exposure dither-cycle median 3.016 (0.394, 0.681, 0.739, 0.687, 0.515); scrambled survivors 0 and 0; inverted survivors 129 and 130 (single eclipses of real binaries; the first LMC search found the same population). Date A has no repeating pointing pattern (the field drifts by 5 to 15 pixels), so only the pixel-phase fit applies there: inverted 13, scrambled 0, efficiency up to 0.50."
+ },
+ "vetting": {
+  "who": "every survivor of selection E in the real sample; if more than 60 survive, the 60 with the highest trigger S/N are vetted at pixel level and the rest are listed as not vetted",
+  "V1": "catalogue centroid shift during the event < 0.1 pixel and < 5 sigma",
+  "V2": "no catalogued neighbour within 3 arcsec with the same-shape signal at |S/N| >= 5 and >= 0.3 of the target's flux change",
+  "V3": "data-quality flags inside the event like those outside it",
+  "V4": "difference-image flux of the event shape at S/N >= 5 and between 0.5 and 2 times the catalogue flux change (phase-matched references)",
+  "V4b": "in-event difference image centred within 0.5 pixel of the star and not a single pixel",
+  "V6": "not a moving object (shift-and-stack and centroid drift, as in the M13 search)",
+  "V7": "not a fixed detector pixel: the in-event difference stack in detector coordinates does not put more than 60 percent of its flux in one pixel (and more than 1.5 times the star-frame fraction)",
+  "V8": "the same star on the other date, if catalogued there: no symmetric pre-trigger of either sign at S >= 8 and magnitude within 0.2 mag (a repeating or long-term variable is not a one-off event)",
+  "V9": "not a catalogued variable within 1 arcsec (OGLE-IV variable-star collection, the Roman LMC variable-candidate tables of the sister entry, VSX, Gaia DR3 variables, MACHO and EROS-2 variables)",
+  "candidate": "passes V1 to V9. A match with a published event list (OGLE, MACHO, EROS, MOA), the Transient Name Server or the Skydex index is reported as a recovery of a known object, not as a new candidate. Achromaticity cannot be tested: the time series has one filter.",
+  "asymmetric": "events that fail only E8 (symmetry) are reported to the coordinator as a list and are not vetted or called candidates (the flare side belongs to the flare agent)",
+  "positive_control": "declared before unblinding: the published event Roman J052226.92-692032.8 (wfi04 sid 46793 of the first search, date B, FWHM 0.88 h, 11.7 percent, F146 22.15). Whether this selection recovers it is reported either way.",
+  "V10": "ADDED 2026-12-12T04:40Z, after the freeze and after the partial cut flow of 8 sets had been read (3 real survivors seen, none vetted yet), on a project-wide instruction of 04:30 UTC: not a latent (persistence) image of a saturated star. code/lmcshort/latent.py: no saturated or bright (AB < 18) catalogued star and no saturated pixel within the reach of a latent (largest two-exposure displacement in the event window + 0.4 arcsec aperture + 2 pixels), or an upper bound of the latent flux below 10 percent of the event amplitude; and the event window does not begin within two exposures of the start of the date or of a gap. A survivor that fails is rejected; one that cannot be tested is undetermined.",
+  "V6_amendment": "ADDED 2026-12-12T05:11Z, after the freeze and after the first survivor had been vetted (the positive control, which failed the half-shift part of V6 as frozen): a survivor that fails ONLY the half-shift part of V6 is re-tested with the catalogue PSF centroid, which uses no reference frame (code/lmcshort/07c_v6_check.py). It fails V6 if that centroid moves between the two halves of the event by 3 sigma or more on either axis; it passes if the centroid does not move while the shift predicted from the half shift and the event-to-star flux ratio would have been 3 sigma or more; otherwise it is undetermined. The shift-and-stack part of V6 is unchanged. The verdict by the rules as frozen is kept next to the amended one in the candidate table."
+ },
+ "image_level": {
+  "strips": "detector rows 1900 to 2199 of wfi08 and wfi11 (the detectors with the most and the fewest searched stars), both dates",
+  "method": "code/lmcshort/imginj.py (docstring): event added to the calibrated pixels with an empirical PSF; aperture and PSF-weighted responses at the catalogue centroids; saturation ceiling; the SAME events at catalogue level; pixel vetting V2, V4, V4b, V7 of the image-level events that pass E (at most 400 per set, drawn at random)",
+  "use": "the ratio image-level (selection and vetting) over catalogue-level efficiency, summed over the Einstein-time bins, multiplies the catalogue-level efficiency-weighted exposure in the limit"
+ }
+}

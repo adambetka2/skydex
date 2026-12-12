@@ -1,0 +1,20 @@
+Frozen moving-object test V6 applied to image-level injected events (stationary point-lens events added to the L2 pixels of
+detectors wfi08 and wfi11, rows 1900-2199, both dates; vetted by imginj.py vet with the same code as the real survivors).
+Source: work/lmcshort/imginj/vet_img_*.csv, summarised by 06_imgeff.py summary on 2026-12-12.
+
+===== moving-object test V6 as frozen, applied to injected events (they do not move) =====
+date 0, 36 or more in-event exposures: 30 events; pass V6 0.900; half-shift part 1.000; shift-and-stack part 0.900; median half shift 0.101 pix
+date 0, fewer than 36 in-event exposures: 559 events; pass V6 0.939; half-shift part 0.987; shift-and-stack part 0.952; median half shift 0.203 pix
+date 1, 36 or more in-event exposures: 219 events; pass V6 0.977; half-shift part 0.986; shift-and-stack part 0.991; median half shift 0.070 pix
+date 1, fewer than 36 in-event exposures: 567 events; pass V6 0.956; half-shift part 0.991; shift-and-stack part 0.965; median half shift 0.166 pix
+peak excess 0 to 0.05 of the star's flux: 37 events; half-shift part passes 0.838
+peak excess 0.05 to 0.15 of the star's flux: 125 events; half-shift part passes 0.984
+peak excess 0.15 to 0.5 of the star's flux: 208 events; half-shift part passes 0.995
+peak excess 0.5 to 11 of the star's flux: 1005 events; half-shift part passes 0.994
+
+Counts by peak excess (fraction of the star's flux); hs = half-shift part of V6:
+all: n 1375, hs fails 15, frozen V6 fails 67
+excess 0 to 0.05: n 37, hs fails 6, largest half shift 1.025 pix, half shift >= 0.78 pix: 3
+excess 0.05 to 0.15: n 125, hs fails 2, largest half shift 1.361 pix, half shift >= 0.78 pix: 2
+excess 0.15 to 0.5: n 208, hs fails 1, largest half shift 0.736 pix, half shift >= 0.78 pix: 0
+excess 0.5 to 11: n 1005, hs fails 6, largest half shift 0.773 pix, half shift >= 0.78 pix: 0
