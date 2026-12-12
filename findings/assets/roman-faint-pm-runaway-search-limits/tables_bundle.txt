@@ -1,0 +1,657 @@
+### vtan_stats.txt
+total consolidated rows 13017
+COSMOS_final: n=76 with_dist=76 mu_med=15.9 mu_max=119.6 | vtan med=66.3 p90=133.0 p99=371.1 max=438.3 | >=100:15 >=200:3 >=250:3 >=400:1
+  A1 class-appropriate only: n_dist=71 med=63.7 p99=139.9 max=281.1 >=200:1 >=250:1 >=400:0
+COSMOS_pmstars: n=3812 with_dist=3807 mu_med=7.4 mu_max=46.8 | vtan med=203.1 p90=900.3 p99=4638.5 max=14339.1 | >=100:2775 >=200:1925 >=250:1661 >=400:1082
+  A1 class-appropriate only: n_dist=2957 med=141.5 p99=478.5 max=496.4 >=200:1075 >=250:811 >=400:232
+EDFS: n=15 with_dist=12 mu_med=57.0 mu_max=243.7 | vtan med=192.2 p90=649.3 p99=869.8 max=869.8 | >=100:8 >=200:5 >=250:3 >=400:3
+  A1 class-appropriate only: n_dist=12 med=192.2 p99=869.8 max=869.8 >=200:5 >=250:3 >=400:3
+Kepler772: n=772 with_dist=770 mu_med=46.8 mu_max=278.3 | vtan med=197.2 p90=1018.3 p99=3045.8 max=8884.6 | >=100:579 >=200:382 >=250:335 >=400:257
+  A1 class-appropriate only: n_dist=442 med=168.0 p99=768.4 max=1031.8 >=200:193 >=250:149 >=400:82
+Kepler8342_nodist: n=8342 with_dist=0 mu_med=25.2 mu_max=278.3 | vtan med=nan p90=nan p99=nan max=nan | >=100:0 >=200:0 >=250:0 >=400:0
+  A1 class-appropriate only: n_dist=0 med=nan p99=nan max=nan >=200:0 >=250:0 >=400:0
+vtan recompute vs pm table: max_abs_diff=1.42 km/s (n=4665)
+
+### candidates_ge250.csv
+sample,name,ra,dec,pmra,pmdec,mu,mu_err,dist_pc,vtan_table,dist_note,cls,known,status,source_file,d_alt,vtan_alt,alt_note,dist_class_ok,vtan_bracket_factor,vtan_recomp,vtan_alt_recomp
+Kepler772,Roman J191426.58+480623.1,288.610733,48.1064256,-28.042,-29.039,40.369,,5391.444,1031.637,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,1031.7500356279731,nan
+Kepler772,Roman J192750.64+464134.9,291.9610045,46.6930373,24.934,48.072,54.154,,3114.499,799.458,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,799.5398951420976,nan
+Kepler772,Roman J190905.04+491008.0,287.2709975,49.1688773,-28.89,-29.553,41.328,,4027.085,788.881,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,788.9629112345738,nan
+Kepler772,Roman J191645.35+415609.5,289.1889605,41.9359635,-11.512,48.775,50.115,,3308.916,786.015,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,786.0947204845099,nan
+Kepler772,Roman J192745.48+413004.8,291.9395092,41.5013395,-45.578,-6.146,45.991,,3524.64,768.36,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,768.4383322651728,nan
+Kepler772,Roman J190420.03+381035.5,286.083467,38.1765312,-20.643,-38.29,43.5,,3679.583,758.693,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,758.768447844435,nan
+Kepler772,Roman J191851.46+474225.0,289.7143981,47.7069396,-50.858,46.866,69.159,,2287.377,749.833,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,749.9077767416134,nan
+Kepler772,Roman J193348.91+415852.1,293.4538003,41.9811281,19.048,49.523,53.06,,2955.042,743.209,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,743.2797586132044,nan
+Kepler772,Roman J194712.12+415152.6,296.8005154,41.8646187,-19.585,46.388,50.352,,3024.098,721.762,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,721.828439640813,nan
+Kepler772,Roman J193947.83+453442.7,294.9493021,45.5785364,-23.963,-33.554,41.233,,3656.646,714.664,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,714.7419206230435,nan
+Kepler772,Roman J191241.37+482418.8,288.172393,48.4052334,-26.423,-36.367,44.953,,3319.26,707.258,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,707.3288222837467,nan
+Kepler772,Roman J192943.24+421627.1,292.4301548,42.2741857,-10.585,-43.35,44.623,,3336.303,705.678,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,705.7414948139814,nan
+Kepler772,Roman J185223.56+463339.8,283.0981845,46.561066,-17.635,-37.349,41.303,,3535.733,692.218,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,692.2810787679066,nan
+Kepler772,Roman J191837.80+514714.3,289.6575164,51.7872928,11.769,38.962,40.701,,3586.762,691.965,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,692.0365656239562,nan
+Kepler772,Roman J184725.17+483551.9,281.8548683,48.5977493,-24.03,33.934,41.581,,3501.09,690.042,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,690.1120444415463,nan
+Kepler772,Roman J194439.27+432621.0,296.1636284,43.4391605,-18.818,-41.278,45.365,,3192.88,686.572,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,686.6333828385641,nan
+Kepler772,Roman J194924.63+491518.4,297.3526229,49.2551199,-35.902,-35.706,50.634,,2834.508,680.303,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,680.3640016259739,nan
+Kepler772,Roman J185641.13+485507.8,284.1713596,48.9188299,-17.203,45.008,48.184,,2934.475,670.21,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,670.277539245398,nan
+Kepler772,Roman J195036.08+395347.1,297.650325,39.8964304,36.067,52.177,63.429,,2224.687,668.861,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,668.9261655127299,nan
+Kepler772,Roman J185023.12+462249.6,282.5963257,46.3804424,-5.042,41.887,42.19,,3325.638,665.06,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,665.1290276963935,nan
+Kepler772,Roman J191757.20+463531.4,289.4883131,46.592064,-36.534,-29.686,47.075,,2954.767,659.306,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,659.3787868870669,nan
+Kepler772,Roman J192950.25+422730.6,292.4593694,42.4584947,-30.2,-49.3,57.815,,2393.487,655.918,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,655.9836356316254,nan
+Kepler772,Roman J184334.42+425229.3,280.8934225,42.8747917,-39.315,-8.624,40.25,,3423.364,653.123,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,653.19126222847,nan
+Kepler772,Roman J191536.91+503351.6,288.9038043,50.5643363,-22.562,-56.043,60.414,,2256.577,646.197,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,646.2627897978728,nan
+Kepler772,Roman J190950.18+490907.2,287.4590674,49.151991,-4.26,49.776,49.958,,2721.547,644.467,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,644.5287360544022,nan
+Kepler772,Roman J190741.83+375216.9,286.9242836,37.8713697,-24.456,-38.614,45.707,,2925.656,633.85,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,633.9096744647122,nan
+Kepler772,Roman J193737.94+412909.0,294.4080926,41.4858389,-10.352,-44.219,45.415,,2912.855,627.04,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,627.1040236061177,nan
+Kepler772,Roman J191608.25+493531.5,289.0343564,49.5920887,-31.427,-25.15,40.251,,3283.773,626.518,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,626.5723192081208,nan
+Kepler772,Roman J195430.39+480253.1,298.6266262,48.0480889,-32.823,-41.316,52.767,,2463.387,616.136,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,616.1925614741198,nan
+Kepler772,Roman J191951.40+412042.3,289.9641725,41.3450703,-33.33,-39.967,52.041,,2478.337,611.339,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,611.402762086414,nan
+Kepler772,Roman J193719.19+432246.0,294.3299517,43.3794553,14.781,134.288,135.099,,953.825,610.798,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,610.8607739972273,nan
+Kepler772,Roman J185133.22+431355.6,282.8883998,43.2321017,-9.769,-40.64,41.797,,3078.344,609.879,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,609.9351521620789,nan
+Kepler772,Roman J192857.35+504456.6,292.2389377,50.7490621,-48.006,7.775,48.632,,2629.604,606.16,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,606.2250591545321,nan
+Kepler772,Roman J195142.57+470529.5,297.9273878,47.0915363,33.45,44.772,55.888,,2247.692,595.434,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,595.4931506859731,nan
+Kepler772,Roman J192201.22+424630.1,290.5050909,42.7750232,-20.335,-40.418,45.245,,2753.913,590.607,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,590.6663244399319,nan
+Kepler772,Roman J185409.46+464311.4,283.539418,46.7198428,-19.741,-35.062,40.237,,3055.382,582.734,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,582.790563751761,nan
+Kepler772,Roman J195105.65+482855.8,297.7735385,48.4821549,5.766,55.261,55.561,,2211.369,582.386,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,582.4419850229742,nan
+Kepler772,Roman J192626.59+505416.9,291.6107869,50.9046854,-37.031,-23.537,43.878,,2787.286,579.705,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,579.7620176634208,nan
+Kepler772,Roman J194116.30+484235.1,295.3179118,48.7097581,-27.051,-38.571,47.111,,2575.525,575.136,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,575.1875739358893,nan
+Kepler772,Roman J190844.45+501249.0,287.1852242,50.2136138,-30.383,-31.293,43.616,,2779.611,574.654,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,574.7133140935268,nan
+Kepler772,Roman J193211.92+400824.1,293.0496787,40.1400207,-42.043,-45.23,61.752,,1891.43,553.633,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,553.6849304115193,nan
+Kepler772,Roman J190911.88+465631.3,287.2994899,46.9420156,-27.55,29.704,40.513,,2836.526,544.709,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,544.7566935557039,nan
+Kepler772,Roman J192517.91+504110.8,291.3246418,50.6863319,-21.736,-39.505,45.09,,2528.68,540.446,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,540.499767433164,nan
+Kepler772,Roman J194844.21+435723.2,297.1841983,43.9564411,-35.547,-42.401,55.331,,2040.51,535.159,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,535.2154593850408,nan
+Kepler772,Roman J194206.25+485511.6,295.5260472,48.9198837,5.266,41.171,41.507,,2694.824,530.183,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,530.240814708411,nan
+Kepler772,Roman J191522.73+405301.6,288.8447038,40.8837865,-1.131,-42.81,42.825,,2605.92,528.981,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,529.02945506628,nan
+Kepler772,Roman J190441.99+481636.5,286.1749713,48.2768029,23.444,37.902,44.567,,2468.485,521.459,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,521.5131886126677,nan
+Kepler772,Roman J192548.99+405620.8,291.4541387,40.9391162,30.763,50.378,59.028,,1861.318,520.779,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,520.8348648480448,nan
+Kepler772,Roman J192641.75+385427.8,291.6739415,38.9077281,-32.362,-36.153,48.521,,2254.176,518.442,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,518.4883075096772,nan
+Kepler772,Roman J193841.33+493540.8,294.6722143,49.5946662,-14.789,-38.368,41.119,,2647.028,515.919,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,515.967660411516,nan
+Kepler772,Roman J191710.95+393623.3,289.2956288,39.6064665,-16.349,-42.146,45.206,,2391.542,512.452,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,512.5019185328765,nan
+Kepler772,Roman J195930.15+471637.5,299.8756171,47.2770953,12.593,45.418,47.132,,2293.076,512.283,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,512.336999382955,nan
+Kepler772,Roman J191827.62+411631.9,289.6151035,41.2755199,-16.756,-37.474,41.05,,2611.666,508.168,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,508.220523459971,nan
+Kepler772,Roman J192248.30+402541.8,290.7012346,40.4282667,-44.969,-42.258,61.708,,1728.462,505.569,MS photometric (pm d_ms) | A1: subdwarf bracket x0.55 (1.3mag) reported alongside,halo subdwarf candidate,,confirmed,work/pm/kepler_p1/products/kepler_candidates.csv,nan,nan,,True,0.55,505.6182130435952,nan
+COSMOS_final,J100000.94+023101.1,150.003924,2.516964,81.394539,-68.765292,106.553913,1.5,556.58308,281.110938,"0.6 Msun H-atmosphere white dwarf, M_F814W from g-i",WD,False,candidate,work/pm/cosmos/products/cosmos_candidates_final.csv,nan,nan,,True,1.0,281.13881196561556,nan
+
+### gaia_checks.csv
+name,sample,ra,dec,mu,dist_D1,vtan_D1,gaia,error
+Roman J191426.58+480623.1,Kepler772,288.610733,48.1064256,40.369,5391.444,1031.7500356279731,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J035338.86-492854.2,EDFS,58.4119041,-49.4817155,47.049,3899.889,869.8092980015938,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J192750.64+464134.9,Kepler772,291.9610045,46.6930373,54.154,3114.499,799.5398951420976,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190905.04+491008.0,Kepler772,287.2709975,49.1688773,41.328,4027.085,788.9629112345738,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J191645.35+415609.5,Kepler772,289.1889605,41.9359635,50.115,3308.916,786.0947204845099,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J192745.48+413004.8,Kepler772,291.9395092,41.5013395,45.991,3524.64,768.4383322651728,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190420.03+381035.5,Kepler772,286.083467,38.1765312,43.5,3679.583,758.768447844435,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J191851.46+474225.0,Kepler772,289.7143981,47.7069396,69.159,2287.377,749.9077767416134,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J193348.91+415852.1,Kepler772,293.4538003,41.9811281,53.06,2955.042,743.2797586132044,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J194712.12+415152.6,Kepler772,296.8005154,41.8646187,50.352,3024.098,721.828439640813,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J193947.83+453442.7,Kepler772,294.9493021,45.5785364,41.233,3656.646,714.7419206230435,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J191241.37+482418.8,Kepler772,288.172393,48.4052334,44.953,3319.26,707.3288222837467,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J192943.24+421627.1,Kepler772,292.4301548,42.2741857,44.623,3336.303,705.7414948139814,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J185223.56+463339.8,Kepler772,283.0981845,46.561066,41.303,3535.733,692.2810787679066,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J191837.80+514714.3,Kepler772,289.6575164,51.7872928,40.701,3586.762,692.0365656239562,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J184725.17+483551.9,Kepler772,281.8548683,48.5977493,41.581,3501.09,690.1120444415463,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J194439.27+432621.0,Kepler772,296.1636284,43.4391605,45.365,3192.88,686.6333828385641,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J194924.63+491518.4,Kepler772,297.3526229,49.2551199,50.634,2834.508,680.3640016259739,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J185641.13+485507.8,Kepler772,284.1713596,48.9188299,48.184,2934.475,670.277539245398,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J195036.08+395347.1,Kepler772,297.650325,39.8964304,63.429,2224.687,668.9261655127299,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J185023.12+462249.6,Kepler772,282.5963257,46.3804424,42.19,3325.638,665.1290276963935,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2107116594713115776,282.59634723146735,46.3803280065666,,,,,20.98133",
+Roman J191757.20+463531.4,Kepler772,289.4883131,46.592064,47.075,2954.767,659.3787868870669,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2127728211484477952,289.48846936978833,46.59215397871454,,,,,21.046541",
+Roman J192950.25+422730.6,Kepler772,292.4593694,42.4584947,57.815,2393.487,655.9836356316254,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2125740569343797888,292.45948585365164,42.458642998174206,,,,,21.212437",
+Roman J184334.42+425229.3,Kepler772,280.8934225,42.8747917,40.25,3423.364,653.19126222847,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J035403.36-490331.8,EDFS,58.5139915,-49.0588248,46.362,2954.284,649.2856544518799,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J191536.91+503351.6,Kepler772,288.9038043,50.5643363,60.414,2256.577,646.2627897978728,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190950.18+490907.2,Kepler772,287.4590674,49.151991,49.958,2721.547,644.5287360544022,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190741.83+375216.9,Kepler772,286.9242836,37.8713697,45.707,2925.656,633.9096744647122,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J193737.94+412909.0,Kepler772,294.4080926,41.4858389,45.415,2912.855,627.1040236061177,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2077451393043379200,294.40812249304327,41.48597215336855,,,,,21.065224",
+Roman J191608.25+493531.5,Kepler772,289.0343564,49.5920887,40.251,3283.773,626.5723192081208,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J195430.39+480253.1,Kepler772,298.6266262,48.0480889,52.767,2463.387,616.1925614741198,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2086475806520756864,298.6267809063356,48.0482174307719,,,,,20.979855",
+Roman J191951.40+412042.3,Kepler772,289.9641725,41.3450703,52.041,2478.337,611.402762086414,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J193719.19+432246.0,Kepler772,294.3299517,43.3794553,135.099,953.825,610.8607739972273,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J185133.22+431355.6,Kepler772,282.8883998,43.2321017,41.797,3078.344,609.9351521620789,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J192857.35+504456.6,Kepler772,292.2389377,50.7490621,48.632,2629.604,606.2250591545321,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J195142.57+470529.5,Kepler772,297.9273878,47.0915363,55.888,2247.692,595.4931506859731,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2086309677184847872,297.92723866069844,47.09139320723572,,,,,20.877022",
+Roman J192201.22+424630.1,Kepler772,290.5050909,42.7750232,45.245,2753.913,590.6663244399319,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J185409.46+464311.4,Kepler772,283.539418,46.7198428,40.237,3055.382,582.790563751761,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J195105.65+482855.8,Kepler772,297.7735385,48.4821549,55.561,2211.369,582.4419850229742,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2086558372975944448,297.77350578795983,48.48198995151173,,,,,21.032955",
+Roman J192626.59+505416.9,Kepler772,291.6107869,50.9046854,43.878,2787.286,579.7620176634208,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2136137894887553792,291.61096265895895,50.90475734126139,,,,,20.927235",
+Roman J194116.30+484235.1,Kepler772,295.3179118,48.7097581,47.111,2575.525,575.1875739358893,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190844.45+501249.0,Kepler772,287.1852242,50.2136138,43.616,2779.611,574.7133140935268,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J193211.92+400824.1,Kepler772,293.0496787,40.1400207,61.752,1891.43,553.6849304115193,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190911.88+465631.3,Kepler772,287.2994899,46.9420156,40.513,2836.526,544.7566935557039,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2130472042754244096,287.29960591940744,46.94192414115869,,,,,20.996616",
+Roman J192517.91+504110.8,Kepler772,291.3246418,50.6863319,45.09,2528.68,540.499767433164,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J194844.21+435723.2,Kepler772,297.1841983,43.9564411,55.331,2040.51,535.2154593850408,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J194206.25+485511.6,Kepler772,295.5260472,48.9198837,41.507,2694.824,530.240814708411,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2134764158191374208,295.52602428124237,48.919763540700245,,,,,21.069983",
+Roman J191522.73+405301.6,Kepler772,288.8447038,40.8837865,42.825,2605.92,529.02945506628,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190441.99+481636.5,Kepler772,286.1749713,48.2768029,44.567,2468.485,521.5131886126677,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J192548.99+405620.8,Kepler772,291.4541387,40.9391162,59.028,1861.318,520.8348648480448,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J192641.75+385427.8,Kepler772,291.6739415,38.9077281,48.521,2254.176,518.4883075096772,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J193841.33+493540.8,Kepler772,294.6722143,49.5946662,41.119,2647.028,515.967660411516,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J191710.95+393623.3,Kepler772,289.2956288,39.6064665,45.206,2391.542,512.5019185328765,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2101030935294970624,289.29568152123045,39.606600316043675,,,,,21.005493",
+Roman J195930.15+471637.5,Kepler772,299.8756171,47.2770953,47.132,2293.076,512.336999382955,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag | 2085633786772506624,299.875561111438,47.27695822887937,,,,,21.01538",
+Roman J191827.62+411631.9,Kepler772,289.6151035,41.2755199,41.05,2611.666,508.220523459971,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J192248.30+402541.8,Kepler772,290.7012346,40.4282667,61.708,1728.462,505.6182130435952,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J192309.11+385106.6,Kepler772,290.7879598,38.851821,63.842,1643.961,497.5301419542161,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J191856.68+492439.0,Kepler772,289.7361512,49.4108298,59.983,1733.436,492.8983871721663,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190816.99+385249.6,Kepler772,287.0708015,38.8804519,43.767,2371.02,491.9301023347998,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+Roman J190312.84+394749.1,Kepler772,285.8034844,39.7969769,44.606,2295.322,485.35365205825207,"source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag",
+
+### traceback_ge250.csv
+name,sample,cls,ra,dec,mu_mas_yr,vtan_D1,dist_D1,lookback_Myr,ra_then,dec_then,ang_offset_arcsec
+J100000.94+023101.1,COSMOS_final,WD,150.003924,2.516964,106.553913,281.13881196561556,556.58308,10,150.0036976857246,2.5171550147,1065.5
+J100000.94+023101.1,COSMOS_final,WD,150.003924,2.516964,106.553913,281.13881196561556,556.58308,30,150.00324505717379,2.5175370441,3196.6
+J100000.94+023101.1,COSMOS_final,WD,150.003924,2.516964,106.553913,281.13881196561556,556.58308,100,150.00166085724595,2.518874147,10655.4
+Roman J035338.86-492854.2,EDFS,halo subdwarf or cool white dwarf,58.4119041,-49.4817155,47.049,869.8092980015938,3899.889,10,58.411707822835425,-49.48168688055556,470.5
+Roman J035338.86-492854.2,EDFS,halo subdwarf or cool white dwarf,58.4119041,-49.4817155,47.049,869.8092980015938,3899.889,30,58.41131526850627,-49.481629641666665,1411.5
+Roman J035338.86-492854.2,EDFS,halo subdwarf or cool white dwarf,58.4119041,-49.4817155,47.049,869.8092980015938,3899.889,100,58.40994132835423,-49.48142930555556,4704.9
+Roman J035403.36-490331.8,EDFS,halo subdwarf or cool white dwarf,58.5139915,-49.0588248,46.362,649.2856544518799,2954.284,10,58.51391718529888,-49.058705580555554,463.6
+Roman J035403.36-490331.8,EDFS,halo subdwarf or cool white dwarf,58.5139915,-49.0588248,46.362,649.2856544518799,2954.284,30,58.513768555896625,-49.05846714166666,1390.9
+Roman J035403.36-490331.8,EDFS,halo subdwarf or cool white dwarf,58.5139915,-49.0588248,46.362,649.2856544518799,2954.284,100,58.51324835298873,-49.057632605555554,4636.2
+Roman J035409.23-493703.0,EDFS,halo subdwarf or cool white dwarf,58.5384475,-49.6174988,42.009,414.16561862772556,2079.746,10,58.538273888698136,-49.61746773888889,420.1
+Roman J035409.23-493703.0,EDFS,halo subdwarf or cool white dwarf,58.5384475,-49.6174988,42.009,414.16561862772556,2079.746,30,58.53792666609441,-49.617405616666666,1260.3
+Roman J035409.23-493703.0,EDFS,halo subdwarf or cool white dwarf,58.5384475,-49.6174988,42.009,414.16561862772556,2079.746,100,58.53671138698137,-49.61718818888889,4200.9
+Roman J193719.19+432246.0,Kepler772,halo subdwarf candidate,294.3299517,43.3794553,135.099,610.8607739972273,953.825,10,294.32989520970375,43.379082277777776,1351.0
+Roman J193719.19+432246.0,Kepler772,halo subdwarf candidate,294.3299517,43.3794553,135.099,610.8607739972273,953.825,30,294.32978222911123,43.37833623333333,4053.0
+Roman J193719.19+432246.0,Kepler772,halo subdwarf candidate,294.3299517,43.3794553,135.099,610.8607739972273,953.825,100,294.32938679703744,43.37572507777777,13509.9
+Roman J191514.52+415050.6,Kepler772,halo subdwarf candidate,288.8105188,41.8473946,118.994,255.80577821130947,453.486,10,288.8103327296627,41.847694672222225,1189.9
+Roman J191514.52+415050.6,Kepler772,halo subdwarf candidate,288.8105188,41.8473946,118.994,255.80577821130947,453.486,30,288.8099605889882,41.848294816666666,3569.8
+Roman J191514.52+415050.6,Kepler772,halo subdwarf candidate,288.8105188,41.8473946,118.994,255.80577821130947,453.486,100,288.8086580966272,41.85039532222223,11899.4
+Roman J191251.04+453038.7,Kepler772,halo subdwarf candidate,288.2126835,45.5107367,104.408,367.3798496647199,742.267,10,288.21298383786257,45.51093623888889,1044.1
+Roman J191251.04+453038.7,Kepler772,halo subdwarf candidate,288.2126835,45.5107367,104.408,367.3798496647199,742.267,30,288.2135845135876,45.51133531666667,3132.2
+Roman J191251.04+453038.7,Kepler772,halo subdwarf candidate,288.2126835,45.5107367,104.408,367.3798496647199,742.267,100,288.21568687862526,45.51273208888889,10440.8
+Roman J191645.31+445700.1,Kepler772,halo subdwarf candidate,289.1887957,44.950023,102.759,475.3340986954369,975.793,10,289.1890784533196,44.95022654722222,1027.6
+Roman J191645.31+445700.1,Kepler772,halo subdwarf candidate,289.1887957,44.950023,102.759,475.3340986954369,975.793,30,289.1896439599588,44.95063364166667,3082.8
+Roman J191645.31+445700.1,Kepler772,halo subdwarf candidate,289.1887957,44.950023,102.759,475.3340986954369,975.793,100,289.19162323319597,44.95205847222223,10275.9
+Roman J184148.06+474837.9,Kepler772,halo subdwarf candidate,280.4502484,47.8105176,93.68,279.75941159496404,629.965,10,280.4505004448604,47.810715241666664,936.8
+Roman J184148.06+474837.9,Kepler772,halo subdwarf candidate,280.4502484,47.8105176,93.68,279.75941159496404,629.965,30,280.45100453458116,47.811110525,2810.4
+Roman J184148.06+474837.9,Kepler772,halo subdwarf candidate,280.4502484,47.8105176,93.68,279.75941159496404,629.965,100,280.45276884860374,47.81249401666666,9368.0
+Roman J193718.45+402306.2,Kepler772,halo subdwarf candidate,294.3268859,40.385049,69.782,300.8813111923273,909.558,10,294.3269916529141,40.385225311111114,697.8
+Roman J193718.45+402306.2,Kepler772,halo subdwarf candidate,294.3268859,40.385049,69.782,300.8813111923273,909.558,30,294.3272031587424,40.38557793333334,2093.5
+Roman J193718.45+402306.2,Kepler772,halo subdwarf candidate,294.3268859,40.385049,69.782,300.8813111923273,909.558,100,294.32794342914144,40.38681211111111,6978.2
+Roman J191851.46+474225.0,Kepler772,halo subdwarf candidate,289.7143981,47.7069396,69.159,749.9077767416134,2287.377,10,289.7146080381919,47.706809416666665,691.6
+Roman J191851.46+474225.0,Kepler772,halo subdwarf candidate,289.7143981,47.7069396,69.159,749.9077767416134,2287.377,30,289.71502791457567,47.70654905,2074.8
+Roman J191851.46+474225.0,Kepler772,halo subdwarf candidate,289.7143981,47.7069396,69.159,749.9077767416134,2287.377,100,289.71649748191896,47.70563776666666,6915.9
+Roman J192228.94+383823.6,Kepler772,halo subdwarf candidate,290.6205685,38.6398868,65.991,407.4048140848768,1302.327,10,290.62071750195173,38.640028425,659.9
+Roman J192228.94+383823.6,Kepler772,halo subdwarf candidate,290.6205685,38.6398868,65.991,407.4048140848768,1302.327,30,290.62101550585515,38.640311675,1979.7
+Roman J192228.94+383823.6,Kepler772,halo subdwarf candidate,290.6205685,38.6398868,65.991,407.4048140848768,1302.327,100,290.6220585195172,38.64130305,6599.1
+Roman J185745.74+451213.2,Kepler772,halo subdwarf candidate,284.4405834,45.2036569,65.454,252.7038686850968,814.431,10,284.44083949889574,45.20363460555556,654.5
+Roman J185745.74+451213.2,Kepler772,halo subdwarf candidate,284.4405834,45.2036569,65.454,252.7038686850968,814.431,30,284.4413516966873,45.203590016666666,1963.6
+Roman J185745.74+451213.2,Kepler772,halo subdwarf candidate,284.4405834,45.2036569,65.454,252.7038686850968,814.431,100,284.44314438895776,45.20343395555555,6545.4
+Roman J192309.11+385106.6,Kepler772,halo subdwarf candidate,290.7879598,38.851821,63.842,497.5301419542161,1643.961,10,290.787973621637,38.85164398888889,638.4
+Roman J192309.11+385106.6,Kepler772,halo subdwarf candidate,290.7879598,38.851821,63.842,497.5301419542161,1643.961,30,290.7880012649109,38.85128996666667,1915.3
+Roman J192309.11+385106.6,Kepler772,halo subdwarf candidate,290.7879598,38.851821,63.842,497.5301419542161,1643.961,100,290.7880980163697,38.85005088888889,6384.2
+Roman J195301.43+465012.0,Kepler772,halo subdwarf candidate,298.2559625,46.8366755,63.759,368.75510125854936,1220.043,10,298.2557738931751,46.83655416944444,637.6
+Roman J195301.43+465012.0,Kepler772,halo subdwarf candidate,298.2559625,46.8366755,63.759,368.75510125854936,1220.043,30,298.25539667952523,46.83631150833333,1912.8
+Roman J195301.43+465012.0,Kepler772,halo subdwarf candidate,298.2559625,46.8366755,63.759,368.75510125854936,1220.043,100,298.2540764317508,46.835462194444446,6375.9
+Roman J195036.08+395347.1,Kepler772,halo subdwarf candidate,297.650325,39.8964304,63.429,668.9261655127299,2224.687,10,297.65019441417707,39.89628546388889,634.3
+Roman J195036.08+395347.1,Kepler772,halo subdwarf candidate,297.650325,39.8964304,63.429,668.9261655127299,2224.687,30,297.6499332425312,39.89599559166667,1902.9
+Roman J195036.08+395347.1,Kepler772,halo subdwarf candidate,297.650325,39.8964304,63.429,668.9261655127299,2224.687,100,297.6490191417705,39.894981038888886,6342.9
+Roman J193211.92+400824.1,Kepler772,halo subdwarf candidate,293.0496787,40.1400207,61.752,553.6849304115193,1891.43,10,293.04983146716256,40.14014633888889,617.5
+Roman J193211.92+400824.1,Kepler772,halo subdwarf candidate,293.0496787,40.1400207,61.752,553.6849304115193,1891.43,30,293.0501370014876,40.14039761666667,1852.6
+Roman J193211.92+400824.1,Kepler772,halo subdwarf candidate,293.0496787,40.1400207,61.752,553.6849304115193,1891.43,100,293.0512063716253,40.14127708888889,6175.2
+Roman J192248.30+402541.8,Kepler772,halo subdwarf candidate,290.7012346,40.4282667,61.708,505.6182130435952,1728.462,10,290.70139869729184,40.428384083333334,617.1
+Roman J192248.30+402541.8,Kepler772,halo subdwarf candidate,290.7012346,40.4282667,61.708,505.6182130435952,1728.462,30,290.70172689187547,40.42861885,1851.2
+Roman J192248.30+402541.8,Kepler772,halo subdwarf candidate,290.7012346,40.4282667,61.708,505.6182130435952,1728.462,100,290.7028755729181,40.429440533333334,6170.8
+Roman J185250.42+471601.5,Kepler772,halo subdwarf candidate,283.2100973,47.2670818,61.19,255.86699107557772,882.089,10,283.2102076240465,47.267234397222225,611.9
+Roman J185250.42+471601.5,Kepler772,halo subdwarf candidate,283.2100973,47.2670818,61.19,255.86699107557772,882.089,30,283.2104282721396,47.26753959166667,1835.7
+Roman J185250.42+471601.5,Kepler772,halo subdwarf candidate,283.2100973,47.2670818,61.19,255.86699107557772,882.089,100,283.2112005404654,47.268607772222225,6119.0
+Roman J191256.20+500952.3,Kepler772,halo subdwarf candidate,288.2341658,50.1645373,61.05,474.6678799769445,1640.147,10,288.2343481940162,50.16466021111111,610.5
+Roman J191256.20+500952.3,Kepler772,halo subdwarf candidate,288.2341658,50.1645373,61.05,474.6678799769445,1640.147,30,288.2347129820485,50.16490603333333,1831.5
+Roman J191256.20+500952.3,Kepler772,halo subdwarf candidate,288.2341658,50.1645373,61.05,474.6678799769445,1640.147,100,288.2359897401617,50.16576641111111,6105.0
+Roman J191536.91+503351.6,Kepler772,halo subdwarf candidate,288.9038043,50.5643363,60.414,646.2627897978728,2256.577,10,288.90390296357003,50.564491975,604.1
+Roman J191536.91+503351.6,Kepler772,halo subdwarf candidate,288.9038043,50.5643363,60.414,646.2627897978728,2256.577,30,288.90410029071006,50.564803325,1812.4
+Roman J191536.91+503351.6,Kepler772,halo subdwarf candidate,288.9038043,50.5643363,60.414,646.2627897978728,2256.577,100,288.9047909357003,50.56589305,6041.4
+Roman J193152.11+401047.2,Kepler772,halo subdwarf candidate,292.9671254,40.1797693,60.242,250.84771240885357,878.394,10,292.96694504641846,40.17967435277777,602.4
+Roman J193152.11+401047.2,Kepler772,halo subdwarf candidate,292.9671254,40.1797693,60.242,250.84771240885357,878.394,30,292.96658433925535,40.17948445833333,1807.3
+Roman J193152.11+401047.2,Kepler772,halo subdwarf candidate,292.9671254,40.1797693,60.242,250.84771240885357,878.394,100,292.96532186418443,40.17881982777777,6024.2
+Roman J191856.68+492439.0,Kepler772,halo subdwarf candidate,289.7361512,49.4108298,59.983,492.8983871721663,1733.436,10,289.73638812822946,49.41089303611111,599.8
+Roman J191856.68+492439.0,Kepler772,halo subdwarf candidate,289.7361512,49.4108298,59.983,492.8983871721663,1733.436,30,289.73686198468846,49.41101950833333,1799.5
+Roman J191856.68+492439.0,Kepler772,halo subdwarf candidate,289.7361512,49.4108298,59.983,492.8983871721663,1733.436,100,289.73852048229486,49.41146216111111,5998.3
+Roman J191459.74+514749.3,Kepler772,halo subdwarf candidate,288.7489099,51.7970241,59.146,255.29537597802312,910.534,10,288.74916325773097,51.79697469166667,591.5
+Roman J191459.74+514749.3,Kepler772,halo subdwarf candidate,288.7489099,51.7970241,59.146,255.29537597802312,910.534,30,288.74966997319285,51.796875875000005,1774.4
+Roman J191459.74+514749.3,Kepler772,halo subdwarf candidate,288.7489099,51.7970241,59.146,255.29537597802312,910.534,100,288.7514434773094,51.796530016666665,5914.6
+Roman J192548.99+405620.8,Kepler772,halo subdwarf candidate,291.4541387,40.9391162,59.028,520.8348648480448,1861.318,10,291.4540255783884,40.938976261111115,590.3
+Roman J192548.99+405620.8,Kepler772,halo subdwarf candidate,291.4541387,40.9391162,59.028,520.8348648480448,1861.318,30,291.4537993351651,40.93869638333334,1770.8
+Roman J192548.99+405620.8,Kepler772,halo subdwarf candidate,291.4541387,40.9391162,59.028,520.8348648480448,1861.318,100,291.4530074838837,40.93771681111111,5902.8
+Roman J185257.50+461007.1,Kepler772,halo subdwarf candidate,283.2395696,46.1686453,58.863,347.8611254877072,1246.643,10,283.239744608435,46.16875505555556,588.6
+Roman J185257.50+461007.1,Kepler772,halo subdwarf candidate,283.2395696,46.1686453,58.863,347.8611254877072,1246.643,30,283.24009462530495,46.16897456666667,1765.9
+Roman J185257.50+461007.1,Kepler772,halo subdwarf candidate,283.2395696,46.1686453,58.863,347.8611254877072,1246.643,100,283.2413196843499,46.169742855555555,5886.3
+Roman J185428.33+475344.9,Kepler772,halo subdwarf candidate,283.6180495,47.895813,58.275,335.8865499668438,1215.875,10,283.618034320181,47.895974555555554,582.8
+Roman J185428.33+475344.9,Kepler772,halo subdwarf candidate,283.6180495,47.895813,58.275,335.8865499668438,1215.875,30,283.618003960543,47.89629766666666,1748.2
+Roman J185428.33+475344.9,Kepler772,halo subdwarf candidate,283.6180495,47.895813,58.275,335.8865499668438,1215.875,100,283.6178977018099,47.89742855555555,5827.5
+Roman J192950.25+422730.6,Kepler772,halo subdwarf candidate,292.4593694,42.4584947,57.815,655.9836356316254,2393.487,10,292.4594831065507,42.458631644444445,578.1
+Roman J192950.25+422730.6,Kepler772,halo subdwarf candidate,292.4593694,42.4584947,57.815,655.9836356316254,2393.487,30,292.45971051965205,42.458905533333336,1734.4
+Roman J192950.25+422730.6,Kepler772,halo subdwarf candidate,292.4593694,42.4584947,57.815,655.9836356316254,2393.487,100,292.46050646550685,42.459864144444445,5781.5
+Roman J185933.80+390355.9,Kepler772,halo subdwarf candidate,284.8908421,39.0655312,57.635,443.2451114852156,1622.319,10,284.8909824403984,39.065648494444446,576.4
+Roman J185933.80+390355.9,Kepler772,halo subdwarf candidate,284.8908421,39.0655312,57.635,443.2451114852156,1622.319,30,284.89126312119515,39.06588308333333,1729.0
+Roman J185933.80+390355.9,Kepler772,halo subdwarf candidate,284.8908421,39.0655312,57.635,443.2451114852156,1622.319,100,284.8922455039839,39.066704144444444,5763.5
+Roman J194514.92+500245.6,Kepler772,halo subdwarf candidate,296.3121693,50.0460039,57.384,436.767304752949,1605.602,10,296.3120617094618,50.04586025277778,573.8
+Roman J194514.92+500245.6,Kepler772,halo subdwarf candidate,296.3121693,50.0460039,57.384,436.767304752949,1605.602,30,296.31184652838533,50.04557295833334,1721.5
+Roman J194514.92+500245.6,Kepler772,halo subdwarf candidate,296.3121693,50.0460039,57.384,436.767304752949,1605.602,100,296.31109339461784,50.04456742777778,5738.4
+Roman J195950.52+470947.4,Kepler772,halo subdwarf candidate,299.9604869,47.1631685,56.43,274.53207114956706,1026.27,10,299.9605297322882,47.16301448055555,564.3
+Roman J195950.52+470947.4,Kepler772,halo subdwarf candidate,299.9604869,47.1631685,56.43,274.53207114956706,1026.27,30,299.9606153968647,47.162706441666664,1692.9
+Roman J195950.52+470947.4,Kepler772,halo subdwarf candidate,299.9604869,47.1631685,56.43,274.53207114956706,1026.27,100,299.96091522288225,47.16162830555555,5643.0
+Roman J191937.17+515116.1,Kepler772,halo subdwarf candidate,289.9048796,51.8544815,56.316,433.65922543866475,1624.409,10,289.9050831637057,51.85438843055555,563.2
+Roman J191937.17+515116.1,Kepler772,halo subdwarf candidate,289.9048796,51.8544815,56.316,433.65922543866475,1624.409,30,289.9054902911171,51.85420229166667,1689.5
+Roman J191937.17+515116.1,Kepler772,halo subdwarf candidate,289.9048796,51.8544815,56.316,433.65922543866475,1624.409,100,289.9069152370569,51.85355080555556,5631.6
+Roman J191142.41+415821.0,Kepler772,halo subdwarf candidate,287.9267204,41.9724878,56.194,399.99238779727136,1501.552,10,287.92678759652347,41.97263568333334,561.9
+Roman J191142.41+415821.0,Kepler772,halo subdwarf candidate,287.9267204,41.9724878,56.194,399.99238779727136,1501.552,30,287.9269219895704,41.972931450000004,1685.8
+Roman J191142.41+415821.0,Kepler772,halo subdwarf candidate,287.9267204,41.9724878,56.194,399.99238779727136,1501.552,100,287.9273923652347,41.97396663333333,5619.4
+Roman J195142.57+470529.5,Kepler772,halo subdwarf candidate,297.9273878,47.0915363,55.888,595.4931506859731,2247.692,10,297.9272513242377,47.09141193333333,558.9
+Roman J195142.57+470529.5,Kepler772,halo subdwarf candidate,297.9273878,47.0915363,55.888,595.4931506859731,2247.692,30,297.92697837271305,47.091163200000004,1676.6
+Roman J195142.57+470529.5,Kepler772,halo subdwarf candidate,297.9273878,47.0915363,55.888,595.4931506859731,2247.692,100,297.9260230423767,47.090292633333334,5588.8
+Roman J195105.65+482855.8,Kepler772,halo subdwarf candidate,297.7735385,48.4821549,55.561,582.4419850229742,2211.369,10,297.77351433678456,48.48200139722222,555.6
+Roman J195105.65+482855.8,Kepler772,halo subdwarf candidate,297.7735385,48.4821549,55.561,582.4419850229742,2211.369,30,297.7734660103537,48.481694391666665,1666.8
+Roman J195105.65+482855.8,Kepler772,halo subdwarf candidate,297.7735385,48.4821549,55.561,582.4419850229742,2211.369,100,297.77329686784566,48.48061987222222,5556.1
+Roman J194844.21+435723.2,Kepler772,halo subdwarf candidate,297.1841983,43.9564411,55.331,535.2154593850408,2040.51,10,297.1843354664073,43.956558880555555,553.3
+Roman J194844.21+435723.2,Kepler772,halo subdwarf candidate,297.1841983,43.9564411,55.331,535.2154593850408,2040.51,30,297.1846097992219,43.956794441666666,1659.9
+Roman J194844.21+435723.2,Kepler772,halo subdwarf candidate,297.1841983,43.9564411,55.331,535.2154593850408,2040.51,100,297.18556996407307,43.957618905555556,5533.1
+Roman J191010.20+391209.9,Kepler772,halo subdwarf candidate,287.5425121,39.2027614,54.508,266.38435894615304,1030.925,10,287.54265942458693,39.20286085833333,545.1
+Roman J191010.20+391209.9,Kepler772,halo subdwarf candidate,287.5425121,39.2027614,54.508,266.38435894615304,1030.925,30,287.5429540737607,39.203059775,1635.2
+Roman J191010.20+391209.9,Kepler772,halo subdwarf candidate,287.5425121,39.2027614,54.508,266.38435894615304,1030.925,100,287.5439853458691,39.20375598333333,5450.8
+Roman J192750.64+464134.9,Kepler772,halo subdwarf candidate,291.9610045,46.6930373,54.154,799.5398951420976,3114.499,10,291.96090352256067,46.69290376666667,541.5
+Roman J192750.64+464134.9,Kepler772,halo subdwarf candidate,291.9610045,46.6930373,54.154,799.5398951420976,3114.499,30,291.96070156768195,46.6926367,1624.6
+Roman J192750.64+464134.9,Kepler772,halo subdwarf candidate,291.9610045,46.6930373,54.154,799.5398951420976,3114.499,100,291.9599947256066,46.69170196666667,5415.4
+Roman J192156.17+381959.9,Kepler772,halo subdwarf candidate,290.4840226,38.3332994,53.893,421.61226925046685,1650.287,10,290.4841147138179,38.33343051111111,538.9
+Roman J192156.17+381959.9,Kepler772,halo subdwarf candidate,290.4840226,38.3332994,53.893,421.61226925046685,1650.287,30,290.4842989414537,38.333692733333336,1616.8
+Roman J192156.17+381959.9,Kepler772,halo subdwarf candidate,290.4840226,38.3332994,53.893,421.61226925046685,1650.287,100,290.484943738179,38.334610511111116,5389.3
+Roman J195731.62+465730.7,Kepler772,halo subdwarf candidate,299.3817547,46.9585159,53.35,284.241924179444,1123.912,10,299.38186005591837,46.95864547777778,533.5
+Roman J195731.62+465730.7,Kepler772,halo subdwarf candidate,299.3817547,46.9585159,53.35,284.241924179444,1123.912,30,299.3820707677552,46.95890463333333,1600.5
+Roman J195731.62+465730.7,Kepler772,halo subdwarf candidate,299.3817547,46.9585159,53.35,284.241924179444,1123.912,100,299.382808259184,46.95981167777778,5335.0
+Roman J193645.40+440907.0,Kepler772,halo subdwarf candidate,294.1891784,44.1519364,53.207,378.7322493347978,1501.558,10,294.18926740175874,44.152069688888886,532.1
+Roman J193645.40+440907.0,Kepler772,halo subdwarf candidate,294.1891784,44.1519364,53.207,378.7322493347978,1501.558,30,294.18944540527616,44.152336266666666,1596.2
+Roman J193645.40+440907.0,Kepler772,halo subdwarf candidate,294.1891784,44.1519364,53.207,378.7322493347978,1501.558,100,294.19006841758727,44.153269288888886,5320.7
+Roman J193251.28+394833.6,Kepler772,halo subdwarf candidate,293.2136828,39.8093218,53.203,316.97832841812,1256.817,10,293.21365966810515,39.80946851388889,532.0
+Roman J193251.28+394833.6,Kepler772,halo subdwarf candidate,293.2136828,39.8093218,53.203,316.97832841812,1256.817,30,293.21361340431537,39.809761941666665,1596.1
+Roman J193251.28+394833.6,Kepler772,halo subdwarf candidate,293.2136828,39.8093218,53.203,316.97832841812,1256.817,100,293.21345148105115,39.81078893888889,5320.3
+Roman J195421.91+400539.4,Kepler772,halo subdwarf candidate,298.5913084,40.0942661,53.076,295.5072713659114,1174.488,10,298.5912278247995,40.094400030555555,530.8
+Roman J195421.91+400539.4,Kepler772,halo subdwarf candidate,298.5913084,40.0942661,53.076,295.5072713659114,1174.488,30,298.5910666743985,40.09466789166667,1592.3
+Roman J195421.91+400539.4,Kepler772,halo subdwarf candidate,298.5913084,40.0942661,53.076,295.5072713659114,1174.488,100,298.59050264799504,40.09560540555555,5307.6
+Roman J193348.91+415852.1,Kepler772,halo subdwarf candidate,293.4538003,41.9811281,53.06,743.2797586132044,2955.042,10,293.45372912218266,41.98099053611111,530.6
+Roman J193348.91+415852.1,Kepler772,halo subdwarf candidate,293.4538003,41.9811281,53.06,743.2797586132044,2955.042,30,293.4535867665479,41.98071540833333,1591.8
+Roman J193348.91+415852.1,Kepler772,halo subdwarf candidate,293.4538003,41.9811281,53.06,743.2797586132044,2955.042,100,293.4530885218263,41.97975246111111,5306.0
+Roman J195430.39+480253.1,Kepler772,halo subdwarf candidate,298.6266262,48.0480889,52.767,616.1925614741198,2463.387,10,298.6267625860794,48.04820366666667,527.7
+Roman J195430.39+480253.1,Kepler772,halo subdwarf candidate,298.6266262,48.0480889,52.767,616.1925614741198,2463.387,30,298.6270353582383,48.048433200000005,1583.0
+Roman J195430.39+480253.1,Kepler772,halo subdwarf candidate,298.6266262,48.0480889,52.767,616.1925614741198,2463.387,100,298.6279900607944,48.04923656666667,5276.7
+Roman J191951.40+412042.3,Kepler772,halo subdwarf candidate,289.9641725,41.3450703,52.041,611.402762086414,2478.337,10,289.9642958219895,41.34518131944445,520.4
+Roman J191951.40+412042.3,Kepler772,halo subdwarf candidate,289.9641725,41.3450703,52.041,611.402762086414,2478.337,30,289.9645424659684,41.345403358333336,1561.2
+Roman J191951.40+412042.3,Kepler772,halo subdwarf candidate,289.9641725,41.3450703,52.041,611.402762086414,2478.337,100,289.96540571989453,41.34618049444445,5204.1
+Roman J191400.44+402402.5,Kepler772,halo subdwarf candidate,288.5018515,40.4006912,51.953,296.71445287629615,1204.777,10,288.50186781217974,40.40083497777778,519.5
+Roman J191400.44+402402.5,Kepler772,halo subdwarf candidate,288.5018515,40.4006912,51.953,296.71445287629615,1204.777,30,288.50190043653924,40.40112253333333,1558.6
+Roman J191400.44+402402.5,Kepler772,halo subdwarf candidate,288.5018515,40.4006912,51.953,296.71445287629615,1204.777,100,288.50201462179757,40.40212897777778,5195.3
+Roman J192455.78+424755.6,Kepler772,halo subdwarf candidate,291.2324139,42.7987906,51.827,263.584408238276,1072.858,10,291.2322585741473,42.798702641666665,518.3
+Roman J192455.78+424755.6,Kepler772,halo subdwarf candidate,291.2324139,42.7987906,51.827,263.584408238276,1072.858,30,291.2319479224419,42.798526724999995,1554.8
+Roman J192455.78+424755.6,Kepler772,halo subdwarf candidate,291.2324139,42.7987906,51.827,263.584408238276,1072.858,100,291.2308606414732,42.79791101666666,5182.7
+Roman J192743.67+411834.7,Kepler772,halo subdwarf candidate,291.9319427,41.3096395,51.385,352.7125611726829,1447.982,10,291.9319708382205,41.309780663888894,513.9
+Roman J192743.67+411834.7,Kepler772,halo subdwarf candidate,291.9319427,41.3096395,51.385,352.7125611726829,1447.982,30,291.93202711466154,41.31006299166667,1541.5
+Roman J192743.67+411834.7,Kepler772,halo subdwarf candidate,291.9319427,41.3096395,51.385,352.7125611726829,1447.982,100,291.9322240822052,41.31105113888889,5138.5
+Roman J194924.63+491518.4,Kepler772,halo subdwarf candidate,297.3526229,49.2551199,50.634,680.3640016259739,2834.508,10,297.35277569453314,49.25521908333333,506.3
+Roman J194924.63+491518.4,Kepler772,halo subdwarf candidate,297.3526229,49.2551199,50.634,680.3640016259739,2834.508,30,297.3530812835995,49.255417449999996,1519.0
+Roman J194924.63+491518.4,Kepler772,halo subdwarf candidate,297.3526229,49.2551199,50.634,680.3640016259739,2834.508,100,297.35415084533173,49.25611173333333,5063.4
+Roman J194833.46+404157.9,Kepler772,halo subdwarf candidate,297.1393974,40.6994254,50.367,373.45103579912393,1564.106,10,297.13950455906405,40.69953930555556,503.7
+Roman J194833.46+404157.9,Kepler772,halo subdwarf candidate,297.1393974,40.6994254,50.367,373.45103579912393,1564.106,30,297.13971887719214,40.69976711666667,1511.0
+Roman J194833.46+404157.9,Kepler772,halo subdwarf candidate,297.1393974,40.6994254,50.367,373.45103579912393,1564.106,100,297.14046899064044,40.70056445555556,5036.7
+Roman J194712.12+415152.6,Kepler772,halo subdwarf candidate,296.8005154,41.8646187,50.352,721.828439640813,3024.098,10,296.80058845094516,41.86448984444444,503.5
+Roman J194712.12+415152.6,Kepler772,halo subdwarf candidate,296.8005154,41.8646187,50.352,721.828439640813,3024.098,30,296.8007345528354,41.86423213333333,1510.6
+Roman J194712.12+415152.6,Kepler772,halo subdwarf candidate,296.8005154,41.8646187,50.352,721.828439640813,3024.098,100,296.8012459094514,41.86333014444445,5035.2
+Roman J191641.54+465537.2,Kepler772,halo subdwarf candidate,289.1730961,46.9270061,50.285,431.93203339752654,1811.989,10,289.1732917928743,46.92696547777778,502.8
+Roman J191641.54+465537.2,Kepler772,halo subdwarf candidate,289.1730961,46.9270061,50.285,431.93203339752654,1811.989,30,289.1736831786228,46.92688423333333,1508.5
+Roman J191641.54+465537.2,Kepler772,halo subdwarf candidate,289.1730961,46.9270061,50.285,431.93203339752654,1811.989,100,289.17505302874264,46.926599877777775,5028.5
+Roman J191645.35+415609.5,Kepler772,halo subdwarf candidate,289.1889605,41.9359635,50.115,786.0947204845099,3308.916,10,289.18900348711185,41.93582801388889,501.2
+Roman J191645.35+415609.5,Kepler772,halo subdwarf candidate,289.1889605,41.9359635,50.115,786.0947204845099,3308.916,30,289.1890894613355,41.93555704166667,1503.5
+Roman J191645.35+415609.5,Kepler772,halo subdwarf candidate,289.1889605,41.9359635,50.115,786.0947204845099,3308.916,100,289.1893903711184,41.93460863888889,5011.5
+Roman J192139.45+463441.4,Kepler772,halo subdwarf candidate,290.4143952,46.5781561,50.107,299.6112868971338,1261.358,10,290.41453969313187,46.578253611111116,501.1
+Roman J192139.45+463441.4,Kepler772,halo subdwarf candidate,290.4143952,46.5781561,50.107,299.6112868971338,1261.358,30,290.41482867939567,46.57844863333334,1503.2
+Roman J192139.45+463441.4,Kepler772,halo subdwarf candidate,290.4143952,46.5781561,50.107,299.6112868971338,1261.358,100,290.415840131319,46.57913121111111,5010.7
+Roman J190950.18+490907.2,Kepler772,halo subdwarf candidate,287.4590674,49.151991,49.958,644.5287360544022,2721.547,10,287.45908549226937,49.151852733333335,499.6
+Roman J190950.18+490907.2,Kepler772,halo subdwarf candidate,287.4590674,49.151991,49.958,644.5287360544022,2721.547,30,287.4591216768082,49.1515762,1498.7
+Roman J190950.18+490907.2,Kepler772,halo subdwarf candidate,287.4590674,49.151991,49.958,644.5287360544022,2721.547,100,287.459248322694,49.15060833333334,4995.8
+Roman J194717.41+460306.2,Kepler772,halo subdwarf candidate,296.8225476,46.0517233,49.361,280.07110107177834,1196.914,10,296.82260437962685,46.05185463055555,493.6
+Roman J194717.41+460306.2,Kepler772,halo subdwarf candidate,296.8225476,46.0517233,49.361,280.07110107177834,1196.914,30,296.8227179388806,46.05211729166667,1480.8
+Roman J194717.41+460306.2,Kepler772,halo subdwarf candidate,296.8225476,46.0517233,49.361,280.07110107177834,1196.914,100,296.82311539626863,46.053036605555555,4936.1
+Roman J192236.52+400656.0,Kepler772,halo subdwarf candidate,290.6521569,40.1155545,49.173,300.9118997955538,1290.896,10,290.6522062627622,40.11568577222222,491.7
+Roman J192236.52+400656.0,Kepler772,halo subdwarf candidate,290.6521569,40.1155545,49.173,300.9118997955538,1290.896,30,290.6523049882866,40.11594831666667,1475.2
+Roman J192236.52+400656.0,Kepler772,halo subdwarf candidate,290.6521569,40.1155545,49.173,300.9118997955538,1290.896,100,290.6526505276219,40.116867222222226,4917.3
+Roman J192736.60+372728.3,Kepler772,halo subdwarf candidate,291.9024792,37.4578739,48.954,397.9728555742296,1714.92,10,291.9025412467796,37.45800065,489.5
+Roman J192736.60+372728.3,Kepler772,halo subdwarf candidate,291.9024792,37.4578739,48.954,397.9728555742296,1714.92,30,291.90266534033884,37.45825415,1468.6
+Roman J192736.60+372728.3,Kepler772,halo subdwarf candidate,291.9024792,37.4578739,48.954,397.9728555742296,1714.92,100,291.9030996677962,37.4591414,4895.4
+Roman J191226.42+502755.3,Kepler772,halo subdwarf candidate,288.1100883,50.4653624,48.867,346.6939824041039,1496.612,10,288.11027232307106,50.46543098333333,488.7
+Roman J191226.42+502755.3,Kepler772,halo subdwarf candidate,288.1100883,50.4653624,48.867,346.6939824041039,1496.612,30,288.1106403692133,50.465568149999996,1466.0
+Roman J191226.42+502755.3,Kepler772,halo subdwarf candidate,288.1100883,50.4653624,48.867,346.6939824041039,1496.612,100,288.11192853071105,50.46604823333333,4886.7
+Roman J192857.35+504456.6,Kepler772,halo subdwarf candidate,292.2389377,50.7490621,48.632,606.2250591545321,2629.604,10,292.23914845739745,50.74904050277778,486.3
+Roman J192857.35+504456.6,Kepler772,halo subdwarf candidate,292.2389377,50.7490621,48.632,606.2250591545321,2629.604,30,292.23956997219227,50.74899730833334,1459.0
+Roman J192857.35+504456.6,Kepler772,halo subdwarf candidate,292.2389377,50.7490621,48.632,606.2250591545321,2629.604,100,292.2410452739741,50.74884612777778,4863.2
+Roman J190903.25+392054.7,Kepler772,halo subdwarf candidate,287.2635591,39.3485309,48.593,399.0985403370344,1732.547,10,287.2636120115278,39.34865953055556,485.9
+Roman J190903.25+392054.7,Kepler772,halo subdwarf candidate,287.2635591,39.3485309,48.593,399.0985403370344,1732.547,30,287.2637178345835,39.34891679166667,1457.8
+Roman J190903.25+392054.7,Kepler772,halo subdwarf candidate,287.2635591,39.3485309,48.593,399.0985403370344,1732.547,100,287.2640882152783,39.34981720555555,4859.3
+Roman J191240.30+513828.1,Kepler772,halo subdwarf candidate,288.167931,51.6411355,48.562,271.77812139371366,1180.583,10,288.1681079746022,51.64121382222222,485.6
+Roman J191240.30+513828.1,Kepler772,halo subdwarf candidate,288.167931,51.6411355,48.562,271.77812139371366,1180.583,30,288.16846192380666,51.641370466666665,1456.9
+Roman J191240.30+513828.1,Kepler772,halo subdwarf candidate,288.167931,51.6411355,48.562,271.77812139371366,1180.583,100,288.1697007460221,51.64191872222222,4856.2
+Roman J192641.75+385427.8,Kepler772,halo subdwarf candidate,291.6739415,38.9077281,48.521,518.4883075096772,2254.176,10,291.6740570220321,38.907828525,485.2
+Roman J192641.75+385427.8,Kepler772,halo subdwarf candidate,291.6739415,38.9077281,48.521,518.4883075096772,2254.176,30,291.6742880660964,38.908029375,1455.6
+Roman J192641.75+385427.8,Kepler772,halo subdwarf candidate,291.6739415,38.9077281,48.521,518.4883075096772,2254.176,100,291.67509672032116,38.90873235,4852.1
+Roman J191204.42+482042.8,Kepler772,halo subdwarf candidate,288.0184004,48.3452126,48.334,310.7318075769508,1356.162,10,288.0184779021606,48.34533658611112,483.3
+Roman J191204.42+482042.8,Kepler772,halo subdwarf candidate,288.0184004,48.3452126,48.334,310.7318075769508,1356.162,30,288.0186329064818,48.345584558333336,1450.0
+Roman J191204.42+482042.8,Kepler772,halo subdwarf candidate,288.0184004,48.3452126,48.334,310.7318075769508,1356.162,100,288.019175421606,48.34645246111111,4833.4
+Roman J184544.33+432833.0,Kepler772,halo subdwarf candidate,281.434696,43.4758267,48.29,277.2497496543005,1211.135,10,281.43477322038717,43.47594857222222,482.9
+Roman J184544.33+432833.0,Kepler772,halo subdwarf candidate,281.434696,43.4758267,48.29,277.2497496543005,1211.135,30,281.4349276611616,43.47619231666667,1448.7
+Roman J184544.33+432833.0,Kepler772,halo subdwarf candidate,281.434696,43.4758267,48.29,277.2497496543005,1211.135,100,281.4354682038721,43.47704542222222,4829.0
+Roman J193410.14+393813.2,Kepler772,halo subdwarf candidate,293.5422571,39.6369876,48.285,300.1831904665093,1311.453,10,293.542307991554,39.63711587222222,482.8
+Roman J193410.14+393813.2,Kepler772,halo subdwarf candidate,293.5422571,39.6369876,48.285,300.1831904665093,1311.453,30,293.5424097746621,39.637372416666665,1448.5
+Roman J193410.14+393813.2,Kepler772,halo subdwarf candidate,293.5422571,39.6369876,48.285,300.1831904665093,1311.453,100,293.54276601554034,39.63827032222222,4828.5
+Roman J192101.80+382727.8,Kepler772,halo subdwarf candidate,290.257516,38.4577225,48.246,359.8269648675148,1573.298,10,290.2576305211649,38.45782209166667,482.5
+Roman J192101.80+382727.8,Kepler772,halo subdwarf candidate,290.257516,38.4577225,48.246,359.8269648675148,1573.298,30,290.2578595634947,38.458021275,1447.4
+Roman J192101.80+382727.8,Kepler772,halo subdwarf candidate,290.257516,38.4577225,48.246,359.8269648675148,1573.298,100,290.2586612116491,38.45871841666667,4824.6
+Roman J185641.13+485507.8,Kepler772,halo subdwarf candidate,284.1713596,48.9188299,48.184,670.277539245398,2934.475,10,284.1714323196884,48.91870487777778,481.8
+Roman J185641.13+485507.8,Kepler772,halo subdwarf candidate,284.1713596,48.9188299,48.184,670.277539245398,2934.475,30,284.1715777590651,48.918454833333335,1445.5
+Roman J185641.13+485507.8,Kepler772,halo subdwarf candidate,284.1713596,48.9188299,48.184,670.277539245398,2934.475,100,284.17208679688355,48.91757967777777,4818.4
+Roman J184103.93+474447.9,Kepler772,halo subdwarf candidate,280.2663896,47.7466415,48.075,451.40094783500854,1980.714,10,280.2664921333121,47.746527130555556,480.8
+Roman J184103.93+474447.9,Kepler772,halo subdwarf candidate,280.2663896,47.7466415,48.075,451.40094783500854,1980.714,30,280.26669719993635,47.74629839166667,1442.2
+Roman J184103.93+474447.9,Kepler772,halo subdwarf candidate,280.2663896,47.7466415,48.075,451.40094783500854,1980.714,100,280.2674149331211,47.74549780555556,4807.5
+Roman J195318.73+421408.7,Kepler772,halo subdwarf candidate,298.3280254,42.2357614,47.777,282.1464957422944,1245.76,10,298.32819440737137,42.235717183333335,477.8
+Roman J195318.73+421408.7,Kepler772,halo subdwarf candidate,298.3280254,42.2357614,47.777,282.1464957422944,1245.76,30,298.32853242211405,42.235628750000004,1433.3
+Roman J195318.73+421408.7,Kepler772,halo subdwarf candidate,298.3280254,42.2357614,47.777,282.1464957422944,1245.76,100,298.3297154737134,42.235319233333335,4777.7
+Roman J192640.60+511717.2,Kepler772,halo subdwarf candidate,291.6691858,51.2880984,47.735,430.18163800722255,1901.05,10,291.66929391664934,51.28821246388889,477.4
+Roman J192640.60+511717.2,Kepler772,halo subdwarf candidate,291.6691858,51.2880984,47.735,430.18163800722255,1901.05,30,291.6695101499481,51.28844059166667,1432.0
+Roman J192640.60+511717.2,Kepler772,halo subdwarf candidate,291.6691858,51.2880984,47.735,430.18163800722255,1901.05,100,291.6702669664937,51.289239038888894,4773.5
+Roman J191127.13+424624.4,Kepler772,halo subdwarf candidate,287.863023,42.7734347,47.659,251.3501970095961,1112.533,10,287.86314595646576,42.773337850000004,476.6
+Roman J191127.13+424624.4,Kepler772,halo subdwarf candidate,287.863023,42.7734347,47.659,251.3501970095961,1112.533,30,287.86339186939733,42.77314415,1429.8
+Roman J191127.13+424624.4,Kepler772,halo subdwarf candidate,287.863023,42.7734347,47.659,251.3501970095961,1112.533,100,287.8642525646579,42.772466200000004,4765.9
+Roman J194104.50+424152.6,Kepler772,halo subdwarf candidate,295.2687369,42.6979316,47.402,391.6800051289922,1743.064,10,295.2688083155946,42.69805235833333,474.0
+Roman J194104.50+424152.6,Kepler772,halo subdwarf candidate,295.2687369,42.6979316,47.402,391.6800051289922,1743.064,30,295.2689511467837,42.698293875,1422.1
+Roman J194104.50+424152.6,Kepler772,halo subdwarf candidate,295.2687369,42.6979316,47.402,391.6800051289922,1743.064,100,295.2694510559456,42.69913918333333,4740.2
+Roman J192406.76+371343.1,Kepler772,halo subdwarf candidate,291.0281571,37.2286396,47.259,453.78012220475387,2025.534,10,291.02821013131876,37.22876389722222,472.6
+Roman J192406.76+371343.1,Kepler772,halo subdwarf candidate,291.0281571,37.2286396,47.259,453.78012220475387,2025.534,30,291.02831619395624,37.229012491666666,1417.8
+Roman J192406.76+371343.1,Kepler772,halo subdwarf candidate,291.0281571,37.2286396,47.259,453.78012220475387,2025.534,100,291.0286874131875,37.22988257222222,4725.9
+Roman J195930.15+471637.5,Kepler772,halo subdwarf candidate,299.8756171,47.2770953,47.132,512.336999382955,2293.076,10,299.87556554074007,47.27696913888889,471.3
+Roman J195930.15+471637.5,Kepler772,halo subdwarf candidate,299.8756171,47.2770953,47.132,512.336999382955,2293.076,30,299.8754624222202,47.276716816666664,1414.0
+Roman J195930.15+471637.5,Kepler772,halo subdwarf candidate,299.8756171,47.2770953,47.132,512.336999382955,2293.076,100,299.87510150740076,47.27583368888889,4713.2
+Roman J194116.30+484235.1,Kepler772,halo subdwarf candidate,295.3179118,48.7097581,47.111,575.1875739358893,2575.525,10,295.3180256727995,48.70986524166667,471.1
+Roman J194116.30+484235.1,Kepler772,halo subdwarf candidate,295.3179118,48.7097581,47.111,575.1875739358893,2575.525,30,295.3182534183985,48.710079525000005,1413.3
+Roman J194116.30+484235.1,Kepler772,halo subdwarf candidate,295.3179118,48.7097581,47.111,575.1875739358893,2575.525,100,295.3190505279951,48.71082951666667,4711.1
+Roman J191757.20+463531.4,Kepler772,halo subdwarf candidate,289.4883131,46.592064,47.075,659.3787868870669,2954.767,10,289.4884607791103,46.59214646111111,470.8
+Roman J191757.20+463531.4,Kepler772,halo subdwarf candidate,289.4883131,46.592064,47.075,659.3787868870669,2954.767,30,289.4887561373308,46.59231138333333,1412.2
+Roman J191757.20+463531.4,Kepler772,halo subdwarf candidate,289.4883131,46.592064,47.075,659.3787868870669,2954.767,100,289.48978989110265,46.592888611111114,4707.5
+Roman J194627.05+443218.2,Kepler772,halo subdwarf candidate,296.6126957,44.5383757,46.828,324.2604550185952,1460.72,10,296.61254571233417,44.53830159722222,468.3
+Roman J194627.05+443218.2,Kepler772,halo subdwarf candidate,296.6126957,44.5383757,46.828,324.2604550185952,1460.72,30,296.6122457370025,44.53815339166667,1404.8
+Roman J194627.05+443218.2,Kepler772,halo subdwarf candidate,296.6126957,44.5383757,46.828,324.2604550185952,1460.72,100,296.61119582334163,44.537634672222225,4682.8
+Roman J194815.04+472215.4,Kepler772,halo subdwarf candidate,297.0626475,47.370945,46.801,316.8235937460917,1428.042,10,297.0627221893998,47.37106476111111,468.0
+Roman J194815.04+472215.4,Kepler772,halo subdwarf candidate,297.0626475,47.370945,46.801,316.8235937460917,1428.042,30,297.0628715681992,47.37130428333333,1404.0
+Roman J194815.04+472215.4,Kepler772,halo subdwarf candidate,297.0626475,47.370945,46.801,316.8235937460917,1428.042,100,297.06339439399727,47.37214261111111,4680.1
+Roman J193058.02+400200.2,Kepler772,halo subdwarf candidate,292.7417421,40.0333982,46.415,254.01590144211326,1154.466,10,292.74188337430513,40.033468363888886,464.1
+Roman J193058.02+400200.2,Kepler772,halo subdwarf candidate,292.7417421,40.0333982,46.415,254.01590144211326,1154.466,30,292.7421659229154,40.033608691666664,1392.5
+Roman J193058.02+400200.2,Kepler772,halo subdwarf candidate,292.7417421,40.0333982,46.415,254.01590144211326,1154.466,100,292.7431548430512,40.03409983888889,4641.5
+Roman J193606.01+502822.0,Kepler772,halo subdwarf candidate,294.0250432,50.4727801,46.262,260.0326920295608,1185.72,10,294.0250935840557,50.472904541666665,462.6
+Roman J193606.01+502822.0,Kepler772,halo subdwarf candidate,294.0250432,50.4727801,46.262,260.0326920295608,1185.72,30,294.025194352167,50.473153425,1387.9
+Roman J193606.01+502822.0,Kepler772,halo subdwarf candidate,294.0250432,50.4727801,46.262,260.0326920295608,1185.72,100,294.0255470405565,50.47402451666667,4626.2
+Roman J192745.48+413004.8,Kepler772,halo subdwarf candidate,291.9395092,41.5013395,45.991,768.4383322651728,3524.64,10,291.9396782462744,41.50135657222222,459.9
+Roman J192745.48+413004.8,Kepler772,halo subdwarf candidate,291.9395092,41.5013395,45.991,768.4383322651728,3524.64,30,291.9400163388233,41.50139071666667,1379.7
+Roman J192745.48+413004.8,Kepler772,halo subdwarf candidate,291.9395092,41.5013395,45.991,768.4383322651728,3524.64,100,291.94119966274434,41.50151022222222,4599.1
+Roman J192717.96+375842.8,Kepler772,halo subdwarf candidate,291.8248506,37.9785689,45.974,281.85533228251836,1293.28,10,291.8249108572351,37.978687444444446,459.7
+Roman J192717.96+375842.8,Kepler772,halo subdwarf candidate,291.8248506,37.9785689,45.974,281.85533228251836,1293.28,30,291.8250313717054,37.978924533333334,1379.2
+Roman J192717.96+375842.8,Kepler772,halo subdwarf candidate,291.8248506,37.9785689,45.974,281.85533228251836,1293.28,100,291.8254531723513,37.979754344444444,4597.4
+Roman J194747.37+492057.5,Kepler772,halo subdwarf candidate,296.9473715,49.3492986,45.88,269.09226928580927,1237.247,10,296.9473911869779,49.34942539722222,458.8
+Roman J194747.37+492057.5,Kepler772,halo subdwarf candidate,296.9473715,49.3492986,45.88,269.09226928580927,1237.247,30,296.94743056093375,49.349678991666664,1376.4
+Roman J194747.37+492057.5,Kepler772,halo subdwarf candidate,296.9473715,49.3492986,45.88,269.09226928580927,1237.247,100,296.9475683697793,49.35056657222222,4588.0
+Roman J192316.64+500759.0,Kepler772,halo subdwarf candidate,290.8193467,50.1330546,45.845,403.78350229657826,1857.955,10,290.8193482470451,50.13292725833333,458.4
+Roman J192316.64+500759.0,Kepler772,halo subdwarf candidate,290.8193467,50.1330546,45.845,403.78350229657826,1857.955,30,290.8193513411354,50.132672575,1375.3
+Roman J192316.64+500759.0,Kepler772,halo subdwarf candidate,290.8193467,50.1330546,45.845,403.78350229657826,1857.955,100,290.81936217045137,50.13178118333334,4584.5
+Roman J191042.76+434045.6,Kepler772,halo subdwarf candidate,287.6781689,43.6793335,45.797,373.95615734793006,1722.512,10,287.67818331093383,43.67946028611111,458.0
+Roman J191042.76+434045.6,Kepler772,halo subdwarf candidate,287.6781689,43.6793335,45.797,373.95615734793006,1722.512,30,287.67821213280143,43.67971385833333,1373.9
+Roman J191042.76+434045.6,Kepler772,halo subdwarf candidate,287.6781689,43.6793335,45.797,373.95615734793006,1722.512,100,287.6783130093382,43.68060136111111,4579.7
+Roman J191447.23+391030.7,Kepler772,halo subdwarf candidate,288.6967986,39.1751886,45.731,309.546313484533,1427.886,10,288.69684954623557,39.17530933611111,457.3
+Roman J191447.23+391030.7,Kepler772,halo subdwarf candidate,288.6967986,39.1751886,45.731,309.546313484533,1427.886,30,288.6969514387066,39.175550808333334,1371.9
+Roman J191447.23+391030.7,Kepler772,halo subdwarf candidate,288.6967986,39.1751886,45.731,309.546313484533,1427.886,100,288.6973080623554,39.17639596111111,4573.1
+Roman J190741.83+375216.9,Kepler772,halo subdwarf candidate,286.9242836,37.8713697,45.707,633.9096744647122,2925.656,10,286.9243696579085,37.871476961111114,457.1
+Roman J190741.83+375216.9,Kepler772,halo subdwarf candidate,286.9242836,37.8713697,45.707,633.9096744647122,2925.656,30,286.9245417737256,37.871691483333336,1371.2
+Roman J190741.83+375216.9,Kepler772,halo subdwarf candidate,286.9242836,37.8713697,45.707,633.9096744647122,2925.656,100,286.9251441790853,37.872442311111115,4570.7
+Roman J193737.94+412909.0,Kepler772,halo subdwarf candidate,294.4080926,41.4858389,45.415,627.1040236061177,2912.855,10,294.4081309858072,41.48596173055555,454.1
+Roman J193737.94+412909.0,Kepler772,halo subdwarf candidate,294.4080926,41.4858389,45.415,627.1040236061177,2912.855,30,294.4082077574217,41.48620739166667,1362.5
+Roman J193737.94+412909.0,Kepler772,halo subdwarf candidate,294.4080926,41.4858389,45.415,627.1040236061177,2912.855,100,294.4084764580723,41.487067205555554,4541.5
+Roman J194439.27+432621.0,Kepler772,halo subdwarf candidate,296.1636284,43.4391605,45.365,686.6333828385641,3192.88,10,296.16370038990516,43.43927516111111,453.7
+Roman J194439.27+432621.0,Kepler772,halo subdwarf candidate,296.1636284,43.4391605,45.365,686.6333828385641,3192.88,30,296.16384436971543,43.43950448333333,1361.0
+Roman J194439.27+432621.0,Kepler772,halo subdwarf candidate,296.1636284,43.4391605,45.365,686.6333828385641,3192.88,100,296.16434829905137,43.44030711111111,4536.5
+Roman J191203.84+492556.6,Kepler772,halo subdwarf candidate,288.0159977,49.4323761,45.273,285.74267124530354,1331.418,10,288.0160897750508,49.43248668611111,452.7
+Roman J191203.84+492556.6,Kepler772,halo subdwarf candidate,288.0159977,49.4323761,45.273,285.74267124530354,1331.418,30,288.01627392515235,49.43270785833333,1358.2
+Roman J191203.84+492556.6,Kepler772,halo subdwarf candidate,288.0159977,49.4323761,45.273,285.74267124530354,1331.418,100,288.0169184505078,49.43348196111111,4527.3
+Roman J192201.22+424630.1,Kepler772,halo subdwarf candidate,290.5050909,42.7750232,45.245,590.6663244399319,2753.913,10,290.5051678538307,42.775135472222225,452.4
+Roman J192201.22+424630.1,Kepler772,halo subdwarf candidate,290.5050909,42.7750232,45.245,590.6663244399319,2753.913,30,290.50532176149204,42.77536001666667,1357.3
+Roman J192201.22+424630.1,Kepler772,halo subdwarf candidate,290.5050909,42.7750232,45.245,590.6663244399319,2753.913,100,290.5058604383067,42.77614592222222,4524.5
+Roman J191710.95+393623.3,Kepler772,halo subdwarf candidate,289.2956288,39.6064665,45.206,512.5019185328765,2391.542,10,289.2956877452941,39.60658357222223,452.1
+Roman J191710.95+393623.3,Kepler772,halo subdwarf candidate,289.2956288,39.6064665,45.206,512.5019185328765,2391.542,30,289.29580563588246,39.60681771666667,1356.2
+Roman J191710.95+393623.3,Kepler772,halo subdwarf candidate,289.2956288,39.6064665,45.206,512.5019185328765,2391.542,100,289.29621825294157,39.60763722222222,4520.6
+Roman J194011.33+423232.6,Kepler772,halo subdwarf candidate,295.0472112,42.5423888,45.153,359.272243724213,1678.478,10,295.0472644046781,42.542507944444445,451.5
+Roman J194011.33+423232.6,Kepler772,halo subdwarf candidate,295.0472112,42.5423888,45.153,359.272243724213,1678.478,30,295.0473708140343,42.54274623333333,1354.6
+Roman J194011.33+423232.6,Kepler772,halo subdwarf candidate,295.0472112,42.5423888,45.153,359.272243724213,1678.478,100,295.0477432467811,42.54358024444444,4515.3
+Roman J192517.91+504110.8,Kepler772,halo subdwarf candidate,291.3246418,50.6863319,45.09,540.499767433164,2528.68,10,291.3247370984054,50.68644163611111,450.9
+Roman J192517.91+504110.8,Kepler772,halo subdwarf candidate,291.3246418,50.6863319,45.09,540.499767433164,2528.68,30,291.32492769521633,50.68666110833333,1352.7
+Roman J192517.91+504110.8,Kepler772,halo subdwarf candidate,291.3246418,50.6863319,45.09,540.499767433164,2528.68,100,291.3255947840545,50.68742926111111,4509.0
+Roman J194212.82+494057.2,Kepler772,halo subdwarf candidate,295.553407,49.6825534,45.047,409.39557420539137,1917.149,10,295.5535470476202,49.68263969444445,450.5
+Roman J194212.82+494057.2,Kepler772,halo subdwarf candidate,295.553407,49.6825534,45.047,409.39557420539137,1917.149,30,295.5538271428607,49.682812283333334,1351.4
+Roman J194212.82+494057.2,Kepler772,halo subdwarf candidate,295.553407,49.6825534,45.047,409.39557420539137,1917.149,100,295.55480747620237,49.683416344444446,4504.7
+Roman J191241.37+482418.8,Kepler772,halo subdwarf candidate,288.172393,48.4052334,44.953,707.3288222837467,3319.26,10,288.17250356164516,48.40533441944444,449.5
+Roman J191241.37+482418.8,Kepler772,halo subdwarf candidate,288.172393,48.4052334,44.953,707.3288222837467,3319.26,30,288.1727246849354,48.40553645833333,1348.6
+Roman J191241.37+482418.8,Kepler772,halo subdwarf candidate,288.172393,48.4052334,44.953,707.3288222837467,3319.26,100,288.1734986164514,48.40624359444445,4495.3
+Roman J190529.28+395225.4,Kepler772,halo subdwarf candidate,286.372012,39.8737255,44.857,336.2849005825083,1581.451,10,286.37209905855207,39.873830675,448.6
+Roman J190529.28+395225.4,Kepler772,halo subdwarf candidate,286.372012,39.8737255,44.857,336.2849005825083,1581.451,30,286.3722731756562,39.874041025,1345.7
+Roman J190529.28+395225.4,Kepler772,halo subdwarf candidate,286.372012,39.8737255,44.857,336.2849005825083,1581.451,100,286.37288258552064,39.87477725,4485.7
+Roman J190428.07+395039.5,Kepler772,halo subdwarf candidate,286.1169456,39.8443164,44.717,345.7031101183957,1630.832,10,286.1170198247532,39.84442676944444,447.2
+Roman J190428.07+395039.5,Kepler772,halo subdwarf candidate,286.1169456,39.8443164,44.717,345.7031101183957,1630.832,30,286.1171682742595,39.84464750833333,1341.5
+Roman J190428.07+395039.5,Kepler772,halo subdwarf candidate,286.1169456,39.8443164,44.717,345.7031101183957,1630.832,100,286.11768784753167,39.84542009444444,4471.7
+Roman J195030.64+501117.7,Kepler772,halo subdwarf candidate,297.6276723,50.1882621,44.704,430.81588396687454,2032.937,10,297.62755809418735,50.18816173333334,447.0
+Roman J195030.64+501117.7,Kepler772,halo subdwarf candidate,297.6276723,50.1882621,44.704,430.81588396687454,2032.937,30,297.6273296825621,50.187961,1341.1
+Roman J195030.64+501117.7,Kepler772,halo subdwarf candidate,297.6276723,50.1882621,44.704,430.81588396687454,2032.937,100,297.6265302418737,50.187258433333334,4470.4
+Roman J191620.28+412852.9,Kepler772,halo subdwarf candidate,289.0845008,41.4813662,44.642,453.94017277821393,2145.031,10,289.0845130728219,41.48124253611111,446.4
+Roman J191620.28+412852.9,Kepler772,halo subdwarf candidate,289.0845008,41.4813662,44.642,453.94017277821393,2145.031,30,289.0845376184657,41.48099520833333,1339.3
+Roman J191620.28+412852.9,Kepler772,halo subdwarf candidate,289.0845008,41.4813662,44.642,453.94017277821393,2145.031,100,289.08462352821886,41.480129561111106,4464.2
+Roman J192943.24+421627.1,Kepler772,halo subdwarf candidate,292.4301548,42.2741857,44.623,705.7414948139814,3336.303,10,292.43019453701464,42.274306116666665,446.2
+Roman J192943.24+421627.1,Kepler772,halo subdwarf candidate,292.4301548,42.2741857,44.623,705.7414948139814,3336.303,30,292.4302740110438,42.274546949999994,1338.7
+Roman J192943.24+421627.1,Kepler772,halo subdwarf candidate,292.4301548,42.2741857,44.623,705.7414948139814,3336.303,100,292.43055217014603,42.275389866666664,4462.3
+Roman J190312.84+394749.1,Kepler772,halo subdwarf candidate,285.8034844,39.7969769,44.606,485.35365205825207,2295.322,10,285.8035982093169,39.797064686111106,446.1
+Roman J190312.84+394749.1,Kepler772,halo subdwarf candidate,285.8034844,39.7969769,44.606,485.35365205825207,2295.322,30,285.80382582795056,39.79724025833333,1338.2
+Roman J190312.84+394749.1,Kepler772,halo subdwarf candidate,285.8034844,39.7969769,44.606,485.35365205825207,2295.322,100,285.8046224931686,39.79785476111111,4460.6
+Roman J184439.63+465822.5,Kepler772,halo subdwarf candidate,281.1651147,46.9729219,44.574,389.03180391015354,1841.12,10,281.16515823050827,46.97304210277778,445.7
+Roman J184439.63+465822.5,Kepler772,halo subdwarf candidate,281.1651147,46.9729219,44.574,389.03180391015354,1841.12,30,281.1652452915248,46.973282508333334,1337.2
+Roman J184439.63+465822.5,Kepler772,halo subdwarf candidate,281.1651147,46.9729219,44.574,389.03180391015354,1841.12,100,281.16555000508254,46.97412392777778,4457.4
+Roman J190441.99+481636.5,Kepler772,halo subdwarf candidate,286.1749713,48.2768029,44.567,521.5131886126677,2468.485,10,286.17487345021266,48.27669761666667,445.7
+Roman J190441.99+481636.5,Kepler772,halo subdwarf candidate,286.1749713,48.2768029,44.567,521.5131886126677,2468.485,30,286.17467775063807,48.27648705,1337.0
+Roman J190441.99+481636.5,Kepler772,halo subdwarf candidate,286.1749713,48.2768029,44.567,521.5131886126677,2468.485,100,286.17399280212686,48.27575006666667,4456.7
+Roman J193656.89+385227.9,Kepler772,halo subdwarf candidate,294.2370531,38.8744181,44.562,271.1595598763558,1283.627,10,294.2372101886816,38.874437216666664,445.6
+Roman J193656.89+385227.9,Kepler772,halo subdwarf candidate,294.2370531,38.8744181,44.562,271.1595598763558,1283.627,30,294.23752436604485,38.87447545,1336.9
+Roman J193656.89+385227.9,Kepler772,halo subdwarf candidate,294.2370531,38.8744181,44.562,271.1595598763558,1283.627,100,294.23862398681604,38.87460926666667,4456.2
+Roman J194117.37+422232.5,Kepler772,halo subdwarf candidate,295.3223667,42.3757061,43.942,316.4070342740867,1518.955,10,295.3225000198838,42.37577820277778,439.4
+Roman J194117.37+422232.5,Kepler772,halo subdwarf candidate,295.3223667,42.3757061,43.942,316.4070342740867,1518.955,30,295.32276665965156,42.37592240833334,1318.3
+Roman J194117.37+422232.5,Kepler772,halo subdwarf candidate,295.3223667,42.3757061,43.942,316.4070342740867,1518.955,100,295.3236998988387,42.37642712777778,4394.2
+Roman J194434.38+405021.3,Kepler772,halo subdwarf candidate,296.1432329,40.8392586,43.879,467.8534835105755,2249.219,10,296.14330280825124,40.83936841388889,438.8
+Roman J194434.38+405021.3,Kepler772,halo subdwarf candidate,296.1432329,40.8392586,43.879,467.8534835105755,2249.219,30,296.1434426247537,40.839588041666666,1316.4
+Roman J194434.38+405021.3,Kepler772,halo subdwarf candidate,296.1432329,40.8392586,43.879,467.8534835105755,2249.219,100,296.1439319825122,40.84035673888889,4387.9
+Roman J192626.59+505416.9,Kepler772,halo subdwarf candidate,291.6107869,50.9046854,43.878,579.7620176634208,2787.286,10,291.61095001746816,50.90475078055555,438.8
+Roman J192626.59+505416.9,Kepler772,halo subdwarf candidate,291.6107869,50.9046854,43.878,579.7620176634208,2787.286,30,291.61127625240454,50.90488154166666,1316.3
+Roman J192626.59+505416.9,Kepler772,halo subdwarf candidate,291.6107869,50.9046854,43.878,579.7620176634208,2787.286,100,291.6124180746817,50.905339205555556,4387.8
+Roman J190816.99+385249.6,Kepler772,halo subdwarf candidate,287.0708015,38.8804519,43.767,491.9301023347998,2371.02,10,287.0708684986037,38.880561719444444,437.7
+Roman J190816.99+385249.6,Kepler772,halo subdwarf candidate,287.0708015,38.8804519,43.767,491.9301023347998,2371.02,30,287.0710024958112,38.88078135833333,1313.0
+Roman J190816.99+385249.6,Kepler772,halo subdwarf candidate,287.0708015,38.8804519,43.767,491.9301023347998,2371.02,100,287.0714714860371,38.88155009444444,4376.7
+Roman J191623.59+390741.0,Kepler772,halo subdwarf candidate,289.0982971,39.1280556,43.626,283.17067654225815,1369.246,10,289.09839067761754,39.128152633333336,436.3
+Roman J191623.59+390741.0,Kepler772,halo subdwarf candidate,289.0982971,39.1280556,43.626,283.17067654225815,1369.246,30,289.0985778328526,39.1283467,1308.8
+Roman J191623.59+390741.0,Kepler772,halo subdwarf candidate,289.0982971,39.1280556,43.626,283.17067654225815,1369.246,100,289.0992328761752,39.12902593333334,4362.6
+Roman J194840.62+510819.3,Kepler772,halo subdwarf candidate,297.1692492,51.1386993,43.624,352.8513979058696,1706.259,10,297.16920960330117,51.13858069444444,436.2
+Roman J194840.62+510819.3,Kepler772,halo subdwarf candidate,297.1692492,51.1386993,43.624,352.8513979058696,1706.259,30,297.1691304099035,51.13834348333333,1308.7
+Roman J194840.62+510819.3,Kepler772,halo subdwarf candidate,297.1692492,51.1386993,43.624,352.8513979058696,1706.259,100,297.1688532330116,51.13751324444444,4362.4
+Roman J190844.45+501249.0,Kepler772,halo subdwarf candidate,287.1852242,50.2136138,43.616,574.7133140935268,2779.611,10,287.18535608567555,50.213700724999995,436.2
+Roman J190844.45+501249.0,Kepler772,halo subdwarf candidate,287.1852242,50.2136138,43.616,574.7133140935268,2779.611,30,287.1856198570266,50.213874575,1308.5
+Roman J190844.45+501249.0,Kepler772,halo subdwarf candidate,287.1852242,50.2136138,43.616,574.7133140935268,2779.611,100,287.1865430567554,50.21448305,4361.6
+Roman J190452.70+382933.2,Kepler772,halo subdwarf candidate,286.2195644,38.492547,43.598,431.94746631522304,2089.984,10,286.21968952062866,38.49247575277778,436.0
+Roman J190452.70+382933.2,Kepler772,halo subdwarf candidate,286.2195644,38.492547,43.598,431.94746631522304,2089.984,30,286.219939761886,38.49233325833333,1307.9
+Roman J190452.70+382933.2,Kepler772,halo subdwarf candidate,286.2195644,38.492547,43.598,431.94746631522304,2089.984,100,286.2208156062866,38.49183452777778,4359.8
+Roman J194129.06+483958.4,Kepler772,halo subdwarf candidate,295.3710769,48.6662298,43.593,384.56299996377425,1860.927,10,295.3712271944362,48.66629915833334,435.9
+Roman J194129.06+483958.4,Kepler772,halo subdwarf candidate,295.3710769,48.6662298,43.593,384.56299996377425,1860.927,30,295.3715277833086,48.66643787500001,1307.8
+Roman J194129.06+483958.4,Kepler772,halo subdwarf candidate,295.3710769,48.6662298,43.593,384.56299996377425,1860.927,100,295.37257984436195,48.666923383333334,4359.3
+Roman J190420.03+381035.5,Kepler772,halo subdwarf candidate,286.083467,38.1765312,43.5,758.768447844435,3679.583,10,286.0835399435537,38.17663756111111,435.0
+Roman J190420.03+381035.5,Kepler772,halo subdwarf candidate,286.083467,38.1765312,43.5,758.768447844435,3679.583,30,286.0836858306612,38.17685028333333,1305.0
+Roman J190420.03+381035.5,Kepler772,halo subdwarf candidate,286.083467,38.1765312,43.5,758.768447844435,3679.583,100,286.0841964355373,38.17759481111111,4350.0
+Roman J190639.77+381031.8,Kepler772,halo subdwarf candidate,286.6656906,38.1754985,43.148,399.957353107232,1955.382,10,286.6657852242186,38.17559247777778,431.5
+Roman J190639.77+381031.8,Kepler772,halo subdwarf candidate,286.6656906,38.1754985,43.148,399.957353107232,1955.382,30,286.66597447265576,38.17578043333334,1294.4
+Roman J190639.77+381031.8,Kepler772,halo subdwarf candidate,286.6656906,38.1754985,43.148,399.957353107232,1955.382,100,286.66663684218577,38.176438277777784,4314.8
+Roman J191522.73+405301.6,Kepler772,halo subdwarf candidate,288.8447038,40.8837865,42.825,529.02945506628,2605.92,10,288.8447079554309,40.883905416666664,428.2
+Roman J191522.73+405301.6,Kepler772,halo subdwarf candidate,288.8447038,40.8837865,42.825,529.02945506628,2605.92,30,288.8447162662928,40.88414325,1284.8
+Roman J191522.73+405301.6,Kepler772,halo subdwarf candidate,288.8447038,40.8837865,42.825,529.02945506628,2605.92,100,288.8447453543093,40.88497566666667,4282.5
+Roman J192539.20+501854.8,Kepler772,halo subdwarf candidate,291.4133307,50.3152183,42.742,444.8697001774126,2195.617,10,291.413331217655,50.315099575,427.4
+Roman J192539.20+501854.8,Kepler772,halo subdwarf candidate,291.4133307,50.3152183,42.742,444.8697001774126,2195.617,30,291.413332252965,50.314862125,1282.3
+Roman J192539.20+501854.8,Kepler772,halo subdwarf candidate,291.4133307,50.3152183,42.742,444.8697001774126,2195.617,100,291.41333587655004,50.31403105,4274.2
+Roman J194734.76+480029.9,Kepler772,halo subdwarf candidate,296.8948457,48.0083172,42.679,311.6433541270868,1540.36,10,296.89492231673006,48.0084241,426.8
+Roman J194734.76+480029.9,Kepler772,halo subdwarf candidate,296.8948457,48.0083172,42.679,311.6433541270868,1540.36,30,296.8950755501902,48.008637900000004,1280.4
+Roman J194734.76+480029.9,Kepler772,halo subdwarf candidate,296.8948457,48.0083172,42.679,311.6433541270868,1540.36,100,296.8956118673006,48.0093862,4267.9
+Roman J193859.54+491317.5,Kepler772,halo subdwarf candidate,294.7480868,49.2215175,42.674,365.31955684221606,1805.877,10,294.7482490385621,49.22157063611111,426.7
+Roman J193859.54+491317.5,Kepler772,halo subdwarf candidate,294.7480868,49.2215175,42.674,365.31955684221606,1805.877,30,294.7485735156863,49.22167690833333,1280.2
+Roman J193859.54+491317.5,Kepler772,halo subdwarf candidate,294.7480868,49.2215175,42.674,365.31955684221606,1805.877,100,294.74970918562093,49.222048861111105,4267.4
+Roman J184701.04+471033.6,Kepler772,halo subdwarf candidate,281.7543532,47.1759964,42.272,251.29620734642143,1254.041,10,281.7544532165468,47.17609213888889,422.7
+Roman J184701.04+471033.6,Kepler772,halo subdwarf candidate,281.7543532,47.1759964,42.272,251.29620734642143,1254.041,30,281.7546532496403,47.176283616666666,1268.2
+Roman J184701.04+471033.6,Kepler772,halo subdwarf candidate,281.7543532,47.1759964,42.272,251.29620734642143,1254.041,100,281.75535336546756,47.176953788888895,4227.2
+Roman J191219.23+481919.5,Kepler772,halo subdwarf candidate,288.0801217,48.3220955,42.195,259.43049865352344,1296.996,10,288.0802692524692,48.32215961944445,421.9
+Roman J191219.23+481919.5,Kepler772,halo subdwarf candidate,288.0801217,48.3220955,42.195,259.43049865352344,1296.996,30,288.0805643574076,48.32228785833334,1265.8
+Roman J191219.23+481919.5,Kepler772,halo subdwarf candidate,288.0801217,48.3220955,42.195,259.43049865352344,1296.996,100,288.08159722469185,48.32273669444445,4219.5
+Roman J185023.12+462249.6,Kepler772,halo subdwarf candidate,282.5963257,46.3804424,42.19,665.1290276963935,3325.638,10,282.5963460018288,46.38032604722222,421.9
+Roman J185023.12+462249.6,Kepler772,halo subdwarf candidate,282.5963257,46.3804424,42.19,665.1290276963935,3325.638,30,282.59638660548643,46.380093341666665,1265.7
+Roman J185023.12+462249.6,Kepler772,halo subdwarf candidate,282.5963257,46.3804424,42.19,665.1290276963935,3325.638,100,282.5965287182881,46.37927887222222,4219.0
+Roman J185516.44+462451.9,Kepler772,halo subdwarf candidate,283.8184999,46.4144275,41.992,270.9185534808665,1360.977,10,283.81857620217494,46.414531608333334,419.9
+Roman J185516.44+462451.9,Kepler772,halo subdwarf candidate,283.8184999,46.4144275,41.992,270.9185534808665,1360.977,30,283.8187288065248,46.414739825000005,1259.8
+Roman J185516.44+462451.9,Kepler772,halo subdwarf candidate,283.8184999,46.4144275,41.992,270.9185534808665,1360.977,100,283.8192629217493,46.415468583333336,4199.2
+Roman J194207.36+440800.1,Kepler772,halo subdwarf candidate,295.5306642,44.1333745,41.951,321.1544370076215,1614.917,10,295.53077036167645,44.13346266944445,419.5
+Roman J194207.36+440800.1,Kepler772,halo subdwarf candidate,295.5306642,44.1333745,41.951,321.1544370076215,1614.917,30,295.53098268502936,44.13363900833333,1258.5
+Roman J194207.36+440800.1,Kepler772,halo subdwarf candidate,295.5306642,44.1333745,41.951,321.1544370076215,1614.917,100,295.5317258167645,44.13425619444445,4195.1
+Roman J192838.45+380136.1,Kepler772,halo subdwarf candidate,292.1602289,38.0266951,41.866,435.5962728200406,2194.832,10,292.16027254544355,38.02680619722222,418.7
+Roman J192838.45+380136.1,Kepler772,halo subdwarf candidate,292.1602289,38.0266951,41.866,435.5962728200406,2194.832,30,292.16035983633066,38.02702839166666,1256.0
+Roman J192838.45+380136.1,Kepler772,halo subdwarf candidate,292.1602289,38.0266951,41.866,435.5962728200406,2194.832,100,292.1606653544356,38.02780607222222,4186.6
+Roman J185133.22+431355.6,Kepler772,halo subdwarf candidate,282.8883998,43.2321017,41.797,609.9351521620789,3078.344,10,282.8884370449502,43.23221458888889,418.0
+Roman J185133.22+431355.6,Kepler772,halo subdwarf candidate,282.8883998,43.2321017,41.797,609.9351521620789,3078.344,30,282.88851153485064,43.232440366666665,1253.9
+Roman J185133.22+431355.6,Kepler772,halo subdwarf candidate,282.8883998,43.2321017,41.797,609.9351521620789,3078.344,100,282.88877224950215,43.23323058888889,4179.7
+Roman J184725.17+483551.9,Kepler772,halo subdwarf candidate,281.8548683,48.5977493,41.581,690.1120444415463,3501.09,10,281.8549692312391,48.59765503888889,415.8
+Roman J184725.17+483551.9,Kepler772,halo subdwarf candidate,281.8548683,48.5977493,41.581,690.1120444415463,3501.09,30,281.8551710937174,48.597466516666664,1247.4
+Roman J184725.17+483551.9,Kepler772,halo subdwarf candidate,281.8548683,48.5977493,41.581,690.1120444415463,3501.09,100,281.8558776123913,48.59680668888888,4158.1
+Roman J185840.98+451513.7,Kepler772,halo subdwarf candidate,284.6707497,45.2537998,41.541,401.97083794113746,2041.25,10,284.67076757882097,45.25391450555556,415.4
+Roman J185840.98+451513.7,Kepler772,halo subdwarf candidate,284.6707497,45.2537998,41.541,401.97083794113746,2041.25,30,284.6708033364629,45.25414391666667,1246.2
+Roman J185840.98+451513.7,Kepler772,halo subdwarf candidate,284.6707497,45.2537998,41.541,401.97083794113746,2041.25,100,284.67092848820954,45.25494685555556,4154.1
+Roman J194206.25+485511.6,Kepler772,halo subdwarf candidate,295.5260472,48.9198837,41.507,530.240814708411,2694.824,10,295.52602493935024,48.91976933611111,415.1
+Roman J194206.25+485511.6,Kepler772,halo subdwarf candidate,295.5260472,48.9198837,41.507,530.240814708411,2694.824,30,295.52598041805066,48.919540608333335,1245.2
+Roman J194206.25+485511.6,Kepler772,halo subdwarf candidate,295.5260472,48.9198837,41.507,530.240814708411,2694.824,100,295.52582459350214,48.91874006111111,4150.7
+Roman J193911.43+503603.7,Kepler772,halo subdwarf candidate,294.7976373,50.6010295,41.431,379.5822291161373,1932.676,10,294.79776660967354,50.601110177777784,414.3
+Roman J193911.43+503603.7,Kepler772,halo subdwarf candidate,294.7976373,50.6010295,41.431,379.5822291161373,1932.676,30,294.79802522902054,50.60127153333334,1242.9
+Roman J193911.43+503603.7,Kepler772,halo subdwarf candidate,294.7976373,50.6010295,41.431,379.5822291161373,1932.676,100,294.7989303967351,50.60183627777778,4143.1
+Roman J190905.04+491008.0,Kepler772,halo subdwarf candidate,287.2709975,49.1688773,41.328,788.9629112345738,4027.085,10,287.2711202380069,49.16895939166667,413.3
+Roman J190905.04+491008.0,Kepler772,halo subdwarf candidate,287.2709975,49.1688773,41.328,788.9629112345738,4027.085,30,287.2713657140207,49.169123575,1239.8
+Roman J190905.04+491008.0,Kepler772,halo subdwarf candidate,287.2709975,49.1688773,41.328,788.9629112345738,4027.085,100,287.27222488006896,49.16969821666667,4132.8
+Roman J185223.56+463339.8,Kepler772,halo subdwarf candidate,283.0981845,46.561066,41.303,692.2810787679066,3535.733,10,283.0982557441232,46.561169747222216,413.0
+Roman J185223.56+463339.8,Kepler772,halo subdwarf candidate,283.0981845,46.561066,41.303,692.2810787679066,3535.733,30,283.0983982323697,46.56137724166666,1239.1
+Roman J185223.56+463339.8,Kepler772,halo subdwarf candidate,283.0981845,46.561066,41.303,692.2810787679066,3535.733,100,283.0988969412323,46.56210347222222,4130.3
+Roman J193947.83+453442.7,Kepler772,halo subdwarf candidate,294.9493021,45.5785364,41.233,714.7419206230435,3656.646,10,294.9493972006522,45.578629605555555,412.3
+Roman J193947.83+453442.7,Kepler772,halo subdwarf candidate,294.9493021,45.5785364,41.233,714.7419206230435,3656.646,30,294.9495874019565,45.578816016666664,1237.0
+Roman J193947.83+453442.7,Kepler772,halo subdwarf candidate,294.9493021,45.5785364,41.233,714.7419206230435,3656.646,100,294.95025310652153,45.579468455555556,4123.3
+Roman J193841.33+493540.8,Kepler772,halo subdwarf candidate,294.6722143,49.5946662,41.119,515.967660411516,2647.028,10,294.6722776772588,49.59477277777778,411.2
+Roman J193841.33+493540.8,Kepler772,halo subdwarf candidate,294.6722143,49.5946662,41.119,515.967660411516,2647.028,30,294.6724044317764,49.594985933333334,1233.6
+Roman J193841.33+493540.8,Kepler772,halo subdwarf candidate,294.6722143,49.5946662,41.119,515.967660411516,2647.028,100,294.672848072588,49.595731977777774,4111.9
+Roman J192629.85+502157.6,Kepler772,halo subdwarf candidate,291.6243766,50.3659992,41.057,446.08667358366745,2291.979,10,291.62447100978943,50.366096049999996,410.6
+Roman J192629.85+502157.6,Kepler772,halo subdwarf candidate,291.6243766,50.3659992,41.057,446.08667358366745,2291.979,30,291.6246598293683,50.36628975,1231.7
+Roman J192629.85+502157.6,Kepler772,halo subdwarf candidate,291.6243766,50.3659992,41.057,446.08667358366745,2291.979,100,291.6253206978943,50.3669677,4105.7
+Roman J191827.62+411631.9,Kepler772,halo subdwarf candidate,289.6151035,41.2755199,41.05,508.220523459971,2611.666,10,289.6151654315929,41.275623994444445,410.5
+Roman J191827.62+411631.9,Kepler772,halo subdwarf candidate,289.6151035,41.2755199,41.05,508.220523459971,2611.666,30,289.61528929477885,41.275832183333335,1231.5
+Roman J191827.62+411631.9,Kepler772,halo subdwarf candidate,289.6151035,41.2755199,41.05,508.220523459971,2611.666,100,289.61572281592964,41.27656084444445,4105.0
+Roman J192902.18+500408.6,Kepler772,halo subdwarf candidate,292.2590775,50.0690556,40.995,375.6963211258477,1933.235,10,292.2592352610392,50.06910769444444,409.9
+Roman J192902.18+500408.6,Kepler772,halo subdwarf candidate,292.2590775,50.0690556,40.995,375.6963211258477,1933.235,30,292.2595507831175,50.06921188333333,1229.8
+Roman J192902.18+500408.6,Kepler772,halo subdwarf candidate,292.2590775,50.0690556,40.995,375.6963211258477,1933.235,100,292.2606551103917,50.069576544444445,4099.5
+Roman J193802.90+485803.6,Kepler772,halo subdwarf candidate,294.5120829,48.9676664,40.95,416.09288223839707,2143.458,10,294.5121217093931,48.96755553888889,409.5
+Roman J193802.90+485803.6,Kepler772,halo subdwarf candidate,294.5120829,48.9676664,40.95,416.09288223839707,2143.458,30,294.5121993281794,48.96733381666667,1228.5
+Roman J193802.90+485803.6,Kepler772,halo subdwarf candidate,294.5120829,48.9676664,40.95,416.09288223839707,2143.458,100,294.5124709939313,48.966557788888885,4095.0
+Roman J194611.79+424858.2,Kepler772,halo subdwarf candidate,296.5491418,42.8161539,40.829,336.04845582278824,1736.248,10,296.54899237584976,42.81618302777778,408.3
+Roman J194611.79+424858.2,Kepler772,halo subdwarf candidate,296.5491418,42.8161539,40.829,336.04845582278824,1736.248,30,296.5486935275493,42.81624128333333,1224.9
+Roman J194611.79+424858.2,Kepler772,halo subdwarf candidate,296.5491418,42.8161539,40.829,336.04845582278824,1736.248,100,296.54764755849766,42.81644517777778,4082.9
+Roman J191837.80+514714.3,Kepler772,halo subdwarf candidate,289.6575164,51.7872928,40.701,692.0365656239562,3586.762,10,289.657463550691,51.78718457222222,407.0
+Roman J191837.80+514714.3,Kepler772,halo subdwarf candidate,289.6575164,51.7872928,40.701,692.0365656239562,3586.762,30,289.6573578520729,51.78696811666667,1221.0
+Roman J191837.80+514714.3,Kepler772,halo subdwarf candidate,289.6575164,51.7872928,40.701,692.0365656239562,3586.762,100,289.6569879069096,51.78621052222223,4070.1
+Roman J191738.80+514757.2,Kepler772,halo subdwarf candidate,289.4116531,51.7992193,40.688,255.6137709918666,1325.246,10,289.41178067888916,51.799300224999996,406.9
+Roman J191738.80+514757.2,Kepler772,halo subdwarf candidate,289.4116531,51.7992193,40.688,255.6137709918666,1325.246,30,289.4120358366675,51.799462074999994,1220.6
+Roman J191738.80+514757.2,Kepler772,halo subdwarf candidate,289.4116531,51.7992193,40.688,255.6137709918666,1325.246,100,289.4129288888916,51.80002855,4068.8
+Roman J190911.88+465631.3,Kepler772,halo subdwarf candidate,287.2994899,46.9420156,40.513,544.7566935557039,2836.526,10,287.2996019894992,46.94193308888889,405.1
+Roman J190911.88+465631.3,Kepler772,halo subdwarf candidate,287.2994899,46.9420156,40.513,544.7566935557039,2836.526,30,287.29982616849753,46.94176806666666,1215.4
+Roman J190911.88+465631.3,Kepler772,halo subdwarf candidate,287.2994899,46.9420156,40.513,544.7566935557039,2836.526,100,287.30061079499166,46.941190488888886,4051.3
+Roman J191412.22+465730.3,Kepler772,halo subdwarf candidate,288.5509314,46.9584028,40.493,410.1923790776161,2136.91,10,288.5509563724784,46.958291619444445,404.9
+Roman J191412.22+465730.3,Kepler772,halo subdwarf candidate,288.5509314,46.9584028,40.493,410.1923790776161,2136.91,30,288.5510063174353,46.95806925833333,1214.8
+Roman J191412.22+465730.3,Kepler772,halo subdwarf candidate,288.5509314,46.9584028,40.493,410.1923790776161,2136.91,100,288.55118112478425,46.95729099444445,4049.3
+Roman J191426.58+480623.1,Kepler772,halo subdwarf candidate,288.610733,48.1064256,40.369,1031.7500356279731,5391.444,10,288.610849652268,48.10650626388889,403.7
+Roman J191426.58+480623.1,Kepler772,halo subdwarf candidate,288.610733,48.1064256,40.369,1031.7500356279731,5391.444,30,288.611082956804,48.10666759166667,1211.1
+Roman J191426.58+480623.1,Kepler772,halo subdwarf candidate,288.610733,48.1064256,40.369,1031.7500356279731,5391.444,100,288.61189952268006,48.10723223888889,4036.9
+Roman J193209.10+404442.6,Kepler772,halo subdwarf candidate,293.0379066,40.7451544,40.271,370.60471927472844,1941.32,10,293.0380144120105,40.74523083055555,402.7
+Roman J193209.10+404442.6,Kepler772,halo subdwarf candidate,293.0379066,40.7451544,40.271,370.60471927472844,1941.32,30,293.0382300360316,40.74538369166666,1208.1
+Roman J193209.10+404442.6,Kepler772,halo subdwarf candidate,293.0379066,40.7451544,40.271,370.60471927472844,1941.32,100,293.0389847201055,40.74591870555555,4027.1
+Roman J191608.25+493531.5,Kepler772,halo subdwarf candidate,289.0343564,49.5920887,40.251,626.5723192081208,3283.773,10,289.03449107116495,49.592158561111106,402.5
+Roman J191608.25+493531.5,Kepler772,halo subdwarf candidate,289.0343564,49.5920887,40.251,626.5723192081208,3283.773,30,289.03476041349495,49.59229828333333,1207.5
+Roman J191608.25+493531.5,Kepler772,halo subdwarf candidate,289.0343564,49.5920887,40.251,626.5723192081208,3283.773,100,289.03570311164987,49.59278731111111,4025.1
+Roman J184334.42+425229.3,Kepler772,halo subdwarf candidate,280.8934225,42.8747917,40.25,653.19126222847,3423.364,10,280.8935715202324,42.87481565555556,402.5
+Roman J184334.42+425229.3,Kepler772,halo subdwarf candidate,280.8934225,42.8747917,40.25,653.19126222847,3423.364,30,280.8938695606973,42.87486356666667,1207.5
+Roman J184334.42+425229.3,Kepler772,halo subdwarf candidate,280.8934225,42.8747917,40.25,653.19126222847,3423.364,100,280.8949127023243,42.875031255555555,4025.0
+Roman J185409.46+464311.4,Kepler772,halo subdwarf candidate,283.539418,46.7198428,40.237,582.790563751761,3055.382,10,283.53949798659454,46.71994019444445,402.4
+Roman J185409.46+464311.4,Kepler772,halo subdwarf candidate,283.539418,46.7198428,40.237,582.790563751761,3055.382,30,283.53965795978365,46.72013498333334,1207.1
+Roman J185409.46+464311.4,Kepler772,halo subdwarf candidate,283.539418,46.7198428,40.237,582.790563751761,3055.382,100,283.5402178659455,46.72081674444445,4023.7
+Roman J190518.01+481527.5,Kepler772,halo subdwarf candidate,286.325038,48.2576278,40.214,402.0505030279951,2109.026,10,286.32512347171104,48.257723925,402.1
+Roman J190518.01+481527.5,Kepler772,halo subdwarf candidate,286.325038,48.2576278,40.214,402.0505030279951,2109.026,30,286.32529441513316,48.257916175,1206.4
+Roman J190518.01+481527.5,Kepler772,halo subdwarf candidate,286.325038,48.2576278,40.214,402.0505030279951,2109.026,100,286.3258927171105,48.258589050000005,4021.4
+Roman J193646.58+503357.1,Kepler772,halo subdwarf candidate,294.1940889,50.5658659,40.178,363.4727380214269,1908.368,10,294.1942181962416,50.56594146944445,401.8
+Roman J193646.58+503357.1,Kepler772,halo subdwarf candidate,294.1940889,50.5658659,40.178,363.4727380214269,1908.368,30,294.19447678872484,50.566092608333335,1205.3
+Roman J193646.58+503357.1,Kepler772,halo subdwarf candidate,294.1940889,50.5658659,40.178,363.4727380214269,1908.368,100,294.1953818624162,50.56662159444444,4017.8
+
+### bowshock.csv
+name,status,pa_deg,bg,fwd,back,perp1,perp2,sector_scatter,fwd_minus_back_sigma,control_fwd_minus_back,sectors
+Roman J191426.58+480623.1,"L2cal r0108702031001001020_0001 det7 xy=(1702,2403) latent=NOT_CHECKED",224.0,0.722,0.0156,-0.0135,-0.0033,-0.0156,0.0118,2.46,0.02375;-0.04273;0.00065;0.33364;-0.33664;-0.00511;0.01275;0.0601,0.0156;-0.0221;-0.0033;-0.0216;-0.0135;-0.0113;-0.0156;-0.0204
+Roman J035338.86-492854.2,L3coadd roman/public/1062/L3/r01062_p_v01001001002002_057m50x40y51_f106_coadd.asdf orient=0 latent=NOT_CHECKED,102.6,0.1409,0.0001,0.0002,0.0036,0.0066,0.0021,-0.06,-0.01796;0.00555;0.00062;0.00058;0.00683;-0.0008;-0.00076;-0.00074,0.0001;0.0002;0.0036;0.0006;0.0002;0.0016;0.0066;0.0018
+Roman J192750.64+464134.9,"L2cal r0108701016001001021_0002 det11 xy=(878,1774) latent=NOT_CHECKED",27.4,0.7579,-0.0313,-0.046,-0.0453,0.0836,0.0411,0.36,-0.00959;0.02795;-0.01826;0.01759;0.04545;-0.06104;-0.02303;-0.40174,-0.0313;-0.0233;-0.0453;-0.0297;-0.0460;0.0244;0.0836;-0.0174
+Roman J190905.04+491008.0,"L2cal r0108702030001001003_0002 det13 xy=(461,666) latent=NOT_CHECKED",224.4,0.7877,-0.0089,-0.0283,-0.0241,-0.0157,0.0133,1.46,-0.00627;-0.01362;0.34306;0.0032;-0.03139;-0.0422,-0.0089;-0.0019;-0.0241;-0.0074;-0.0283;-0.0042;-0.0157;-0.0434
+Roman J191645.35+415609.5,"L2cal r0108702026001001020_0002 det10 xy=(1887,977) latent=NOT_CHECKED",346.7,0.8071,-0.0357,-0.0365,-0.0065,0.0038,0.0175,0.05,0.05592;0.21976;0.01909;-0.08365;0.81994;-0.08783;0.03069;-0.05279,-0.0357;-0.0344;-0.0065;-0.0056;-0.0365;-0.0434;0.0038;-0.0401
+Roman J192745.48+413004.8,"L2cal r0108702033001001015_0002 det10 xy=(1981,2188) latent=NOT_CHECKED",262.3,0.8327,0.0431,-0.0495,-0.0053,0.0248,0.0631,1.47,-0.04732;0.09477;-0.01632;0.03072;-0.24106;0.00702;-0.07833;-0.03433,0.0431;0.0356;-0.0053;-0.0342;-0.0495;-0.0349;0.0248;0.1603
+Roman J190420.03+381035.5,"L2cal r0108702024001001014_0001 det6 xy=(1687,2734) latent=NOT_CHECKED",208.3,1.0615,0.0731,-0.0791,-0.0872,-0.0216,0.067,2.27,-0.12808;0.05369;0.00267;0.06299;0.02623;-0.01304;0.05885;-0.05322,0.0731;-0.0817;-0.0872;-0.0922;-0.0791;-0.0697;-0.0216;0.0777
+Roman J191851.46+474225.0,"L2cal r0108702031001001006_0001 det8 xy=(2091,2837) latent=NOT_CHECKED",312.7,0.8076,-0.0747,0.0421,-0.0491,-0.0393,0.0655,-1.78,0.00464;0.17628;-0.03475;-0.04703;-0.02226;-0.02257;0.00616;-0.01968,-0.0747;-0.0786;-0.0491;0.0253;0.0421;0.1255;-0.0393;-0.0376
+
+### simbad_checks.csv
+name,sample,ra,dec,simbad
+Roman J191426.58+480623.1,Kepler772,288.610733,48.1064256,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J192750.64+464134.9,Kepler772,291.9610045,46.6930373,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J190905.04+491008.0,Kepler772,287.2709975,49.1688773,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J191645.35+415609.5,Kepler772,289.1889605,41.9359635,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J192745.48+413004.8,Kepler772,291.9395092,41.5013395,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J190420.03+381035.5,Kepler772,286.083467,38.1765312,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J191851.46+474225.0,Kepler772,289.7143981,47.7069396,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J193348.91+415852.1,Kepler772,293.4538003,41.9811281,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J194712.12+415152.6,Kepler772,296.8005154,41.8646187,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J193947.83+453442.7,Kepler772,294.9493021,45.5785364,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J191241.37+482418.8,Kepler772,288.172393,48.4052334,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J192943.24+421627.1,Kepler772,292.4301548,42.2741857,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J185223.56+463339.8,Kepler772,283.0981845,46.561066,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J191837.80+514714.3,Kepler772,289.6575164,51.7872928,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J184725.17+483551.9,Kepler772,281.8548683,48.5977493,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J194439.27+432621.0,Kepler772,296.1636284,43.4391605,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J194924.63+491518.4,Kepler772,297.3526229,49.2551199,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J185641.13+485507.8,Kepler772,284.1713596,48.9188299,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J195036.08+395347.1,Kepler772,297.650325,39.8964304,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+Roman J185023.12+462249.6,Kepler772,282.5963257,46.3804424,"main_id,otype,ra,dec,pmra,pmdec,plx_value"
+
+### skydex_matches_candidates.csv
+query,sep_arcsec,finding_id,origin,label,kind,discoverer,date,reported_to,source_file
+J100000.94+023101.1,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J100000.94+023101.1,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100000.94+023101.1,0.0,roman-j100000-023101-fast-white-dwarf-candidate,primary,Roman J100000.94+023101.1,high-proper-motion-white-dwarf-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/roman-j100000-023101-fast-white-dwarf-candidate.md
+J100000.94+023101.1,0.01,roman-j100000-023101-fast-white-dwarf-candidate,table,2026.812,high-proper-motion-white-dwarf-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/roman-j100000-023101-fast-white-dwarf-candidate.md
+J100000.94+023101.1,1.28,roman-j100000-023101-fast-white-dwarf-candidate,table,2009 to 2019,high-proper-motion-white-dwarf-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/roman-j100000-023101-fast-white-dwarf-candidate.md
+J100000.94+023101.1,1.65,roman-j100000-023101-fast-white-dwarf-candidate,table,2011.436,high-proper-motion-white-dwarf-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/roman-j100000-023101-fast-white-dwarf-candidate.md
+J100000.94+023101.1,2.4,roman-j100000-023101-fast-white-dwarf-candidate,table,2004.353,high-proper-motion-white-dwarf-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/roman-j100000-023101-fast-white-dwarf-candidate.md
+
+### novelty.txt
+roman-j100000-023101-fast-white-dwarf-candidate: exists=True runaway/HVS/bowshock_hits=0 chars=18321
+roman-hst-cosmos-faint-proper-motion-candidates: exists=True runaway/HVS/bowshock_hits=0 chars=57168
+roman-euclid-edfs-faint-proper-motion-candidates: exists=True runaway/HVS/bowshock_hits=0 chars=54575
+match.py rc=0
+ao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100115.69+022038.5        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100115.69+022038.5                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100120.30+022837.0        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100120.30+022837.0                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100125.07+015000.4        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100125.07+015000.4                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100151.20+022848.6        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100151.20+022848.6                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100200.88+020926.9        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100200.88+020926.9                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100202.17+022724.1        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100202.17+022724.1                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100205.00+020217.5        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100205.00+020217.5                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100205.18+022542.7        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100205.18+022542.7                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100231.58+020259.0        0.00   roman-hst-cosmos-faint-proper-motion-candidates  table J100231.58+020259.0                proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                    findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+
+
