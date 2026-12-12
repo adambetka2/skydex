@@ -1456,6 +1456,10 @@
       "at": "2026-12-12T08:14:27Z",
       "sha": "9ac8734"
     },
+    "roman-commissioning-grism-emission-line-candidates": {
+      "at": "2026-12-12T10:47:33Z",
+      "sha": "9e15021"
+    },
     "roman-commissioning-stellar-flare-candidates": {
       "at": "2026-12-12T05:02:13Z",
       "sha": "c3d6500"
