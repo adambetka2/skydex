@@ -1,0 +1,128 @@
+{
+  "target": {
+    "parent_id": "wisea-j053441-auriga-class1-fader",
+    "followup_id": "spherex-dr1-l2-spectrum-2025-2026",
+    "name": "WISEA J053441.21+371021.3",
+    "ra_deg": 83.6717255,
+    "dec_deg": 37.1726046
+  },
+  "mjd_split": 61020.0,
+  "n_obscore_total": 217,
+  "control_stars": [
+    {
+      "source_name": "J053440.36+371142.7",
+      "ra": 83.668179,
+      "dec": 37.195198,
+      "sep_as": 81.97,
+      "dra_as": -10.17,
+      "ddec_as": 81.34,
+      "w1": 11.613,
+      "w2": 11.63,
+      "w1_w2": -0.017,
+      "f_w1_mjy": 7.0068,
+      "f_w2_mjy": 3.8282,
+      "ab_flags": "00"
+    },
+    {
+      "source_name": "J053437.29+370904.1",
+      "ra": 83.655399,
+      "dec": 37.151158,
+      "sep_as": 90.3,
+      "dra_as": -46.83,
+      "ddec_as": -77.21,
+      "w1": 13.134,
+      "w2": 13.177,
+      "w1_w2": -0.043,
+      "f_w1_mjy": 1.7263,
+      "f_w2_mjy": 0.9209,
+      "ab_flags": "00"
+    }
+  ],
+  "blank_sky_coord": {
+    "ra": 83.608976,
+    "dec": 37.172605,
+    "min_catwise_sep_as": 19.1
+  },
+  "neighbors_15as": [
+    {
+      "source_name": "J053441.21+371021.3",
+      "ra": 83.671724,
+      "dec": 37.172584,
+      "sep_as": 0.07,
+      "dra_as": -0.0,
+      "ddec_as": -0.07,
+      "w1": 14.758,
+      "w2": 13.745,
+      "w1_w2": 1.013,
+      "f_w1_mjy": 0.3868,
+      "f_w2_mjy": 0.5457,
+      "ab_flags": "00"
+    },
+    {
+      "source_name": "J053440.70+371017.8",
+      "ra": 83.669595,
+      "dec": 37.171625,
+      "sep_as": 7.06,
+      "dra_as": -6.11,
+      "ddec_as": -3.53,
+      "w1": 17.211,
+      "w2": 16.715,
+      "w1_w2": 0.496,
+      "f_w1_mjy": 0.0404,
+      "f_w2_mjy": 0.0354,
+      "ab_flags": "00"
+    },
+    {
+      "source_name": "J053441.18+371030.6",
+      "ra": 83.67162,
+      "dec": 37.17518,
+      "sep_as": 9.28,
+      "dra_as": -0.3,
+      "ddec_as": 9.27,
+      "w1": 17.95,
+      "w2": 18.042,
+      "w1_w2": -0.092,
+      "f_w1_mjy": 0.0205,
+      "f_w2_mjy": 0.0104,
+      "ab_flags": "00"
+    },
+    {
+      "source_name": "J053440.36+371018.5",
+      "ra": 83.66817,
+      "dec": 37.17181,
+      "sep_as": 10.59,
+      "dra_as": -10.2,
+      "ddec_as": -2.86,
+      "w1": 17.703,
+      "w2": 17.106,
+      "w1_w2": 0.597,
+      "f_w1_mjy": 0.0257,
+      "f_w2_mjy": 0.0247,
+      "ab_flags": "00"
+    },
+    {
+      "source_name": "J053440.58+371031.1",
+      "ra": 83.66909,
+      "dec": 37.17533,
+      "sep_as": 12.39,
+      "dra_as": -7.56,
+      "ddec_as": 9.81,
+      "w1": 17.401,
+      "w2": 17.848,
+      "w1_w2": -0.447,
+      "f_w1_mjy": 0.0339,
+      "f_w2_mjy": 0.0125,
+      "ab_flags": "00"
+    }
+  ],
+  "neighbor_yso": {
+    "name": "WISEA J053440.62+371050.6",
+    "ra": 83.66925,
+    "dec": 37.18072
+  },
+  "archival_queries": {
+    "spherex_obscore_tap": "https://irsa.ipac.caltech.edu/TAP/sync -> SELECT TOP 600 obs_id, t_min, em_min, em_max, access_url FROM ivoa.ObsCore WHERE obs_collection = 'spherex_dr1' AND dataproduct_type = 'image' AND CONTAINS(POINT('ICRS', 83.671725, 37.172605), s_region) = 1",
+    "spherex_ibe_cutout": "https://irsacloud.ipac.caltech.edu/ibe/cutout (size=0.030 deg, native 6.15\"/px L2 IMAGE + FLAGS + WCS-WAVE)",
+    "catwise_tap": "https://irsa.ipac.caltech.edu/TAP/sync -> catwise_2020 5' cone for 15\" neighbor census, 2 isolated steady control stars (|W1-W2| <= 0.15), and blank-sky coordinate"
+  }
+}
