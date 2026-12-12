@@ -1,0 +1,63 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-12T04:03:24 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-12T04:03:24	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F933%2F94%2Ftable1&ID=%3DJ1701%2B3435&-out.all=&-out.max=200	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_19330094
+#Name: J/ApJ/933/94
+#Title: The ELM survey. IX. Low-mass SDSS+Gaia WD binaries (Brown+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/apj/933/94	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/933/94	    IVOID of underlying data collection
+#INFO	creator=Brown W.R.	    First author or institution
+#INFO	cites=bibcode:2022ApJ...933...94B	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/933/94	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19330094	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_933_94_table1:
+#Name: J/ApJ/933/94/table1
+#Title: *Measured and derived white dwarf parameters
+#Column	ID	(A10)	Object identifier (JHHMM+DDMM)	[ucd=meta.id]
+#Column	RAJ2000	(A12)	Hour of Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Pub	(I1)	[0/1] Previously published object (1)	[ucd=meta.code]
+#Column	Bin	(I1)	[0/1] Binary with an orbital solution (1=true; 38 occurrences)	[ucd=meta.code]
+#Column	g0mag	(F6.3)	[16/19] De-reddened SDSS g band AB magnitude	[ucd=phot.mag;em.opt.B]
+#Column	e_g0mag	(F6.3)	[0.01/0.04] Uncertainty in g0mag	[ucd=stat.error;phot.mag;em.opt.B]
+#Column	(g-r)0	(F6.3)	[-0.4/-0.11] De-reddened SDSS (g-r) color	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	e_(g-r)0	(F6.3)	[0.016/0.05] Uncertainty in (g-r)0	[ucd=stat.error;phot.color;em.opt]
+#Column	(u-g)0	(F6.3)	[0.01/1.02] De-reddened SDSS (u-g) color	[ucd=phot.color;em.opt.U;em.opt.B]
+#Column	e_(u-g)0	(F6.3)	[0.02/0.1] Uncertainty in (u-g)0	[ucd=stat.error;phot.color;em.opt]
+#Column	Teff	(I5)	[8927/22614] Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	[90/920] Uncertainty in Teff	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	[4.4/8] log surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	[0.02/0.3] Uncertainty in log(g)	[ucd=stat.error;phys.gravity]
+#Column	Mass	(F6.3)	[0.17/0.6] Stellar mass	[ucd=phys.mass]
+#Column	e_Mass	(F6.3)	[0.01/0.1] Uncertainty in Mass	[ucd=stat.error;phys.mass]
+#Column	gMAG	(F5.2)	[3.6/11.5] Absolute SDSS g band AB magnitude	[ucd=phys.magAbs;em.opt.B]
+#Column	e_gMAG	(F5.2)	[0.05/0.5] Uncertainty in gMag	[ucd=stat.error;phys.magAbs;em.opt.B]
+#Column	Dspec	(F6.3)	[0.19/8.3] Spectroscopic derived distance	[ucd=pos.distance]
+#Column	e_Dspec	(F6.3)	[0.019/3.5] Uncertainty in Dspec	[ucd=stat.error;pos.distance]
+#Column	plx	(F7.4)	[-0.03/3.4] Gaia EDR3 parallax	[ucd=pos.parallax.trig]
+#Column	e_plx	(F7.4)	[0.07/0.4] Uncertainty in plx	[ucd=stat.error;pos.parallax]
+#Column	Gaia	(I19)	Gaia EDR3 source identifier	[ucd=meta.id;meta.main]
+#Column	Nbin	(I3)	Display the parameters for the new binaries (link to Table 2)	[ucd=meta.ref.url]
+#Column	Nrv	(I3)	Number of radial velocity measurements for this star	[ucd=meta.number]
+#Column	Sloan	(a5)	Display the online SDSS-DR17 data for the nearest object	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+ID	RAJ2000	DEJ2000	Pub	Bin	g0mag	e_g0mag	(g-r)0	e_(g-r)0	(u-g)0	e_(u-g)0	Teff	e_Teff	logg	e_logg	Mass	e_Mass	gMAG	e_gMAG	Dspec	e_Dspec	plx	e_plx	Gaia	Nbin	Nrv	Sloan	Simbad
+ 	"h:m:s"	"d:m:s"	 	 	mag	mag	mag	mag	mag	mag	K	K	[cm/s2]	[cm/s2]	Msun	Msun	mag	mag	kpc	kpc	mas	mas	 	 	 	 	
+----------	------------	------------	-	-	------	------	------	------	------	------	-----	---	------	------	------	------	-----	-----	------	------	-------	-------	-------------------	---	---	-----	------
+J1701+3435	17 01 25.279	+34 35 30.26	0	0	18.772	 0.015	-0.355	 0.021	 0.290	 0.029	17748	480	 7.576	 0.089	 0.412	 0.035	10.30	 0.15	 0.494	 0.076	 1.3491	 0.1560	1337970174853051392	  0	  0	Sloan	Simbad
+

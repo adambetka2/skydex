@@ -1,0 +1,271 @@
+Independent tests of the infrared excess of WDJ170125.28+343530.59 (first priority), SDSS J134604.41+494957.3 and WDJ202016.44-295304.53
+Rules written 2026-12-12 03:25 UTC, BEFORE any light curve, spectrum or new photometry of the three objects was requested.
+Known at the time of writing: the published entry (Roman and Gaia photometry, two-component fits, CatWISE/AllWISE/VHS magnitudes as
+recorded there, the VizieR rows of the spectroscopic papers). Not yet seen: any time series, any spectrum, SDSS/Pan-STARRS/GALEX/unWISE
+photometry, the per-visit Roman fluxes as a test of variability.
+Amendments go at the end, dated, each marked as made before or after seeing the result it concerns.
+
+WHAT THE HYPOTHESIS PREDICTS. If the excess is an M dwarf bound to a low-mass white dwarf in a close (post-common-envelope) orbit:
+(P1) possibly a periodic modulation of hours to a few days (reflection, ellipsoidal) or eclipses; absence does not refute (low
+inclination, weak irradiation); (P2) TiO bands and possibly H-alpha emission in a red optical spectrum, at the flux the Roman fit gives;
+(P3) the two-component model fixed by the Roman bands must reproduce photometry it was not fitted to, in particular z, y, W1, W2;
+(P4) once the red star is accounted for, optical colours should give the spectroscopic white dwarf temperature.
+
+T. TIME SERIES
+T1. ZTF: public data release light curves from IRSA within 2.0 arcsec of the Gaia position; bands g, r, i; points with catflags = 0 and
+    a positive error. Each (object id) light curve has its own median subtracted; all ids of one band are then merged.
+T2. Period search: floating-mean Lomb-Scargle. Period range 0.03 to 20 days (the range of post-common-envelope binaries with an M5
+    secondary, with margin), frequency step 1 / (10 x time span). Statistic: the highest peak of the g+r merged periodogram (bands with
+    fewer than 30 points are left out; a band alone is used if only one qualifies); per-band periodograms are reported too.
+T3. False alarms. (a) 1000 shuffles of the magnitudes over the epochs (within band): threshold = 99.9th percentile of the shuffled
+    maximum power. (b) 20 comparison stars: same ZTF field, CCD and quadrant, median magnitude within 0.3 mag of the target in r (g if
+    no r), at least 70% of the target's number of points, the 20 nearest on the sky; same processing.
+    A PERIOD IS CLAIMED only if all hold: the target's maximum power exceeds the shuffle threshold; it exceeds the maximum power of
+    every one of the 20 comparison stars; the peak frequency is not within 0.02 cycles/day of an integer number of cycles per day
+    (0, 1, 2, ...; sampling aliases) nor within 0.02 cycles/day of the peak frequency of 3 or more comparison stars (field
+    systematics); and with both g and r available the sinusoid fitted at that period has an amplitude above 3 sigma in each band.
+    Otherwise "no period".
+T4. Amplitude limit (if no period): sinusoids injected into the target's own light curve, 25 periods log-spaced from 0.05 to 5 days,
+    4 random phases each, semi-amplitudes 0.02 0.03 0.05 0.075 0.10 0.15 0.20 0.30 mag (same in g and r); recovered if the injected
+    light curve passes T3 (thresholds of the uninjected data) with the peak within 1% of the injected frequency or of its +-1 cycle/day
+    aliases. Limit = the smallest amplitude recovered in at least 90% of the 100 trials.
+T5. Eclipses: number of points more than 5 robust sigma fainter than the band median (sigma = 1.4826 MAD of the band), compared with
+    the same count for the comparison stars. Reported; three or more such points in the target and more than in 19 of the 20
+    comparison stars would be followed by a box search, otherwise "no eclipse-like points".
+T6. Pan-STARRS DR2 detections (MAST catalogue service, no account): per band the number of epochs, reduced chi-square about the
+    weighted mean (errors with a 0.02 mag floor) and largest deviation. Reported; "variable" only if reduced chi-square > 3 in at
+    least two bands. Too few epochs for a period search.
+T7. Gaia DR3: phot_variable_flag, has_epoch_photometry (epoch photometry fetched if true), and the G-band scatter proxy
+    sqrt(phot_g_n_obs) / phot_g_mean_flux_over_error against that of Gaia sources within 0.15 mag in G in a 1.5 degree cone;
+    "excess scatter" if above the 99th percentile.
+T8. ATLAS forced photometry: used only if it can be had without an account; otherwise stated as not used.
+T9. Roman, WDJ170125.28+343530.59 (12 exposures per filter in 3 visits): per filter, the zero-point-corrected PSF fluxes of the
+    exposures used in the entry; error of an exposure = statistical, the catalogue's zero-point error and the field-star repeatability
+    (0.018) in quadrature. Statistics: chi-square of the 12 exposures about their weighted mean per filter; chi-square of the 3 visit
+    means; the fractional excess per visit in each infrared filter. Comparison: the same statistics for the other searched white dwarfs
+    of program 1009 with at least 8 exposures in a filter. VARIABLE "beyond the calibration scatter" only if the summed chi-square over
+    filters has p < 0.001 AND the target's reduced chi-square is above the 95th percentile of the comparison white dwarfs.
+
+S. SPECTRUM
+S1. Search by position (3 arcsec): SDSS (SkyServer SpecObjAll, DR17 or later), then DESI DR1 and LAMOST if SDSS has none. Whatever
+    exists is reported with survey, plate/MJD/fibre or equivalent, date, median S/N per pixel overall and at 7000-9000 Angstrom.
+    Positive control: SDSS J165734.71+342652.3 (SIMBAD DA+M, also in the Roman sample), fetched and analysed the same way.
+    Null control: a searched white dwarf of the entry with no excess (tier 0, |A| < 2 in every infrared filter) that has an SDSS
+    spectrum, nearest in G to the target.
+S2. Model: F(lambda) = W(lambda) x (a0 + a1 (lambda - 7500 A)) + beta x M(lambda), where W is the Koester pure-hydrogen model at the
+    published spectroscopic temperature and gravity (reddened with the catalogue A_V), M is a BT-Settl model spectrum at the
+    effective temperature of the Roman-only best-fitting type (F1) scaled so that its synthetic F158 flux equals the F158 flux of the
+    second source in that fit, smoothed to the spectrum's resolution; a0, a1 and beta are free (linear least squares), fitted over
+    6000 to 9200 Angstrom (to the red limit of the spectrum if shorter) outside the telluric regions 6860-6960, 7570-7720, 8100-8370,
+    8900-9200 and outside +-40 Angstrom of H-alpha; pixel errors are scaled so that the reduced chi-square is 1. beta = 1 is the Roman
+    prediction, beta = 0 no red star. For the controls M is scaled by the same rule from their own Roman fit (positive control) or
+    to the target's dwarf-to-white-dwarf flux ratio at F158 (null control).
+    Verdict: "shows it" if beta / sigma >= 3; "excludes it" if (1 - beta) / sigma >= 3; "consistent, not decisive" otherwise.
+    The verdict counts only if the positive control gives beta / sigma >= 3 and the null control |beta| / sigma < 3 (beta in units of
+    the target's prediction).
+    Template dependence: the same fit is repeated with M replaced by BT-Settl models 300 K hotter and cooler, and beta is reported
+    for each. No band index is used.
+S3. H-alpha: equivalent width of the residual (data minus the S2 fit, with the +-40 A window fitted separately by the white dwarf
+    model times a quadratic) within +-6 Angstrom of 6564.6 A (vacuum), with its error from the pixel errors; "emission" if above
+    3 sigma. Reported for target and controls.
+S4. Brown et al. 2022: all tables of VizieR J/ApJ/933/94 (ReadMe and every table) searched for the object; the rows quoted; the arXiv
+    or journal text consulted if reachable for a statement on radial velocities of this object.
+
+F. PHOTOMETRY AS A PREDICTION TEST
+F1. Roman-only fit (the reference model): white dwarf at the published temperature and gravity with a free flux scale plus a dwarf of
+    the Pecaut & Mamajek sequence with a free flux scale, fitted to the eight Roman filters only (errors as in the entry's
+    two-component fit). Best type and the types within delta chi-square 4.
+F2. Predictions, not refits: for GALEX FUV and NUV, SDSS u g r i z, Pan-STARRS g r i z y, Gaia G BP RP, unWISE/CatWISE/AllWISE W1 W2
+    (and 2MASS, VHS, UKIDSS where they exist): the flux of the white dwarf alone and of white dwarf plus dwarf from F1. The dwarf's
+    flux in a band: BT-Settl synthetic photometry at the type's effective temperature (Pecaut & Mamajek Teff), normalised as in S2,
+    for the optical and ultraviolet bands; the Pecaut & Mamajek empirical colours (Ks-W1, W1-W2, M_G, G-RP, BP-RP) for WISE and Gaia.
+    Prediction errors: white dwarf 3% (10% in GALEX, plus the effect of +-480 K); dwarf 25% in the optical (model), 15% in WISE; the
+    spread over the types allowed by F1 is added. Observational floors: SDSS 2% (u 3%), Pan-STARRS 2%, Gaia 1%, WISE 5%, GALEX 10%.
+    Per band z = (observed - predicted) / total error for both hypotheses. A band "favours the red star" if |z| < 2 with it and
+    z > 3 without; "disfavours" if |z| > 3 with it and |z| < 2 without; otherwise "does not discriminate".
+    Summary statistic: chi-square over all predicted bands for each hypothesis.
+F3. Temperature and distance: with the dwarf of F1 fixed and subtracted, T of the white dwarf (log g fixed at the published value,
+    catalogue A_V) fitted to SDSS u g r i z and Gaia BP G RP (2% floors); variant adding GALEX. Reported against the spectroscopic
+    value. The white dwarf radius from the fitted flux scale and the Gaia parallax is compared with the radius implied by the
+    published log g and mass; Gaia RUWE and astrometric excess noise are quoted.
+
+OVERALL VERDICT on the companion interpretation, per object: "strengthened" if S2 says "shows it" or a period is claimed (T3), or at
+least two bands of F2 that were not used in any fit favour the red star and none disfavours; "weakened" if S2 says "excludes it" or
+two or more F2 bands disfavour; otherwise "unchanged". A red star being present does not show that it is bound; that needs a period
+or velocities, and the report says which exists.
+
+B. AFTER A
+B1. Program 1006: its 33 sample objects are taken through the entry's rules for crowded programs (amendments A3, A5): one exposure in
+    the reddest filter, crowding probability P_1 (rule S4). Objects with P_1 > 0.05 are "crowded, not searched". For objects that pass,
+    the other filters are fetched and they are searched only if their catalogues give star-based zero points under A7 and pass A9;
+    otherwise "not crowded, not searched".
+B2. Program 1087: a feasibility note from the catalogue diagnostics already on disk (zero points, aperture-to-PSF ratios, ensemble
+    scatter of the white dwarf residuals in F146 of the catalogues that pass the entry's cuts). No per-object excess list is made.
+
+AMENDMENTS
+E0. 2026-12-12 03:27 UTC, before any target data: wording of the last paragraph of S2 repaired (an unfinished sentence about a band
+    index was removed; the rule itself is unchanged). Service reachability had been tested on the positive control only.
+E1. 2026-12-12 03:33 UTC, BEFORE any spectrum was opened (only the search results were seen: SDSS DR17/DR18/DR19 SkyServer list no
+    spectrum of WDJ170125.28+343530.59 or WDJ202016.44-295304.53; SDSS J134604.41+494957.3 has two, plate-MJD-fibre 1669-53433-54 and
+    7430-57105-810; the DESI DR1 public per-pixel redshift files list a main-survey bright-program spectrum within 0.01 arcsec of
+    WDJ170125.28+343530.59 and of SDSS J134604.41+494957.3; the positive control SDSS J165734.71+342652.3 has one eBOSS spectrum and no
+    DESI DR1 spectrum; LAMOST DR5/DR7 lists none). Changes to S1/S2:
+    - The spectrum analysed for the two northern objects is the DESI DR1 coadd (3600-9800 Angstrom); for SDSS J134604.41+494957.3 the
+      two SDSS spectra are analysed as well, each separately.
+    - Null control: a searched white dwarf of the entry with tier 0 and |A| < 2 in every infrared filter, with at least one filter at
+      1.5 micron or redder, that has a DESI DR1 main bright-program spectrum; candidates are tried in order of |G - G_target| (at most
+      15) and the first one found is used.
+    - Sensitivity control (new): the M template at the target's predicted flux ratio (beta = 1) is added to the null control's DESI
+      spectrum and the fit repeated; the S2 verdict "excludes it" may be given for the target only if this recovers beta / sigma >= 3.
+    - The positive control stays SDSS J165734.71+342652.3 with its eBOSS spectrum.
+    - Fit range: 6000-9700 Angstrom for DESI (telluric windows as in S2, plus 9300-9700 excluded).
+    - If the DESI coadd comes from exposures on more than one night and single-exposure or per-night spectra can be reached, the
+      H-alpha core and the Balmer line centres are compared between nights (reported; a velocity shift is claimed only above 4 sigma).
+E2. 2026-12-12 03:40 UTC. Clock correction only: the times first written in this file (03:30, 03:34, 03:50) were typed without reading
+    the clock; they are replaced by the times of the request log and of the file system (rules 03:25, before the first request at
+    03:26:04, which was a reachability test on the positive control; E0 03:27, before the first target request at 03:27:23; E1 03:33:33,
+    before the first spectrum was extracted at 03:34:51). No rule text was changed.
+E3. 2026-12-12 03:40 UTC, before any photometry file of the three objects was opened (the DESI fibre map printed the Legacy Survey
+    g, r, z fluxes of the two northern objects while the spectra were extracted; they were not compared with anything).
+    - WDJ202016.44-295304.53 has no published spectroscopic temperature, so F1 cannot be applied as written. For it the two hypotheses
+      of the entry are compared instead: (H0) the single hydrogen-atmosphere photosphere fitted to Gaia and Roman, (H1) white dwarf
+      plus dwarf with the white dwarf temperature free, both as in the entry's two-component file; bands not used there (Pan-STARRS,
+      VHS, WISE) are predicted under each and compared as in F2. No spectrum exists for it.
+    - The Legacy Survey g, r, z and forced W1, W2 fluxes carried in the DESI fibre map are added to the F2 band list (BASS/MzLS
+      filters are not on disk: they are compared with the SDSS g, r and z predictions and labelled as approximate).
+E4. 2026-12-12 03:48 UTC, BEFORE any spectrum was plotted, fitted or printed (the DESI and SDSS spectra are on disk; only the exposure
+    tables and array sizes were printed), and AFTER the photometry test F1/F2/F3 of WDJ170125.28+343530.59 had been run and read.
+    - S2: a fibre spectrum has no reliable absolute flux scale, so the verdict uses beta_rel = beta / a0, where W and M are both put
+      at the fluxes of the Roman-only fit (W at the fitted white dwarf scale): beta_rel = 1 means the red star at the flux RATIO to
+      the white dwarf that the Roman fit predicts, whatever the spectrum's calibration factor. Its error comes from the fit covariance
+      (first-order propagation). beta in absolute units is reported next to it.
+    - Controls: the positive control's white dwarf temperature is the one of the entry's two-component file (no published value);
+      the null controls use the catalogue temperature and gravity; each control's white dwarf scale comes from its own Roman-only
+      fit of the same form as F1.
+    - Robustness (reported, not used for the verdict): the same fit on the spectrum and models rebinned to 10 Angstrom, which is
+      insensitive to an unknown radial velocity of the red star.
+    - F2, noted after the first run: W1-W2 is not tabulated for every type of the dwarf sequence; the nearest tabulated value along
+      the sequence is used (the first run gave no W2 prediction for the best type M4.5). The white dwarf model ends at 3.0 micron and
+      is continued as a Rayleigh-Jeans tail for W1 and W2 (the first run held it constant by mistake, which made the white dwarf's
+      own W1 and W2 too bright; fixed before the numbers were used).
+E5. 2026-12-12 03:51 UTC, AFTER the spectrum fits of the lead object and its controls were read (target beta_rel = 0.50 +- 0.05, an
+    H-alpha emission core of 4.6 +- 0.7 Angstrom displaced to the blue of rest by about 3 Angstrom; null control 0.01 +- 0.02; injected
+    1.03 +- 0.03; positive control beta_abs 0.46 +- 0.02 but beta_rel only 0.13 +- 0.05). POST HOC additions, labelled as such in every output:
+    (a) Velocities from the single DESI exposure: the emission line (Gaussian fitted to the H-alpha residual, and H-beta if present),
+        the white dwarf (the Koester model shifted in velocity, fitted to H-beta, H-gamma, H-delta and H-epsilon within +-60 Angstrom
+        with a local quadratic, once with and once without the central +-5 Angstrom), and the red star's absorption spectrum (chi-square
+        of the S2 fit against a velocity shift of the template). The same three measurements on the null control, and on the null
+        control with the template injected at -150 and +150 km/s, calibrate them. A velocity difference between components is
+        reported as "significant" only above 4 sigma, with sigma including the scatter found in the controls.
+    (b) Why beta_rel is 0.5: the S2 fit repeated with empirical templates instead of BT-Settl, namely SDSS spectra of single M dwarfs of
+        SDSS subclass M4, M5 and M6 with 2MASS H magnitudes, each scaled so that its H-band flux equals the F158 flux of the red star
+        in the Roman fit. Reported next to the registered result; the registered verdict is not changed by it.
+    The positive-control condition of S2 is NOT met in beta_rel (2.4 sigma) although the red star of the control is detected in
+    absolute units at 25 sigma (delta chi-square 654): its white dwarf has no published temperature and its Roman-only decomposition
+    is poor. This is stated in the report; the S2 verdict for the target is therefore given together with the null and the
+    sensitivity control and not presented as validated by the positive control.
+E6. 2026-12-12 03:53 UTC, AFTER the spectrum fits had been read: CORRECTION OF A MISTAKE. A check added to the velocity script showed
+    that both model sets as served by the SVO theory server are in AIR wavelengths (Koester H-beta minimum at 4861.32, BT-Settl K I
+    at 7665 and 7699, Na I at 8183 and 8195 Angstrom) while the DESI and SDSS spectra are in vacuum. The first run of S2/S3 and of the
+    velocity script therefore had the models displaced by 1.3 to 2.3 Angstrom (about 84 km/s). The models are now converted to
+    vacuum and every spectrum fit is rerun; the first-run values (target beta_rel 0.50 +- 0.05, null 0.01 +- 0.02, injected
+    1.03 +- 0.03, H-alpha 4.6 +- 0.7 Angstrom) are kept here for the record and are not used. Broad-band synthetic photometry is
+    unaffected at the level of its errors (shift 0.03 per cent in wavelength).
+E7. 2026-12-12 03:55 UTC, AFTER the velocity table of E5(a) was read (H-alpha emission in both northern objects, displaced to the blue of
+    the white dwarf's absorption lines in the single DESI exposure of each). POST HOC, labelled as such:
+    (a) The emission-line fit is repeated with the white dwarf model shifted to the white dwarf velocity measured without the line
+        cores, because a velocity mismatch of the absorption core can displace a residual; the white dwarf velocity quoted is the one
+        without the central +-5 Angstrom (emission in the cores biases the other one). Difference emission minus white dwarf is
+        "significant" above 4 sigma (as in E5), with the error of the white dwarf velocity taken as the larger of its fit error and
+        the scatter of the two null controls about zero.
+    (b) SDSS J134604.41+494957.3 has two SDSS spectra (2005, 2015) besides DESI (2022). The same emission and white dwarf velocity
+        measurements are made on both coadded SDSS spectra and on their individual exposures (the full spec files of the public
+        release hold them), search window for the emission +-14 Angstrom. Prediction of an irradiated close companion: emission
+        that changes in strength and velocity between epochs, by up to a few hundred km/s; a wide or unrelated red star predicts
+        constant weak emission at a constant velocity. An individual-exposure line counts only above 4 sigma in amplitude.
+    (c) H-alpha luminosity: equivalent width times the continuum of the Roman-only fit at 6565 Angstrom, at the parallax distance,
+        divided by the bolometric luminosity of the fitted dwarf type from the mean sequence table. Reported as a number; the level
+        that chromospheric activity alone can reach is NOT looked up here and is left as an open comparison.
+E8. 2026-12-12 04:04 UTC, AFTER rule T6 was evaluated (lead object: reduced chi-square 5.1 in r and 4.5 in i, "variable" by the rule;
+    second object 5.7 in i only; third none). POST HOC calibration, because T6 had no comparison sample: the same statistic for the
+    20 nearest Gaia sources within 0.3 mag in G of each object (Pan-STARRS DR2 detections, same quality cut). Reported: the number
+    of comparison stars that the rule would call variable and the rank of the target's reduced chi-square in r and i. The T6
+    verdict is quoted together with this rate; if 2 or more of the 20 comparison stars are "variable" by the rule, the rule is
+    stated to be uncalibrated and its verdict is not counted as evidence.
+E9. 2026-12-12 04:10 UTC, BEFORE any periodogram of a target or comparison star was computed or seen (seen so far: the lead object's
+    ZTF light curve has 3448 g, 3515 r and 598 i points with catflags = 0 on about 1100 nights over 2770 days, at most 18 points in
+    one night; one periodogram on the frequency grid of T2, 922,204 frequencies, takes 11 s). Reason: computing cost on a shared
+    machine (T3 and T4 as written need 1800 periodograms per object). Changes:
+    - T3(a): 300 shuffles instead of 1000; threshold = the MAXIMUM of the 300 shuffled maxima (stricter than a percentile of them).
+    - T4: for each of the 100 (period, phase) pairs the smallest recovered amplitude of the eight is found by bisection, which
+      assumes that recovery is monotonic in amplitude; an amplitude counts as recovered for a pair if it is at or above that
+      pair's smallest recovered amplitude. Limit as before (recovered in at least 90 of the 100 pairs).
+    - A request to the ZTF service without a band took more than 300 s three times for the lead object; light curves are fetched
+      one band per request, the comparison stars in g and r only (i is not part of the statistic), three requests at a time.
+    Everything else in T1-T5 is unchanged.
+    E9, addition at 04:13 UTC (still before any periodogram was computed or seen): requests by position to the ZTF light-curve service
+    take 2 to 5 minutes each. The comparison stars of T3(b) are therefore selected from the ZTF object table itself (IRSA TAP,
+    ztf_objects_dr24: same field, CCD, quadrant and band as the target's reference light curve, median magnitude within 0.3 mag,
+    at least 70% of its number of good epochs, the 20 nearest on the sky, further than 10 arcsec) instead of from Gaia sources, and
+    the light curves of targets and comparison stars are fetched by object identifier (every g and r identifier within 2 arcsec
+    of the star, plus i for the targets). T3(b) itself is unchanged.
+E10. 2026-12-12 04:35 UTC, still BEFORE any periodogram was computed or seen. The ZTF light-curve service answers one request in 1 to 5
+    minutes and requests by identifier time out for most identifiers (2 of 4 tried answered within 45 to 90 s). T3(b) is therefore
+    run with 10 comparison stars instead of 20 (selected as in E9 from the object table, nearest first; light curves requested by
+    position, one band per request, at most 4 requests at a time). A period can be claimed only with all 10 available and all
+    exceeded; with fewer, the result is reported as "not calibrated, no claim". The eclipse-point comparison of T5 uses "more
+    than in all but one of the comparison stars". The second-priority objects are searched after the lead object, as far as the
+    service allows.
+E11. 2026-12-12 04:39 UTC, AFTER the H-alpha result. POST HOC control against a sky-subtraction residual: the other targets of the same
+    DESI exposure and petal as the lead object (same spectrograph, same sky model), up to 30 nearest in fibre number with a
+    single-exposure coadd. For each: flux above a straight-line continuum (fitted at 9 to 40 Angstrom from 6564.6) summed within
+    6 Angstrom of 6564.6 Angstrom, in flux units. Reported: the distribution of that line flux over the other fibres against the
+    target's, and how many reach half the target's value. The same for the second object's exposure.
+E12. 2026-12-12 04:44 UTC. Two things from the project's common instructions, added while the tests were running:
+    - Latent-image (persistence) test, required since 04:30 UTC for any source that rests on one date: the lead object's Roman data
+      are all from 2026-10-29. For each of its exposures, the one and two exposures taken just before by program 1009 on the same
+      detector are searched for a source within 6 pixels of the white dwarf's pixel; a source brighter than AB 18 there would mean
+      a latent image could add to the flux. Reported as counts. (Independently of this, an excess that is also seen by WISE,
+      Pan-STARRS, SDSS and DESI cannot be a Roman latent.)
+    - The load gate for starting workers is now 27 (ceiling 32 cores); the launch scripts were changed from 28 to 27 at 04:44 UTC.
+E13. 2026-12-12 04:50 UTC, AFTER the E11 control was read for the lead object (target 4.5 +- 3.2 in units of 1e-17 erg/s/cm2 above a
+    straight line within 6 Angstrom, 5 of 30 other fibres reach half of that): as defined, E11 is uninformative, because a straight
+    line across the white dwarf's broad absorption line cancels the narrow emission against the absorption core inside a 12 Angstrom
+    window. Second POST HOC variant, reported next to the first: the same sum within 2.5 Angstrom of the fitted centre of the
+    target's emission (observed wavelength), for the target and the same other fibres, with each fibre's own error.
+E14. 2026-12-12 05:03 UTC, AFTER the lead object's g+r periodogram was seen (highest peak at 0.114063 d, power 0.198 against a highest
+    shuffle of 0.0053; the same period is the highest peak of g, r and i separately; no comparison star had been processed yet, so by
+    the rule no period is claimed at this point). The claim itself still follows T3 with the 10 comparison stars of E10. POST HOC
+    checks of the period, each labelled as such:
+    (a) refined period, epoch of maximum light and semi-amplitude per band (g, r, i) from a joint sinusoid fit; the same fit on the
+        two ZTF fields separately and on the first and second half of the time span (period, amplitude, phase must agree);
+    (b) Pan-STARRS DR2 detections (2010-2014, independent of ZTF): sinusoid at the fixed ZTF period, free phase and amplitude, per
+        band; improvement in chi-square for 2 parameters;
+    (c) phase of the DESI exposure (heliocentric mid-exposure) on the ZTF ephemeris: if the modulation is the heated face of a red
+        star, light maximum is at its superior conjunction and its emission lines are blueshifted relative to the system for phases
+        0 to 0.5 after maximum and redshifted for 0.5 to 1; the measured sign (emission minus white dwarf lines) is compared;
+    (d) phases of the Roman visits of 2026-10-29 on the same ephemeris (if its extrapolation error is below 0.1 cycle) against the
+        F184 rise and the flat F213 visits.
+    Readings other than an orbit that are to be stated: rotation of a spotted red star at this period; an orbital period of twice
+    this value if the modulation is ellipsoidal.
+E15. 2026-12-12 05:20 UTC, AFTER the folded light curves were seen (figure panel d; sinusoidal in g, r, i), before the comparison-star
+    periodograms exist. POST HOC addition to E14: (e) per band, a fit with terms at the period P, at 2P and at P/2. A term at 2P
+    (unequal alternate minima or maxima) is what an ellipsoidal modulation with a true period of 2P would tend to show; none above
+    3 sigma in any band is reported as "no sign of a 2P period", which does not exclude it. The P/2 term measures the departure
+    from a sinusoid.
+    Note for the record: at about 05:20 UTC the figure and text generators (a few seconds each, not analysis workers) were run by
+    hand while the 1-minute load was above 32; from here on they are started through the gated launcher as well.
+E16. 2026-12-12 05:28 UTC, AFTER E14/E15 results (a)-(d) were read, before the comparison-star periodograms exist. Two more POST HOC
+    consistency numbers for the period, both first estimated by hand from numbers already on file (so their approximate outcome
+    was known when this was written):
+    (f) orbit geometry for an orbital period of P and of 2P: masses 0.412 solar (published, white dwarf) and the tabulated mass and
+        radius of the mean-sequence dwarf of the Roman-only fit; separation from Kepler's law, Roche-lobe radius of the dwarf from
+        Eggleton's approximation, the fraction of it the dwarf fills, the relative orbital speed, and the value of sin(i) that the
+        measured velocity difference (emission minus white dwarf lines, with the white dwarf's gravitational redshift GM/Rc for the
+        published mass and gravity removed) would need at the DESI phase. Hand estimate: about 370 km/s relative speed at P, sin(i)
+        about 0.7, dwarf at about 0.8 of its Roche lobe.
+    (g) semi-amplitude of the modulation as a fraction of the total flux in g, r, i, and as a fraction of the red star's own flux in
+        those bands predicted by the Roman-only fit (Pan-STARRS g, r, i rows of the photometry table). Hand estimate: above 1 in g
+        and r. A modulation larger than the red star's whole predicted light cannot come from spots or tidal distortion of that
+        star and needs extra light that varies with phase (a heated face); it is to be stated with the caveat that it rests on the
+        template's optical flux.

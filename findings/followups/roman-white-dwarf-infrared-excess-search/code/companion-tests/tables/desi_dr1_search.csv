@@ -1,0 +1,19 @@
+iwd,healpix,survey,program,file,n_targets,ra_range,dec_range,nearest_arcsec,targetid,spectype,subtype,z,zwarn
+3230,9506,main,bright,read,1448.0,254.56-255.93,33.52-34.93,0.01030444863758298,T39632971942068741,GALAXY,,0.00059728759118674,0.0
+3230,9506,main,dark,read,1586.0,254.54-255.92,33.52-34.94,46.243373530652164,T39632971942068950,,,,
+3230,9506,main,backup,not present or not reachable,,,,,,,,,
+3230,9506,sv3,bright,not present or not reachable,,,,,,,,,
+3230,9506,sv1,bright,not present or not reachable,,,,,,,,,
+3230,9506,special,bright,not present or not reachable,,,,,,,,,
+1400,11076,main,bright,read,1390.0,205.48-207.14,49.71-51.24,0.009526889200738803,T39633244441808344,STAR,WD,0.0008735098781605659,0.0
+1400,11076,main,dark,not present or not reachable,,,,,,,,,
+1400,11076,main,backup,read,554.0,205.51-207.13,49.71-51.23,55.70806826896774,T2305843020827728452,,,,
+1400,11076,sv3,bright,not present or not reachable,,,,,,,,,
+1400,11076,sv1,bright,not present or not reachable,,,,,,,,,
+1400,11076,special,bright,not present or not reachable,,,,,,,,,
+100015,9512,main,bright,read,1195.0,253.87-255.21,34.28-35.66,46.023969164080476,T39632971925296155,,,,
+100015,9512,main,dark,read,1500.0,253.85-255.19,34.25-35.67,66.52023121546381,T39632971925296282,,,,
+100015,9512,main,backup,not present or not reachable,,,,,,,,,
+100015,9512,sv3,bright,read,1425.0,253.84-254.59,34.24-35.40,51.647120799285446,T39632971925295562,,,,
+100015,9512,sv1,bright,not present or not reachable,,,,,,,,,
+100015,9512,special,bright,not present or not reachable,,,,,,,,,

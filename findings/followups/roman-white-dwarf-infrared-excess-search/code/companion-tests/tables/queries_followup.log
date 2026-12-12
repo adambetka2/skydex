@@ -1,0 +1,444 @@
+2026-12-12T03:26:04Z	irsa.ipac.caltech.edu	test ZTF light curve control	OK 335437 bytes
+2026-12-12T03:26:05Z	catalogs.mast.stsci.edu	test PS1 DR2 detections control	OK 5495 bytes
+2026-12-12T03:26:05Z	skyserver.sdss.org	test SDSS SkyServer SpecObjAll control	OK 190 bytes
+2026-12-12T03:26:07Z	vizier.cfa.harvard.edu	test VizieR PS1 control	OK 11163 bytes
+2026-12-12T03:27:20Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections 3230	OK 99251 bytes
+2026-12-12T03:27:21Z	catalogs.mast.stsci.edu	fu ps1 dr2 mean 3230	OK 3408 bytes
+2026-12-12T03:27:22Z	catalogs.mast.stsci.edu	fu ps1 dr2 stack 3230	OK 7851 bytes
+2026-12-12T03:27:22Z	skyserver.sdss.org	fu sdss photoobj 3230	OK 2625 bytes
+2026-12-12T03:27:23Z	skyserver.sdss.org	fu sdss specobj 3230	OK 102 bytes
+2026-12-12T03:27:24Z	vizier.cfa.harvard.edu	fu vizier II/335/galex_ais 3230	OK 14429 bytes
+2026-12-12T03:27:25Z	vizier.cfa.harvard.edu	fu vizier II/312/ais 3230	OK 6572 bytes
+2026-12-12T03:27:26Z	vizier.cfa.harvard.edu	fu vizier II/363/unwise 3230	OK 8702 bytes
+2026-12-12T03:27:28Z	vizier.cfa.harvard.edu	fu vizier II/365/catwise 3230	OK 10623 bytes
+2026-12-12T03:27:29Z	vizier.cfa.harvard.edu	fu vizier II/328/allwise 3230	OK 10062 bytes
+2026-12-12T03:27:30Z	vizier.cfa.harvard.edu	fu vizier II/319/las9 3230	OK 9032 bytes
+2026-12-12T03:27:30Z	vizier.cfa.harvard.edu	fu vizier II/367/uhs 3230	OK 752 bytes
+2026-12-12T03:27:30Z	vizier.cfa.harvard.edu	fu vizier V/164/dr5 3230	OK 4446 bytes
+2026-12-12T03:27:31Z	vizier.cfa.harvard.edu	fu vizier V/156/dr7lrs 3230	OK 4837 bytes
+2026-12-12T03:27:32Z	vizier.cfa.harvard.edu	fu vizier V/154/sdss16 3230	OK 32521 bytes
+2026-12-12T03:27:33Z	vizier.cfa.harvard.edu	fu vizier II/349/ps1 3230	OK 11165 bytes
+2026-12-12T03:27:40Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections 1400	OK 63791 bytes
+2026-12-12T03:27:40Z	catalogs.mast.stsci.edu	fu ps1 dr2 mean 1400	OK 3396 bytes
+2026-12-12T03:27:41Z	catalogs.mast.stsci.edu	fu ps1 dr2 stack 1400	OK 7910 bytes
+2026-12-12T03:27:42Z	skyserver.sdss.org	fu sdss photoobj 1400	OK 2080 bytes
+2026-12-12T03:27:43Z	skyserver.sdss.org	fu sdss specobj 1400	OK 316 bytes
+2026-12-12T03:27:46Z	data.sdss.org	fu sdss spectrum spec-7430-57105-0810.fits	OK 218880 bytes
+2026-12-12T03:27:48Z	data.sdss.org	fu sdss spectrum spec-1669-53433-0054.fits	OK 172800 bytes
+2026-12-12T03:27:49Z	vizier.cfa.harvard.edu	fu vizier II/335/galex_ais 1400	OK 10661 bytes
+2026-12-12T03:27:50Z	vizier.cfa.harvard.edu	fu vizier II/312/ais 1400	OK 6572 bytes
+2026-12-12T03:27:52Z	vizier.cfa.harvard.edu	fu vizier II/363/unwise 1400	OK 6993 bytes
+2026-12-12T03:27:53Z	vizier.cfa.harvard.edu	fu vizier II/365/catwise 1400	OK 8623 bytes
+2026-12-12T03:27:54Z	vizier.cfa.harvard.edu	fu vizier II/328/allwise 1400	OK 8214 bytes
+2026-12-12T03:27:54Z	vizier.cfa.harvard.edu	fu vizier II/319/las9 1400	OK 9032 bytes
+2026-12-12T03:27:55Z	vizier.cfa.harvard.edu	fu vizier II/367/uhs 1400	OK 752 bytes
+2026-12-12T03:27:55Z	vizier.cfa.harvard.edu	fu vizier V/164/dr5 1400	OK 4446 bytes
+2026-12-12T03:27:55Z	vizier.cfa.harvard.edu	fu vizier V/156/dr7lrs 1400	OK 4837 bytes
+2026-12-12T03:27:56Z	vizier.cfa.harvard.edu	fu vizier V/154/sdss16 1400	OK 30107 bytes
+2026-12-12T03:27:57Z	vizier.cfa.harvard.edu	fu vizier II/349/ps1 1400	OK 11165 bytes
+2026-12-12T03:28:06Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections 4699	OK 49619 bytes
+2026-12-12T03:28:07Z	catalogs.mast.stsci.edu	fu ps1 dr2 mean 4699	OK 4314 bytes
+2026-12-12T03:28:07Z	catalogs.mast.stsci.edu	fu ps1 dr2 stack 4699	OK 7646 bytes
+2026-12-12T03:28:08Z	skyserver.sdss.org	fu sdss photoobj 4699	OK 165 bytes
+2026-12-12T03:28:09Z	skyserver.sdss.org	fu sdss specobj 4699	OK 102 bytes
+2026-12-12T03:28:10Z	vizier.cfa.harvard.edu	fu vizier II/335/galex_ais 4699	OK 10659 bytes
+2026-12-12T03:28:11Z	vizier.cfa.harvard.edu	fu vizier II/312/ais 4699	OK 6570 bytes
+2026-12-12T03:28:13Z	vizier.cfa.harvard.edu	fu vizier II/363/unwise 4699	OK 8700 bytes
+2026-12-12T03:28:14Z	vizier.cfa.harvard.edu	fu vizier II/365/catwise 4699	OK 10621 bytes
+2026-12-12T03:28:15Z	vizier.cfa.harvard.edu	fu vizier II/328/allwise 4699	OK 10060 bytes
+2026-12-12T03:28:17Z	vizier.cfa.harvard.edu	fu vizier II/319/las9 4699	OK 9030 bytes
+2026-12-12T03:28:17Z	vizier.cfa.harvard.edu	fu vizier II/367/uhs 4699	OK 750 bytes
+2026-12-12T03:28:17Z	vizier.cfa.harvard.edu	fu vizier V/164/dr5 4699	OK 4444 bytes
+2026-12-12T03:28:17Z	vizier.cfa.harvard.edu	fu vizier V/156/dr7lrs 4699	OK 4835 bytes
+2026-12-12T03:28:19Z	vizier.cfa.harvard.edu	fu vizier V/154/sdss16 4699	OK 14340 bytes
+2026-12-12T03:28:20Z	vizier.cfa.harvard.edu	fu vizier II/349/ps1 4699	OK 11163 bytes
+2026-12-12T03:28:44Z	skyserver.sdss.org	fu sdss dr18 specobj 3230	OK 73 bytes
+2026-12-12T03:28:44Z	skyserver.sdss.org	fu sdss dr19 specobj 3230	OK 73 bytes
+2026-12-12T03:29:09Z	datalab.noirlab.edu	fu datalab desi_dr1.zpix 3230	OK 617 bytes
+2026-12-12T03:29:11Z	vizier.cfa.harvard.edu	fu vizier spectro lists 3230	OK 75182 bytes
+2026-12-12T03:29:26Z	skyserver.sdss.org	fu sdss dr18 specobj 4699	OK 73 bytes
+2026-12-12T03:29:26Z	skyserver.sdss.org	fu sdss dr19 specobj 4699	OK 73 bytes
+2026-12-12T03:29:51Z	datalab.noirlab.edu	fu datalab desi_dr1.zpix 4699	OK 617 bytes
+2026-12-12T03:29:52Z	vizier.cfa.harvard.edu	fu vizier spectro lists 4699	OK 74490 bytes
+2026-12-12T03:29:52Z	skyserver.sdss.org	fu sdss dr18 specobj 100015	OK 147 bytes
+2026-12-12T03:29:52Z	skyserver.sdss.org	fu sdss dr19 specobj 100015	OK 147 bytes
+2026-12-12T03:30:17Z	datalab.noirlab.edu	fu datalab desi_dr1.zpix 100015	OK 617 bytes
+2026-12-12T03:30:18Z	vizier.cfa.harvard.edu	fu vizier spectro lists 100015	OK 74492 bytes
+2026-12-12T03:30:34Z	astrosparcl.datalab.noirlab.edu	fu sparcl find 100015	FAILED: HTTP -1 'NameError("name \'_s\' is not defined")'
+2026-12-12T03:30:34Z	vizier.cfa.harvard.edu	fu vizier lamost lists 100015	OK 59427 bytes
+2026-12-12T03:30:34Z	astrosparcl.datalab.noirlab.edu	fu sparcl find 3230	FAILED: HTTP -1 'NameError("name \'_s\' is not defined")'
+2026-12-12T03:30:34Z	vizier.cfa.harvard.edu	fu vizier lamost lists 3230	OK 59427 bytes
+2026-12-12T03:30:34Z	astrosparcl.datalab.noirlab.edu	fu sparcl find 1400	FAILED: HTTP -1 'NameError("name \'_s\' is not defined")'
+2026-12-12T03:30:35Z	vizier.cfa.harvard.edu	fu vizier lamost lists 1400	OK 59427 bytes
+2026-12-12T03:30:35Z	astrosparcl.datalab.noirlab.edu	fu sparcl find 4699	FAILED: HTTP -1 'NameError("name \'_s\' is not defined")'
+2026-12-12T03:30:35Z	vizier.cfa.harvard.edu	fu vizier lamost lists 4699	OK 59425 bytes
+2026-12-12T03:30:40Z	astrosparcl.datalab.noirlab.edu	fu sparcl find 100015	FAILED: HTTP 404 '\n<!doctype html>\n<html lang="en">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</'
+2026-12-12T03:30:40Z	astrosparcl.datalab.noirlab.edu	fu sparcl find 3230	FAILED: HTTP 404 '\n<!doctype html>\n<html lang="en">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</'
+2026-12-12T03:30:40Z	astrosparcl.datalab.noirlab.edu	fu sparcl find 1400	FAILED: HTTP 404 '\n<!doctype html>\n<html lang="en">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</'
+2026-12-12T03:30:40Z	astrosparcl.datalab.noirlab.edu	fu sparcl find 4699	FAILED: HTTP 404 '\n<!doctype html>\n<html lang="en">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</'
+2026-12-12T03:31:16Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 9506 (3230)	OK 1183680 bytes
+2026-12-12T03:31:16Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 9506 (3230)	OK 1330560 bytes
+2026-12-12T03:31:19Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:31:22Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:31:25Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:31:29Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:31:29Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 11076 (1400)	OK 1149120 bytes
+2026-12-12T03:31:33Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:31:33Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 11076 (1400)	OK 656640 bytes
+2026-12-12T03:31:36Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:31:39Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:31:42Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:05Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 9512 (100015)	OK 982080 bytes
+2026-12-12T03:32:05Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 9512 (100015)	OK 1232640 bytes
+2026-12-12T03:32:09Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:09Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 9512 (100015)	OK 1275840 bytes
+2026-12-12T03:32:12Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:15Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:17Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 9506 (3230)	OK 1183680 bytes
+2026-12-12T03:32:17Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 9506 (3230)	OK 1330560 bytes
+2026-12-12T03:32:20Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:24Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:27Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:30Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:30Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 11076 (1400)	OK 1149120 bytes
+2026-12-12T03:32:33Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:33Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 11076 (1400)	OK 656640 bytes
+2026-12-12T03:32:36Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:40Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:43Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:43Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 9512 (100015)	OK 982080 bytes
+2026-12-12T03:32:43Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 9512 (100015)	OK 1232640 bytes
+2026-12-12T03:32:46Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:47Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 9512 (100015)	OK 1275840 bytes
+2026-12-12T03:32:50Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:32:53Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:33:44Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 9506 (3230)	OK 1183680 bytes
+2026-12-12T03:33:46Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 9506 (3230)	OK 1330560 bytes
+2026-12-12T03:33:49Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:33:52Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:33:55Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:33:58Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 9506 (3230)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:34:00Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 11076 (1400)	OK 1149120 bytes
+2026-12-12T03:34:03Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:34:03Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 11076 (1400)	OK 656640 bytes
+2026-12-12T03:34:06Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:34:10Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:34:13Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 11076 (1400)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:34:14Z	data.desi.lbl.gov	fu desi dr1 redrock main bright hp 9512 (100015)	OK 982080 bytes
+2026-12-12T03:34:15Z	data.desi.lbl.gov	fu desi dr1 redrock main dark hp 9512 (100015)	OK 1232640 bytes
+2026-12-12T03:34:18Z	data.desi.lbl.gov	fu desi dr1 redrock main backup hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:34:20Z	data.desi.lbl.gov	fu desi dr1 redrock sv3 bright hp 9512 (100015)	OK 1275840 bytes
+2026-12-12T03:34:23Z	data.desi.lbl.gov	fu desi dr1 redrock sv1 bright hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:34:26Z	data.desi.lbl.gov	fu desi dr1 redrock special bright hp 9512 (100015)	FAILED: HTTP 404: '<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.'
+2026-12-12T03:34:51Z	data.desi.lbl.gov	fu desi coadd rows coadd-main-bright-9506.fits target 39632971942068741 (33 range requests)	OK
+2026-12-12T03:34:54Z	data.desi.lbl.gov	fu desi coadd rows coadd-main-bright-11076.fits target 39633244441808344 (33 range requests)	OK
+2026-12-12T03:35:24Z	skyserver.sdss.org	fu sdss photoobj 100015	OK 540 bytes
+2026-12-12T03:35:25Z	skyserver.sdss.org	fu sdss specobj 100015	OK 217 bytes
+2026-12-12T03:36:35Z	irsa.ipac.caltech.edu	fu ztf ztf_target.csv	OK 20286 bytes
+2026-12-12T03:37:31Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797484421137832064.csv	OK 16209 bytes
+2026-12-12T03:37:52Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797484386778092160.csv	OK 8794 bytes
+2026-12-12T03:38:19Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797484661653153152.csv	OK 8832 bytes
+2026-12-12T03:38:45Z	data.sdss.org	fu sdss spectrum spec-10908-58392-0114.fits	OK 216000 bytes
+2026-12-12T03:38:47Z	data.desi.lbl.gov	fu desi null-control search hp 11740 (iwd 1157)	OK 239040 bytes
+2026-12-12T03:38:53Z	svo2.cab.inta-csic.es	fu svo filter SLOAN/SDSS.u	OK 10841 bytes
+2026-12-12T03:38:54Z	svo2.cab.inta-csic.es	fu svo filter SLOAN/SDSS.g	OK 14873 bytes
+2026-12-12T03:38:54Z	svo2.cab.inta-csic.es	fu svo filter SLOAN/SDSS.r	OK 13446 bytes
+2026-12-12T03:38:54Z	svo2.cab.inta-csic.es	fu svo filter SLOAN/SDSS.i	OK 14745 bytes
+2026-12-12T03:38:54Z	svo2.cab.inta-csic.es	fu svo filter SLOAN/SDSS.z	OK 19760 bytes
+2026-12-12T03:38:54Z	svo2.cab.inta-csic.es	fu svo filter GALEX/GALEX.FUV	OK 47506 bytes
+2026-12-12T03:38:55Z	svo2.cab.inta-csic.es	fu svo filter GALEX/GALEX.NUV	OK 121689 bytes
+2026-12-12T03:38:57Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 2600 K logg 5.0	OK 42597499 bytes
+2026-12-12T03:39:00Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 2700 K logg 5.0	OK 40617499 bytes
+2026-12-12T03:39:03Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 2800 K logg 5.0	OK 40617499 bytes
+2026-12-12T03:39:04Z	data.desi.lbl.gov	fu desi null-control search hp 11734 (iwd 1165)	OK 466560 bytes
+2026-12-12T03:39:07Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 2900 K logg 5.0	OK 42597499 bytes
+2026-12-12T03:39:11Z	data.desi.lbl.gov	fu desi coadd rows coadd-main-bright-11740.fits target 39633513275720520 (33 range requests)	OK
+2026-12-12T03:39:13Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 3000 K logg 5.0	OK 42597499 bytes
+2026-12-12T03:39:15Z	data.desi.lbl.gov	fu desi coadd rows coadd-main-bright-11734.fits target 39633511488948078 (33 range requests)	OK
+2026-12-12T03:39:25Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 3100 K logg 5.0	OK 44082499 bytes
+2026-12-12T03:39:28Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 3200 K logg 5.0	OK 44082499 bytes
+2026-12-12T03:39:42Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 3300 K logg 5.0	OK 44082499 bytes
+2026-12-12T03:40:00Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 3400 K logg 5.0	OK 44082499 bytes
+2026-12-12T03:40:24Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 3500 K logg 5.0	OK 44082499 bytes
+2026-12-12T03:40:47Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 3600 K logg 5.0	OK 44082499 bytes
+2026-12-12T03:40:54Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797484348121041664.csv	OK 16814 bytes
+2026-12-12T03:41:08Z	svo2.cab.inta-csic.es	fu svo bt-settl-cifist 3700 K logg 5.0	OK 44082499 bytes
+2026-12-12T03:41:55Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797484661653155200.csv	OK 7061 bytes
+2026-12-12T03:43:42Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797484485560002176.csv	OK 26710 bytes
+2026-12-12T03:44:22Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797481530622497920.csv	OK 18632 bytes
+2026-12-12T03:44:24Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797481534917074048.csv	OK 11417 bytes
+2026-12-12T03:44:45Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_6797484833451847936.csv	OK 5512 bytes
+2026-12-12T03:50:25Z	irsa.ipac.caltech.edu	fu ztf ztf_target.csv	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=300)"))
+2026-12-12T03:55:35Z	irsa.ipac.caltech.edu	fu ztf ztf_target.csv band g	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=120)"))
+2026-12-12T03:55:45Z	data.sdss.org	fu sdss full spectrum spec-7430-57105-0810.fits	OK 866880 bytes
+2026-12-12T03:55:47Z	data.sdss.org	fu sdss full spectrum spec-1669-53433-0054.fits	OK 604800 bytes
+2026-12-12T03:58:48Z	irsa.ipac.caltech.edu	fu ztf probe r	OK 895248 bytes
+2026-12-12T03:58:48Z	irsa.ipac.caltech.edu	fu ztf ztf_target.csv band r	OK 929836 bytes
+2026-12-12T04:00:59Z	irsa.ipac.caltech.edu	fu ztf ztf_target.csv band g	OK 943026 bytes
+2026-12-12T04:03:07Z	vizier.cfa.harvard.edu	fu brown2022 ReadMe	FAILED: HTTP 404: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">\n<html><head>\n<title>404 Not F'
+2026-12-12T04:03:11Z	cdsarc.cds.unistra.fr	fu brown2022 ReadMe	FAILED: HTTP 404: '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, in'
+2026-12-12T04:03:11Z	vizier.cfa.harvard.edu	fu brown2022 all tables cone	OK 5998 bytes
+2026-12-12T04:03:23Z	vizier.cfa.harvard.edu	fu brown2022 meta	OK 7196 bytes
+2026-12-12T04:03:24Z	vizier.cfa.harvard.edu	fu brown2022 J/ApJ/933/94/table1 by ID	OK 4728 bytes
+2026-12-12T04:03:24Z	vizier.cfa.harvard.edu	fu brown2022 J/ApJ/933/94/table2 by ID	OK 2779 bytes
+2026-12-12T04:03:24Z	vizier.cfa.harvard.edu	fu brown2022 J/ApJ/933/94/fig6 by ID	OK 2016 bytes
+2026-12-12T04:03:24Z	export.arxiv.org	fu arxiv search brown2022	OK 755 bytes
+2026-12-12T04:03:37Z	irsa.ipac.caltech.edu	fu ztf ztf_target.csv band r	OK 929836 bytes
+2026-12-12T04:03:38Z	export.arxiv.org	fu arxiv search brown2022 b	OK 2914 bytes
+2026-12-12T04:05:01Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 111572 bytes
+2026-12-12T04:05:01Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 112409 bytes
+2026-12-12T04:05:01Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 113592 bytes
+2026-12-12T04:05:02Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 90334 bytes
+2026-12-12T04:05:02Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 96304 bytes
+2026-12-12T04:05:02Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 84949 bytes
+2026-12-12T04:05:03Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 102597 bytes
+2026-12-12T04:05:03Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 105211 bytes
+2026-12-12T04:05:03Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 99628 bytes
+2026-12-12T04:05:03Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 88502 bytes
+2026-12-12T04:05:03Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 105727 bytes
+2026-12-12T04:05:03Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 83057 bytes
+2026-12-12T04:05:05Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 102199 bytes
+2026-12-12T04:05:05Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 89562 bytes
+2026-12-12T04:05:05Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 96017 bytes
+2026-12-12T04:05:06Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 101477 bytes
+2026-12-12T04:05:06Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 104823 bytes
+2026-12-12T04:05:06Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 97480 bytes
+2026-12-12T04:05:08Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 100877 bytes
+2026-12-12T04:05:08Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 3230	OK 96035 bytes
+2026-12-12T04:05:11Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 74013 bytes
+2026-12-12T04:05:11Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 72785 bytes
+2026-12-12T04:05:11Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 79281 bytes
+2026-12-12T04:05:12Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 69387 bytes
+2026-12-12T04:05:13Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 74121 bytes
+2026-12-12T04:05:13Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 78120 bytes
+2026-12-12T04:05:14Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 98481 bytes
+2026-12-12T04:05:14Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 82247 bytes
+2026-12-12T04:05:14Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 79321 bytes
+2026-12-12T04:05:14Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 62070 bytes
+2026-12-12T04:05:14Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 72659 bytes
+2026-12-12T04:05:14Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 88111 bytes
+2026-12-12T04:05:14Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 79197 bytes
+2026-12-12T04:05:15Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 71013 bytes
+2026-12-12T04:05:16Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 99924 bytes
+2026-12-12T04:05:16Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 101010 bytes
+2026-12-12T04:05:16Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 79182 bytes
+2026-12-12T04:05:16Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 84829 bytes
+2026-12-12T04:05:16Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 74647 bytes
+2026-12-12T04:05:16Z	catalogs.mast.stsci.edu	fu ps1 dr2 detections comparison 1400	OK 79612 bytes
+2026-12-12T04:05:31Z	irsa.ipac.caltech.edu	fu ztf ztf_target.csv band i	OK 157494 bytes
+2026-12-12T04:07:26Z	roman bucket	fu 1006 r0100601002001001002_0001_wfi02_f213	OK 32138067 bytes
+2026-12-12T04:08:05Z	roman bucket	fu 1006 r0100601002001001002_0001_wfi03_f213	OK 31143485 bytes
+2026-12-12T04:08:45Z	roman bucket	fu 1006 r0100601002001001002_0001_wfi05_f213	OK 30551747 bytes
+2026-12-12T04:09:22Z	roman bucket	fu 1006 r0100601002001001002_0001_wfi06_f213	OK 29755292 bytes
+2026-12-12T04:09:51Z	roman bucket	fu 1006 r0100601002001001002_0001_wfi08_f213	OK 26006644 bytes
+2026-12-12T04:09:52Z	irsa.ipac.caltech.edu	fu ztf ztf_cmp_1337971136925733632.csv band g	OK 535316 bytes
+2026-12-12T04:10:18Z	roman bucket	fu 1006 r0100601002001001004_0001_wfi09_f213	OK 24060575 bytes
+2026-12-12T04:10:54Z	roman bucket	fu 1006 r0100601002001001010_0001_wfi03_f213	OK 32158351 bytes
+2026-12-12T04:11:28Z	roman bucket	fu 1006 r0100601002001001010_0001_wfi06_f213	OK 30571947 bytes
+2026-12-12T04:11:47Z	roman bucket	fu 1006 r0100601002001001011_0001_wfi03_f213	OK 31910598 bytes
+2026-12-12T04:12:09Z	irsa.ipac.caltech.edu	fu irsa tap ztf tables	OK 96 bytes
+2026-12-12T04:12:11Z	irsa.ipac.caltech.edu	fu ztf probe by id	OK 449506 bytes
+2026-12-12T04:12:15Z	roman bucket	fu 1006 r0100601002001001020_0001_wfi15_f213	OK 31785994 bytes
+2026-12-12T04:12:38Z	irsa.ipac.caltech.edu	fu irsa tap ztf objects probe	OK 2762 bytes
+2026-12-12T04:12:47Z	roman bucket	fu 1006 r0100601002001001021_0001_wfi06_f213	OK 31169043 bytes
+2026-12-12T04:13:18Z	roman bucket	fu 1006 r0100601002001001024_0001_wfi16_f213	OK 32304132 bytes
+2026-12-12T04:13:20Z	irsa.ipac.caltech.edu	fu ztf objects 3230 r=0.001	OK 716 bytes
+2026-12-12T04:13:49Z	roman bucket	fu 1006 r0100601002001001025_0001_wfi16_f213	OK 32135109 bytes
+2026-12-12T04:14:23Z	roman bucket	fu 1006 r0100601002001001029_0001_wfi03_f213	OK 32269038 bytes
+2026-12-12T04:14:55Z	roman bucket	fu 1006 r0100601002001001030_0001_wfi16_f213	OK 29686986 bytes
+2026-12-12T04:15:27Z	roman bucket	fu 1006 r0100601002001001034_0001_wfi16_f213	OK 31714402 bytes
+2026-12-12T04:15:57Z	roman bucket	fu 1006 r0100601002001001035_0001_wfi16_f213	OK 30822337 bytes
+2026-12-12T04:16:11Z	roman bucket	fu 1006 r0100601002001001035_0001_wfi18_f213	OK 28505774 bytes
+2026-12-12T04:16:31Z	roman bucket	fu 1006 r0100601002001001037_0001_wfi18_f213	OK 26837867 bytes
+2026-12-12T04:16:52Z	roman bucket	fu 1006 r0100601002001001039_0001_wfi06_f213	OK 31370863 bytes
+2026-12-12T04:17:15Z	roman bucket	fu 1006 r0100601002001001041_0001_wfi16_f213	OK 28621548 bytes
+2026-12-12T04:17:32Z	roman bucket	fu 1006 r0100601002001001041_0001_wfi17_f213	OK 26654802 bytes
+2026-12-12T04:17:55Z	roman bucket	fu 1006 r0100601002001001043_0001_wfi16_f213	OK 29576304 bytes
+2026-12-12T04:18:38Z	irsa.ipac.caltech.edu	fu ztf objects 3230 r=0.001	OK 716 bytes
+2026-12-12T04:21:48Z	irsa.ipac.caltech.edu	fu ztf by id ztf_target.csv (1 ids)	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=90)"))
+2026-12-12T04:25:07Z	irsa.ipac.caltech.edu	fu ztf probe by id	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=80)"))
+2026-12-12T04:29:33Z	irsa.ipac.caltech.edu	fu ztf probe by id	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=80)"))
+2026-12-12T04:31:48Z	irsa.ipac.caltech.edu	fu ztf probe by id	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=80)"))
+2026-12-12T04:31:55Z	irsa.ipac.caltech.edu	fu ztf probe by id	OK 449506 bytes
+2026-12-12T04:32:39Z	irsa.ipac.caltech.edu	fu ztf objects 3230 r=0.001	OK 605 bytes
+2026-12-12T04:33:27Z	irsa.ipac.caltech.edu	fu ztf probe by id 681112200003301	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=45)"))
+2026-12-12T04:34:15Z	irsa.ipac.caltech.edu	fu ztf probe by id 680309100015947	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=45)"))
+2026-12-12T04:35:03Z	irsa.ipac.caltech.edu	fu ztf probe by id 681312200007474	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=45)"))
+2026-12-12T04:35:51Z	irsa.ipac.caltech.edu	fu ztf probe by id 680109100003209	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=45)"))
+2026-12-12T04:35:53Z	irsa.ipac.caltech.edu	fu ztf probe by id 680209100005335	OK 449506 bytes
+2026-12-12T04:36:00Z	irsa.ipac.caltech.edu	fu ztf objects 3230 r=0.001	OK 716 bytes
+2026-12-12T04:37:16Z	irsa.ipac.caltech.edu	fu ztf objects 3230 r=0.001	OK 716 bytes
+2026-12-12T04:37:22Z	irsa.ipac.caltech.edu	fu ztf objects 3230 r=0.500	OK 44921 bytes
+2026-12-12T04:46:34Z	roman bucket	fu latent r0100902027001012001_0004_wfi09_f213	OK 1301879 bytes
+2026-12-12T04:46:34Z	roman bucket	fu latent r0100902027001012001_0003_wfi09_f213	OK 1304376 bytes
+2026-12-12T04:46:35Z	roman bucket	fu latent r0100902027001013001_0001_wfi09_f213	OK 1409079 bytes
+2026-12-12T04:46:35Z	roman bucket	fu latent r0100902027001013001_0002_wfi09_f213	OK 1416717 bytes
+2026-12-12T04:46:37Z	roman bucket	fu latent r0100902027001013001_0003_wfi09_f213	OK 1420826 bytes
+2026-12-12T04:46:39Z	roman bucket	fu latent r0100902027001015001_0004_wfi05_f213	OK 1376639 bytes
+2026-12-12T04:46:40Z	roman bucket	fu latent r0100902027001015001_0003_wfi05_f213	OK 1376999 bytes
+2026-12-12T04:46:42Z	roman bucket	fu latent r0100902027001016001_0001_wfi05_f213	OK 1509654 bytes
+2026-12-12T04:46:43Z	roman bucket	fu latent r0100902027001016001_0002_wfi05_f213	OK 1532739 bytes
+2026-12-12T04:46:45Z	roman bucket	fu latent r0100902027001016001_0003_wfi05_f213	OK 1516823 bytes
+2026-12-12T04:46:45Z	roman bucket	fu latent r0100902027001016001_0004_wfi06_f213	OK 1324378 bytes
+2026-12-12T04:46:46Z	roman bucket	fu latent r0100902027001016001_0003_wfi06_f213	OK 1294105 bytes
+2026-12-12T04:46:46Z	roman bucket	fu latent r0100902027001017001_0001_wfi06_f213	OK 1512559 bytes
+2026-12-12T04:46:47Z	roman bucket	fu latent r0100902027001017001_0002_wfi06_f213	OK 1527337 bytes
+2026-12-12T04:46:47Z	roman bucket	fu latent r0100902027001017001_0003_wfi06_f213	OK 1526654 bytes
+2026-12-12T04:46:48Z	roman bucket	fu latent r0100902028001012001_0004_wfi09_f062	OK 244634 bytes
+2026-12-12T04:46:48Z	roman bucket	fu latent r0100902028001012001_0003_wfi09_f062	OK 244323 bytes
+2026-12-12T04:46:48Z	roman bucket	fu latent r0100902028001013001_0001_wfi09_f062	OK 260518 bytes
+2026-12-12T04:46:48Z	roman bucket	fu latent r0100902028001013001_0002_wfi09_f062	OK 265895 bytes
+2026-12-12T04:46:48Z	roman bucket	fu latent r0100902028001013001_0003_wfi09_f062	OK 270372 bytes
+2026-12-12T04:46:49Z	roman bucket	fu latent r0100902028001015001_0004_wfi05_f062	OK 260317 bytes
+2026-12-12T04:46:49Z	roman bucket	fu latent r0100902028001015001_0003_wfi05_f062	OK 236520 bytes
+2026-12-12T04:46:49Z	roman bucket	fu latent r0100902028001016001_0001_wfi05_f062	OK 266573 bytes
+2026-12-12T04:46:49Z	roman bucket	fu latent r0100902028001016001_0002_wfi05_f062	OK 260463 bytes
+2026-12-12T04:46:50Z	roman bucket	fu latent r0100902028001016001_0003_wfi05_f062	OK 266276 bytes
+2026-12-12T04:46:50Z	roman bucket	fu latent r0100902028001016001_0004_wfi06_f062	OK 237653 bytes
+2026-12-12T04:46:50Z	roman bucket	fu latent r0100902028001016001_0003_wfi06_f062	OK 247501 bytes
+2026-12-12T04:46:51Z	roman bucket	fu latent r0100902028001017001_0001_wfi06_f062	OK 263706 bytes
+2026-12-12T04:46:51Z	roman bucket	fu latent r0100902028001017001_0002_wfi06_f062	OK 257489 bytes
+2026-12-12T04:46:51Z	roman bucket	fu latent r0100902028001017001_0003_wfi06_f062	OK 267286 bytes
+2026-12-12T04:46:52Z	roman bucket	fu latent r0100902029001012001_0004_wfi09_f106	OK 634849 bytes
+2026-12-12T04:46:52Z	roman bucket	fu latent r0100902029001012001_0003_wfi09_f106	OK 639218 bytes
+2026-12-12T04:46:53Z	roman bucket	fu latent r0100902029001013001_0001_wfi09_f106	OK 677441 bytes
+2026-12-12T04:46:53Z	roman bucket	fu latent r0100902029001013001_0002_wfi09_f106	OK 666665 bytes
+2026-12-12T04:46:54Z	roman bucket	fu latent r0100902029001013001_0003_wfi09_f106	OK 674956 bytes
+2026-12-12T04:46:54Z	roman bucket	fu latent r0100902029001015001_0004_wfi05_f106	OK 653966 bytes
+2026-12-12T04:46:55Z	roman bucket	fu latent r0100902029001015001_0003_wfi05_f106	OK 667344 bytes
+2026-12-12T04:46:55Z	roman bucket	fu latent r0100902029001016001_0001_wfi05_f106	OK 671530 bytes
+2026-12-12T04:46:56Z	roman bucket	fu latent r0100902029001016001_0002_wfi05_f106	OK 665260 bytes
+2026-12-12T04:46:56Z	roman bucket	fu latent r0100902029001016001_0003_wfi05_f106	OK 682098 bytes
+2026-12-12T04:46:56Z	roman bucket	fu latent r0100902029001016001_0004_wfi06_f106	OK 575777 bytes
+2026-12-12T04:46:57Z	roman bucket	fu latent r0100902029001016001_0003_wfi06_f106	OK 572250 bytes
+2026-12-12T04:46:57Z	roman bucket	fu latent r0100902029001017001_0001_wfi06_f106	OK 663088 bytes
+2026-12-12T04:46:58Z	roman bucket	fu latent r0100902029001017001_0002_wfi06_f106	OK 763960 bytes
+2026-12-12T04:46:58Z	roman bucket	fu latent r0100902029001017001_0003_wfi06_f106	OK 651453 bytes
+2026-12-12T04:46:59Z	roman bucket	fu latent r0100902030001012001_0004_wfi09_f129	OK 768982 bytes
+2026-12-12T04:47:00Z	roman bucket	fu latent r0100902030001012001_0003_wfi09_f129	OK 762381 bytes
+2026-12-12T04:47:00Z	roman bucket	fu latent r0100902030001013001_0001_wfi09_f129	OK 790735 bytes
+2026-12-12T04:47:01Z	roman bucket	fu latent r0100902030001013001_0002_wfi09_f129	OK 807872 bytes
+2026-12-12T04:47:01Z	roman bucket	fu latent r0100902030001013001_0003_wfi09_f129	OK 801219 bytes
+2026-12-12T04:47:02Z	roman bucket	fu latent r0100902030001015001_0004_wfi05_f129	OK 790949 bytes
+2026-12-12T04:47:03Z	roman bucket	fu latent r0100902030001015001_0003_wfi05_f129	OK 791731 bytes
+2026-12-12T04:47:04Z	roman bucket	fu latent r0100902030001016001_0001_wfi05_f129	OK 822295 bytes
+2026-12-12T04:47:05Z	roman bucket	fu latent r0100902030001016001_0002_wfi05_f129	OK 815929 bytes
+2026-12-12T04:47:06Z	roman bucket	fu latent r0100902030001016001_0003_wfi05_f129	OK 815073 bytes
+2026-12-12T04:47:06Z	roman bucket	fu latent r0100902030001016001_0004_wfi06_f129	OK 667400 bytes
+2026-12-12T04:47:07Z	roman bucket	fu latent r0100902030001016001_0003_wfi06_f129	OK 663240 bytes
+2026-12-12T04:47:08Z	roman bucket	fu latent r0100902030001017001_0001_wfi06_f129	OK 777719 bytes
+2026-12-12T04:47:08Z	roman bucket	fu latent r0100902030001017001_0002_wfi06_f129	OK 777661 bytes
+2026-12-12T04:47:09Z	roman bucket	fu latent r0100902030001017001_0003_wfi06_f129	OK 778982 bytes
+2026-12-12T04:47:10Z	roman bucket	fu latent r0100902031001012001_0004_wfi09_f158	OK 971533 bytes
+2026-12-12T04:47:10Z	roman bucket	fu latent r0100902031001012001_0003_wfi09_f158	OK 991784 bytes
+2026-12-12T04:47:11Z	roman bucket	fu latent r0100902031001013001_0001_wfi09_f158	OK 1056869 bytes
+2026-12-12T04:47:12Z	roman bucket	fu latent r0100902031001013001_0002_wfi09_f158	OK 1057090 bytes
+2026-12-12T04:47:12Z	roman bucket	fu latent r0100902031001013001_0003_wfi09_f158	OK 1060684 bytes
+2026-12-12T04:47:13Z	roman bucket	fu latent r0100902031001015001_0004_wfi05_f158	OK 984464 bytes
+2026-12-12T04:47:14Z	roman bucket	fu latent r0100902031001015001_0003_wfi05_f158	OK 978597 bytes
+2026-12-12T04:47:15Z	roman bucket	fu latent r0100902031001016001_0001_wfi05_f158	OK 1090763 bytes
+2026-12-12T04:47:16Z	roman bucket	fu latent r0100902031001016001_0002_wfi05_f158	OK 1084050 bytes
+2026-12-12T04:47:17Z	roman bucket	fu latent r0100902031001016001_0003_wfi05_f158	OK 1075716 bytes
+2026-12-12T04:47:18Z	roman bucket	fu latent r0100902031001016001_0004_wfi06_f158	OK 833353 bytes
+2026-12-12T04:47:19Z	roman bucket	fu latent r0100902031001016001_0003_wfi06_f158	OK 835369 bytes
+2026-12-12T04:47:20Z	roman bucket	fu latent r0100902031001017001_0001_wfi06_f158	OK 1021819 bytes
+2026-12-12T04:47:21Z	roman bucket	fu latent r0100902031001017001_0002_wfi06_f158	OK 1029012 bytes
+2026-12-12T04:47:21Z	roman bucket	fu latent r0100902031001017001_0003_wfi06_f158	OK 1022458 bytes
+2026-12-12T04:47:22Z	roman bucket	fu latent r0100902032001012001_0004_wfi09_f184	OK 1884554 bytes
+2026-12-12T04:47:23Z	roman bucket	fu latent r0100902032001012001_0003_wfi09_f184	OK 1929049 bytes
+2026-12-12T04:47:25Z	roman bucket	fu latent r0100902032001013001_0001_wfi09_f184	OK 2036128 bytes
+2026-12-12T04:47:27Z	roman bucket	fu latent r0100902032001013001_0002_wfi09_f184	OK 2018770 bytes
+2026-12-12T04:47:29Z	roman bucket	fu latent r0100902032001013001_0003_wfi09_f184	OK 2012699 bytes
+2026-12-12T04:47:30Z	roman bucket	fu latent r0100902032001015001_0004_wfi05_f184	OK 1942933 bytes
+2026-12-12T04:47:32Z	roman bucket	fu latent r0100902032001015001_0003_wfi05_f184	OK 1937219 bytes
+2026-12-12T04:47:34Z	roman bucket	fu latent r0100902032001016001_0001_wfi05_f184	OK 2113289 bytes
+2026-12-12T04:47:35Z	roman bucket	fu latent r0100902032001016001_0002_wfi05_f184	OK 2106699 bytes
+2026-12-12T04:47:36Z	roman bucket	fu latent r0100902032001016001_0003_wfi05_f184	OK 2090667 bytes
+2026-12-12T04:47:37Z	roman bucket	fu latent r0100902032001016001_0004_wfi06_f184	OK 1891037 bytes
+2026-12-12T04:47:39Z	roman bucket	fu latent r0100902032001016001_0003_wfi06_f184	OK 1814548 bytes
+2026-12-12T04:47:42Z	roman bucket	fu latent r0100902032001017001_0001_wfi06_f184	OK 2032391 bytes
+2026-12-12T04:47:45Z	roman bucket	fu latent r0100902032001017001_0002_wfi06_f184	OK 2060216 bytes
+2026-12-12T04:47:46Z	roman bucket	fu latent r0100902032001017001_0003_wfi06_f184	OK 2043295 bytes
+2026-12-12T04:47:47Z	roman bucket	fu latent r0100902033001012001_0004_wfi09_f146	OK 1015114 bytes
+2026-12-12T04:47:47Z	roman bucket	fu latent r0100902033001012001_0003_wfi09_f146	OK 1016862 bytes
+2026-12-12T04:47:47Z	roman bucket	fu latent r0100902033001013001_0001_wfi09_f146	OK 1089011 bytes
+2026-12-12T04:47:48Z	roman bucket	fu latent r0100902033001013001_0002_wfi09_f146	OK 1089123 bytes
+2026-12-12T04:47:49Z	roman bucket	fu latent r0100902033001013001_0003_wfi09_f146	OK 1092085 bytes
+2026-12-12T04:47:50Z	roman bucket	fu latent r0100902033001015001_0004_wfi05_f146	OK 1006687 bytes
+2026-12-12T04:47:51Z	roman bucket	fu latent r0100902033001015001_0003_wfi05_f146	OK 1008233 bytes
+2026-12-12T04:47:52Z	roman bucket	fu latent r0100902033001016001_0001_wfi05_f146	OK 1105617 bytes
+2026-12-12T04:47:53Z	roman bucket	fu latent r0100902033001016001_0002_wfi05_f146	OK 1098614 bytes
+2026-12-12T04:47:55Z	roman bucket	fu latent r0100902033001016001_0003_wfi05_f146	OK 1107127 bytes
+2026-12-12T04:47:55Z	roman bucket	fu latent r0100902033001016001_0004_wfi06_f146	OK 887599 bytes
+2026-12-12T04:47:56Z	roman bucket	fu latent r0100902033001016001_0003_wfi06_f146	OK 879646 bytes
+2026-12-12T04:47:56Z	roman bucket	fu latent r0100902033001017001_0001_wfi06_f146	OK 1041378 bytes
+2026-12-12T04:47:58Z	roman bucket	fu latent r0100902033001017001_0002_wfi06_f146	OK 1052167 bytes
+2026-12-12T04:47:59Z	roman bucket	fu latent r0100902033001017001_0003_wfi06_f146	OK 1042547 bytes
+2026-12-12T04:47:59Z	roman bucket	fu latent r0100902034001012001_0004_wfi09_f087	OK 483399 bytes
+2026-12-12T04:47:59Z	roman bucket	fu latent r0100902034001012001_0003_wfi09_f087	OK 487699 bytes
+2026-12-12T04:48:00Z	roman bucket	fu latent r0100902034001013001_0001_wfi09_f087	OK 515404 bytes
+2026-12-12T04:48:00Z	roman bucket	fu latent r0100902034001013001_0002_wfi09_f087	OK 523159 bytes
+2026-12-12T04:48:00Z	roman bucket	fu latent r0100902034001013001_0003_wfi09_f087	OK 517700 bytes
+2026-12-12T04:48:01Z	roman bucket	fu latent r0100902034001015001_0004_wfi05_f087	OK 511036 bytes
+2026-12-12T04:48:01Z	roman bucket	fu latent r0100902034001015001_0003_wfi05_f087	OK 484232 bytes
+2026-12-12T04:48:01Z	roman bucket	fu latent r0100902034001016001_0001_wfi05_f087	OK 524365 bytes
+2026-12-12T04:48:02Z	roman bucket	fu latent r0100902034001016001_0002_wfi05_f087	OK 534194 bytes
+2026-12-12T04:48:02Z	roman bucket	fu latent r0100902034001016001_0003_wfi05_f087	OK 522201 bytes
+2026-12-12T04:48:02Z	roman bucket	fu latent r0100902034001016001_0004_wfi06_f087	OK 450143 bytes
+2026-12-12T04:48:03Z	roman bucket	fu latent r0100902034001016001_0003_wfi06_f087	OK 443536 bytes
+2026-12-12T04:48:03Z	roman bucket	fu latent r0100902034001017001_0001_wfi06_f087	OK 507980 bytes
+2026-12-12T04:48:04Z	roman bucket	fu latent r0100902034001017001_0002_wfi06_f087	OK 487504 bytes
+2026-12-12T04:48:04Z	roman bucket	fu latent r0100902034001017001_0003_wfi06_f087	OK 509849 bytes
+2026-12-12T04:48:42Z	data.desi.lbl.gov	fu desi same-exposure fibres coadd-main-bright-9506.fits (84 range requests)	OK
+2026-12-12T04:50:59Z	irsa.ipac.caltech.edu	fu ztf cmp681212200007377 band r	OK 908555 bytes
+2026-12-12T04:51:31Z	irsa.ipac.caltech.edu	fu ztf cmp681212200028647 band r	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=420)"))
+2026-12-12T04:51:31Z	irsa.ipac.caltech.edu	fu ztf cmp681212200007377 band g	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=420)"))
+2026-12-12T04:51:31Z	irsa.ipac.caltech.edu	fu ztf cmp681212200028647 band g	FAILED: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=420)"))
+2026-12-12T04:55:25Z	irsa.ipac.caltech.edu	fu ztf cmp681212200006916 band r	OK 931490 bytes
+2026-12-12T04:56:26Z	irsa.ipac.caltech.edu	fu ztf cmp681212200023445 band r	OK 896298 bytes
+2026-12-12T04:56:38Z	irsa.ipac.caltech.edu	fu ztf cmp681212200006916 band g	OK 884288 bytes
+2026-12-12T04:59:43Z	data.desi.lbl.gov	fu desi same-exposure fibres coadd-main-bright-11076.fits (54 range requests)	OK
+2026-12-12T05:00:04Z	irsa.ipac.caltech.edu	fu ztf cmp681212200016461 band g	OK 631194 bytes
+2026-12-12T05:03:36Z	data.desi.lbl.gov	fu desi same-exposure fibres coadd-main-bright-9506.fits (146 range requests)	OK
+2026-12-12T05:03:39Z	irsa.ipac.caltech.edu	fu ztf cmp681212200016423 band r	OK 930104 bytes
+2026-12-12T05:03:39Z	irsa.ipac.caltech.edu	fu ztf cmp681212200023445 band g	OK 547682 bytes
+2026-12-12T05:03:52Z	irsa.ipac.caltech.edu	fu ztf cmp681212200006719 band g	OK 707089 bytes
+2026-12-12T05:03:53Z	irsa.ipac.caltech.edu	fu ztf cmp681212200016461 band r	OK 937310 bytes
+2026-12-12T05:03:56Z	irsa.ipac.caltech.edu	fu ztf cmp681212200016423 band g	OK 914795 bytes
+2026-12-12T05:03:57Z	irsa.ipac.caltech.edu	fu ztf cmp681212200006719 band r	OK 915601 bytes
+2026-12-12T05:04:00Z	irsa.ipac.caltech.edu	fu ztf cmp681212200006652 band g	OK 535316 bytes
+2026-12-12T05:04:01Z	irsa.ipac.caltech.edu	fu ztf cmp681212200006621 band g	OK 797833 bytes
+2026-12-12T05:04:02Z	irsa.ipac.caltech.edu	fu ztf cmp681212200006652 band r	OK 913110 bytes
+2026-12-12T05:04:04Z	irsa.ipac.caltech.edu	fu ztf cmp681212200006621 band r	OK 916239 bytes
+2026-12-12T05:04:07Z	irsa.ipac.caltech.edu	fu ztf cmp681212200007473 band g	OK 551284 bytes
+2026-12-12T05:04:08Z	irsa.ipac.caltech.edu	fu ztf cmp681212200007473 band r	OK 905552 bytes
+2026-12-12T05:05:37Z	irsa.ipac.caltech.edu	fu ztf objects 1400 r=0.001	OK 391 bytes
+2026-12-12T05:05:47Z	irsa.ipac.caltech.edu	fu ztf objects 1400 r=0.500	OK 22990 bytes
+2026-12-12T05:05:51Z	irsa.ipac.caltech.edu	fu ztf target band r	OK 207030 bytes
+2026-12-12T05:05:52Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006675 band g	OK 245948 bytes
+2026-12-12T05:05:52Z	irsa.ipac.caltech.edu	fu ztf target band g	OK 272571 bytes
+2026-12-12T05:05:53Z	irsa.ipac.caltech.edu	fu ztf target band i	OK 54970 bytes
+2026-12-12T05:05:56Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006747 band g	OK 102309 bytes
+2026-12-12T05:05:56Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006675 band r	OK 219377 bytes
+2026-12-12T05:05:56Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006747 band r	OK 209314 bytes
+2026-12-12T05:05:58Z	irsa.ipac.caltech.edu	fu ztf cmp757214400013852 band g	OK 110123 bytes
+2026-12-12T05:06:01Z	irsa.ipac.caltech.edu	fu ztf cmp757214400013598 band g	OK 72357 bytes
+2026-12-12T05:06:01Z	irsa.ipac.caltech.edu	fu ztf cmp757214400013852 band r	OK 174240 bytes
+2026-12-12T05:06:02Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006632 band g	OK 246123 bytes
+2026-12-12T05:06:02Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006632 band r	OK 227438 bytes
+2026-12-12T05:06:05Z	irsa.ipac.caltech.edu	fu ztf cmp757214400019765 band g	OK 138749 bytes
+2026-12-12T05:06:06Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006455 band g	OK 198779 bytes
+2026-12-12T05:06:06Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006455 band r	OK 213867 bytes
+2026-12-12T05:06:06Z	irsa.ipac.caltech.edu	fu ztf cmp757214400013598 band r	OK 218235 bytes
+2026-12-12T05:06:11Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006819 band r	OK 218159 bytes
+2026-12-12T05:06:11Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006916 band g	OK 209175 bytes
+2026-12-12T05:06:11Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006819 band g	OK 147891 bytes
+2026-12-12T05:06:12Z	irsa.ipac.caltech.edu	fu ztf cmp757214400019765 band r	OK 229548 bytes
+2026-12-12T05:06:14Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006304 band g	OK 149414 bytes
+2026-12-12T05:06:15Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006304 band r	OK 234551 bytes
+2026-12-12T05:06:15Z	irsa.ipac.caltech.edu	fu ztf cmp757214400006916 band r	OK 230413 bytes
+2026-12-12T05:06:40Z	irsa.ipac.caltech.edu	fu ztf objects 3230 r=0.001	OK 716 bytes
+2026-12-12T05:06:46Z	irsa.ipac.caltech.edu	fu ztf objects 3230 r=0.500	OK 44921 bytes
+2026-12-12T05:06:51Z	irsa.ipac.caltech.edu	fu ztf cmp681212200007377 band g	OK 833045 bytes
+2026-12-12T05:06:52Z	irsa.ipac.caltech.edu	fu ztf cmp681212200028647 band g	OK 614052 bytes
+2026-12-12T05:06:54Z	irsa.ipac.caltech.edu	fu ztf cmp681212200028647 band r	OK 917127 bytes
