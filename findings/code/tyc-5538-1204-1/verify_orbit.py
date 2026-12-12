@@ -1,6 +1,6 @@
 """Standalone physics verification for TYC 5538-1204-1 (Gaia DR4 3529644118588281344).
 
-Recomputes the astrometric mass function, minimum dark companion mass,
+Recomputes the astrometric mass function, companion mass if dark,
 predicted radial-velocity semi-amplitude, and observed Gaia DR4 RV consistency
 from public Gaia DR4 astrometry and epoch RVs.
 """
@@ -76,11 +76,12 @@ def orbit_signal(transits, orb):
 
 def main() -> None:
     data = json.loads((Path(__file__).resolve().parent / "results.json").read_text())
-    gs = data["gaia_dr4_static"]
     orb = data["gaia_dr4_nss_two_body_orbit"]
     rv = data["rv_epochs"]
 
-    plx = gs["parallax_mas"]
+    # The superseded raw-parallax calculation is preserved in results.json.
+    inputs = data["corrected_inputs"]
+    plx = inputs["parallax_mas"]
     p_days = orb["period_days"]
     e = orb["eccentricity"]
     inc_rad = math.radians(orb["inclination_deg"])
@@ -88,8 +89,8 @@ def main() -> None:
 
     # Astrometric mass function f_ast = (a0 / plx)^3 / (P_yr)^2
     f_ast = ((a0 / plx) ** 3) / ((p_days / 365.25) ** 2)
-    m1 = 1.21  # Mamajek dwarf sequence at M_G = 3.68, BP-RP = 0.68
-    m2_min = solve_companion_mass(f_ast, m1)
+    m1 = inputs["m1_msun"]
+    m2_dark = solve_companion_mass(f_ast, m1)
 
     # Predicted RV semi-amplitude K1 assuming negligible companion light
     a1_au = a0 / plx
@@ -107,11 +108,11 @@ def main() -> None:
     signal_rms = math.sqrt(sum(x * x for x in signal) / len(signal))
 
     print(f"Object: {data['name']} (Gaia DR4 {data['source_id']})")
-    print(f"  Parallax: {plx:.4f} +/- {gs['parallax_error_mas']:.4f} mas (d = {1000.0/plx:.1f} pc)")
+    print(f"  Corrected parallax: {plx:.5f} mas (d = {1000.0/plx:.1f} pc, a0 = {a1_au:.3f} au)")
     print(f"  Orbit: P = {p_days:.1f} d, e = {e:.3f}, i = {orb['inclination_deg']:.2f} deg, a0 = {a0:.3f} mas")
     print(f"  Along-scan RMS collapse (5-param single-star -> orbit): {rms_single:.4f} -> {rms_orbit:.4f} mas ({rms_ratio:.1f}x; chi2/dof {chi2_single:.0f} -> {chi2_orbit:.2f}; published orbit held fixed)")
     print(f"  Astrometric mass function f_ast = {f_ast:.4f} M_sun")
-    print(f"  Min dark companion mass (M1={m1:.2f} M_sun): M2_min = {m2_min:.2f} M_sun")
+    print(f"  Mass if dark (M1={m1:.3f} +/- {inputs['m1_sigma_msun']:.3f} M_sun): M2 = {m2_dark:.2f} M_sun")
     print(f"  Predicted astrometric K1 = {k1_pred:.2f} km/s (2*K1 = {2*k1_pred:.2f} km/s)")
     print(f"  Observed Gaia DR4 RV ({rv['n_valid']} valid epochs): peak-to-peak = {rv_ptp:.2f} km/s")
 

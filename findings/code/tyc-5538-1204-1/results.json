@@ -155,7 +155,16 @@
     "galex_fuv": null,
     "galex_nuv": 16.751
   },
-  "ephemeris": {
+  "corrected_inputs": {
+    "epoch_mjd": 57936.375,
+    "parallax_mas": 1.791953551,
+    "parallax_method": "Gaia DR4 orbital parallax minus the full tentative parallax bias",
+    "m1_msun": 1.1441163,
+    "m1_sigma_msun": 0.086,
+    "m1_source": "Gaia DR4 nss_masses"
+  },
+  "superseded_raw_parallax_ephemeris": {
+    "note": "Only the dates and their uncertainties carry over. The velocity scale and masses below use the original raw parallax.",
     "status": "ok",
     "K1_kms": 13.555754213660295,
     "delta_rv_kms": 27.11150842732059,
@@ -197,7 +206,7 @@
       "node_ambiguity_resolved": true
     }
   },
-  "mass_and_light": {
+  "superseded_raw_parallax_mass_and_light": {
     "m1_msun": 1.21,
     "m1_provenance": "Mamajek dwarf sequence at Gaia DR4 M_G=3.68, BP-RP=0.676",
     "f_ast_msun": 0.4864,
