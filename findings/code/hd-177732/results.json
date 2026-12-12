@@ -3986,7 +3986,7 @@
     "m1_lower_msun": 0.7396038,
     "m1_upper_msun": 0.76600033,
     "m1_ref": "IsocLum_A0map_MHspec",
-    "m1_provenance": "Gaia DR4 nss_masses (isochrone, luminosity and spectroscopic metallicity). DR3 FLAME gives 1.14; Tokovinin (2014) adopted 1.25.",
+    "m1_provenance": "Gaia DR4 nss_masses (isochrone, luminosity and spectroscopic metallicity). Gaia DR3 provides no FLAME mass for this source.",
     "nss_masses_m2_msun": 0.35095778,
     "nss_masses_m2_lower_msun": 0.3368233,
     "nss_masses_m2_upper_msun": 0.3649122,
