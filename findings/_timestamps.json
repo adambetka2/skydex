@@ -2890,6 +2890,10 @@
       "at": "2026-12-12T05:56:49Z",
       "sha": "36bf7f0"
     },
+    "roman-commissioning-tde-search-null/correction-single-pixel-artefacts": {
+      "at": "2026-12-12T05:57:57Z",
+      "sha": "9ac7b72"
+    },
     "roman-cosmos-distant-object-ct1/companion-limit": {
       "at": "2026-12-12T02:37:29Z",
       "sha": "14b838a"
@@ -3073,6 +3077,9 @@
       "findings/followups/roman-1083-tnos-mpc-2026-12-10/assets/second-batch/PBR312_pixcheck.webp",
       "findings/followups/roman-1083-tnos-mpc-2026-12-10/assets/second-batch/PBR327_pixcheck.webp",
       "findings/followups/roman-1083-tnos-mpc-2026-12-10/assets/second-batch/PBR603_pixcheck.webp"
+    ],
+    "roman-commissioning-tde-search-null/correction-single-pixel-artefacts": [
+      "findings/followups/roman-commissioning-tde-search-null/assets/correction-single-pixel-artefacts/pixel_frames.webp"
     ],
     "roman-cosmos-distant-object-ct1/companion-limit": [
       "findings/followups/roman-cosmos-distant-object-ct1/assets/companion-limit/ct1_companion_stacks.webp"
