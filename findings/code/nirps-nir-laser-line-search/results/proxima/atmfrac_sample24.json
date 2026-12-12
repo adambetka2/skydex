@@ -1,0 +1,6 @@
+{
+ "epochs": 24,
+ "atm_lt_0.9_frac_Y": 0.111,
+ "atm_lt_0.9_frac_J": 0.148,
+ "atm_lt_0.9_frac_H": 0.175
+}

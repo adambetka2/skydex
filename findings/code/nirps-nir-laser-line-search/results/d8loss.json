@@ -1,0 +1,92 @@
+{
+ "proxima": {
+  "ref": "barnard",
+  "grid_um": [
+   0.9661,
+   1.9231
+  ],
+  "searched_frac": 0.7884,
+  "searched_um": [
+   0.9747,
+   1.795
+  ],
+  "n_tested": 169175,
+  "ref_line10_frac": 0.166,
+  "A50": 0.2251,
+  "hidden_frac_A50": 0.122,
+  "A90": 0.9434,
+  "hidden_frac_A90": 0.006
+ },
+ "gj581": {
+  "ref": "barnard",
+  "grid_um": [
+   0.9661,
+   1.9231
+  ],
+  "searched_frac": 0.7922,
+  "searched_um": [
+   0.9747,
+   1.795
+  ],
+  "n_tested": 169832,
+  "ref_line10_frac": 0.168,
+  "A50": 0.1051,
+  "hidden_frac_A50": 0.135,
+  "A90": 0.279,
+  "hidden_frac_A90": 0.027
+ },
+ "gj317": {
+  "ref": "barnard",
+  "grid_um": [
+   0.9661,
+   1.9231
+  ],
+  "searched_frac": 0.7738,
+  "searched_um": [
+   0.9747,
+   1.795
+  ],
+  "n_tested": 166212,
+  "ref_line10_frac": 0.165,
+  "A50": 0.1292,
+  "hidden_frac_A50": 0.093,
+  "A90": 0.3157,
+  "hidden_frac_A90": 0.02
+ },
+ "l98-59": {
+  "ref": "barnard",
+  "grid_um": [
+   0.9661,
+   1.9231
+  ],
+  "searched_frac": 0.7464,
+  "searched_um": [
+   0.9747,
+   1.795
+  ],
+  "n_tested": 161257,
+  "ref_line10_frac": 0.159,
+  "A50": 0.1006,
+  "hidden_frac_A50": 0.146,
+  "A90": 0.3594,
+  "hidden_frac_A90": 0.016
+ },
+ "barnard_all": {
+  "ref": "proxima",
+  "grid_um": [
+   0.9661,
+   1.9231
+  ],
+  "searched_frac": 0.7967,
+  "searched_um": [
+   0.9747,
+   1.795
+  ],
+  "n_tested": 170132,
+  "ref_line10_frac": 0.311,
+  "A50": 0.1333,
+  "hidden_frac_A50": 0.169,
+  "A90": 0.3866,
+  "hidden_frac_A90": 0.024
+ }
+}
