@@ -3006,6 +3006,10 @@
       "at": "2026-12-11T03:09:48Z",
       "sha": "3359ea2"
     },
+    "wisea-j010754-cassiopeia-midir-outburst/spherex-dr1-l2-spectrum-2025-2026": {
+      "at": "2026-12-12T06:00:07Z",
+      "sha": "b728d4a"
+    },
     "wisea-j053441-auriga-class1-fader/spherex-dr1-l2-spectrum-2025-2026": {
       "at": "2026-12-12T05:57:35Z",
       "sha": "97742fb"
@@ -3121,6 +3125,9 @@
     ],
     "wise-warm-dust-sun-like-stars/archival-plates": [
       "findings/followups/wise-warm-dust-sun-like-stars/assets/archival-plates/plates_lightcurves.png"
+    ],
+    "wisea-j010754-cassiopeia-midir-outburst/spherex-dr1-l2-spectrum-2025-2026": [
+      "findings/followups/wisea-j010754-cassiopeia-midir-outburst/assets/spherex-dr1-l2-spectrum-2025-2026/spherex_followup_figure.webp"
     ],
     "wisea-j053441-auriga-class1-fader/spherex-dr1-l2-spectrum-2025-2026": [
       "findings/followups/wisea-j053441-auriga-class1-fader/assets/spherex-dr1-l2-spectrum-2025-2026/spherex_followup_figure.webp"
