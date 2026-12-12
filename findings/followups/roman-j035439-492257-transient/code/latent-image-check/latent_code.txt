@@ -1,0 +1,1001 @@
+# Scripts of the latent-image check, concatenated. Split at the lines '### <file name>' and run from the project root.
+# Order of use: latent_l1list.py, latent_plan.py, latent_read.py (through latent_gate.sh), latent_shape.py, latent_verdict.py, then t2latent_notes.py.
+
+### latent_plan.py   (Plan: time-ordered list of every exposure with Level 2 products (53 programs), the detection exposures and their one and two predecessors)
+"""Plan of the predecessor-exposure (latent image) check for eleven published objects.
+1. Release-wide exposure list in time order: every exposure that has an L2 _wcs.asdf in the bucket listing (any program and
+   element, imaging, dispersed, dark), ordered by the start time of its visit (release visit index) and its exposure number.
+2. Detection exposures of each object (the exposures that carry the claimed signal or excess) with the detector pixel under it.
+3. For each, the one and two exposures taken immediately before on the instrument, with the start-to-start and end-to-start gap in
+   minutes, the pointing step of that detector (arcsec) and the roll difference, from that detector's _wcs.asdf.
+usage: latent_plan.py -> work/transients2/latent/{order.csv, detections.csv, plan.csv, plan.txt, timeline_a.csv}"""
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[k] = "1"
+import re, sys, json, numpy as np, pandas as pd
+sys.path.insert(0, "code/transients2"); import cls_cover as C
+from astropy.time import Time
+ONLY = sys.argv[1].split(",") if len(sys.argv) > 1 else []; CAP = int(sys.argv[2]) if len(sys.argv) > 2 else None; SUF = "_" + sys.argv[3] if len(sys.argv) > 3 else ""   # supplement: latent_plan.py <objects> <cap> <suffix>
+W = "work/transients2/latent/"; os.makedirs(W, exist_ok=True); S = "skydex_repo/findings/code/"; CL = "work/transients2/cls/"
+out = open(W + "plan%s.txt" % SUF, "w")
+def P(*a):
+    s = " ".join(str(x) for x in a); print(s, flush=True); out.write(s + "\n"); out.flush()
+# ---------- 1. time-ordered exposure list
+rows = []
+for l in open("work/transients/followup/third/keys_wcs.tsv"):
+    m = re.match(r"roman/public/(\d+)/L2/(r\d{19})_(\d{4})_wfi(\d\d)_(\w+?)_wcs\.asdf", l)
+    if m: rows.append((m.group(1), m.group(2), int(m.group(3)), int(m.group(4)), m.group(5)))
+K = pd.DataFrame(rows, columns=["prog", "visit", "n", "det", "filt"])
+X = K.groupby(["prog", "visit", "n", "filt"]).det.agg(lambda v: " ".join("%02d" % d for d in sorted(set(v)))).reset_index().rename(columns={"det": "dets"})
+V = pd.read_csv("work/transients/followup/third/roman_visit_index.csv", dtype={"prog": str}); V["t"] = Time(list(V.start), scale="utc").mjd
+vs = V.groupby("visit").agg(t_first=("t", "min"), t_last=("t", "max"), etype=("exposure_type", "first"), ra1=("ra_ref", "first"), dec1=("dec_ref", "first"), roll1=("roll_ref", "first")).reset_index()
+X = X.merge(vs, on="visit", how="left"); P("exposures with an L2 wcs file: %d in %d visits of %d programs; visits without a start time in the visit index: %d" % (len(X), X.visit.nunique(), X.prog.nunique(), X.t_first.isna().sum()))
+X = X.sort_values(["t_first", "visit", "n"]).reset_index(drop=True); X["i"] = np.arange(len(X)); X["name"] = X.visit + "_" + X.n.map("%04d".__mod__)
+v2 = vs.sort_values("t_first").reset_index(drop=True); P("visits whose last exposure starts after the next visit's first (overlap in the ordering): %d of %d" % (int((v2.t_last.values[:-1] > v2.t_first.values[1:]).sum()), len(v2)))
+g = X.groupby("visit").n.agg(["min", "max", "count"]); P("visits with a missing exposure number (min..max not all present): %d; visits not starting at exposure 1: %d" % (int(((g["max"] - g["min"] + 1) != g["count"]).sum()), int((g["min"] != 1).sum())))
+P("elements:", X.filt.value_counts().to_dict())
+if os.path.exists(W + "l1_exposures.csv"):
+    L1 = pd.read_csv(W + "l1_exposures.csv", dtype={"prog": str}); a = set(zip(L1.visit, L1.n)); b = set(zip(X.visit, X.n))
+    P("L1 (uncal) listing: %d exposures; with L1 but no L2 wcs: %d; with L2 wcs but no L1: %d" % (len(a), len(a - b), len(b - a)))
+    if len(a - b): pd.DataFrame(sorted(a - b), columns=["visit", "n"]).to_csv(W + "l1_only.csv", index=False)
+else: P("L1 listing not available when this plan was made")
+if not ONLY: X.to_csv(W + "order.csv", index=False)
+IDX = {(r.visit, r.n): r.i for r in X.itertuples()}
+# ---------- 2. detection exposures
+D = []
+def add(obj, entry, prog, exp, det, filt, x, y, sig, esig, base, note=""):
+    D.append(dict(obj=obj, entry=entry, prog=str(prog), exp=exp, det=int(det), filt=filt.lower(), x=float(x), y=float(y), signal=sig, esignal=esig, baseline=base, note=note))
+MINE = [("T03", "roman-j035439-492257-transient", "T03/forced.csv", "T03", ["2026-10-11"], 99),
+        ("G1089_T01", "roman-j034215-471306-transient", "g1089_t01/forced.csv", "G1089_T01", ["2026-11-16", "2026-11-17"], 3),
+        ("C1020_T14", "roman-j092338-265538-transient", "vet_c1020/forced.csv", "C1020_T14", ["2026-10-24", "2026-11-01"], 99),
+        ("C1020_T16", "roman-j092348-265845-transient", "vet_c1020/forced.csv", "C1020_T16", ["2026-11-01"], 99),
+        ("C1049_T07", "roman-j095945p022342-transient", "cosmos_t/forced.csv", "C1049_T07", ["2026-11-12", "2026-12-08"], 99),
+        ("C1049_T08", "roman-j100103p022338-transient", "cosmos_t/forced.csv", "C1049_T08", ["2026-12-08"], 99),
+        ("P1084_T57", "roman-j174023p730300-transient", "p1084_t/forced.csv", "P1084_T57", ["2026-10-29", "2026-11-06", "2026-12-01", "2026-12-07"], 99),
+        ("P1084_T60", "roman-j173931p725738-transient", "p1084_t/forced.csv", "P1084_T60", ["2026-10-29", "2026-11-06", "2026-12-01", "2026-12-06", "2026-12-07"], 99),
+        ("CTRL_T67", "(control: known latent image, not published)", "vet_p1084_x/forced.csv", "P1084_T67", ["2026-12-01"], 99),
+        ("CTRL_T61", "(control: known latent image, not published)", "vet_p1084_x/forced.csv", "P1084_T61", ["2026-12-01"], 99)]
+for obj, entry, f, cid, dates, cap in MINE:
+    if ONLY and obj not in ONLY: continue
+    cap = CAP if (ONLY and CAP) else cap
+    d = pd.read_csv(CL + f, dtype={"prog": str}); d = d[(d.id == cid) & d.start.str[:10].isin(dates)].sort_values("start"); d["date"] = d.start.str[:10]
+    if obj == "C1049_T07": d = d[(d.date == "2026-12-08") | (d.filt == "f158")]
+    for (dt, fl), g in d.groupby(["date", "filt"]):
+        for r in g.head(cap).itertuples(): add(obj, entry, r.prog, r.exp, r.det, r.filt, r.x, r.y, r.F_ap02, r.E_ap02, 0.0, "cap %d of %d" % (cap, len(g)) if len(g) > cap else "")
+if not ONLY:
+    # (c) S00200: first exposure of each date in the filters where the star is measured
+    e = "roman-j174700-285411-microlensing-candidate"; d = pd.read_csv(S + e + "/forced_S00200.csv"); d = d[d.filt.isin(["F213", "F184", "F146", "F158", "F129"])].copy(); d["night"] = np.floor(d.mjd - 0.5)
+    for (fl, nt), g in d.groupby(["filt", "night"]):
+        r = g.sort_values("mjd").iloc[0]; f = 10 ** (-0.4 * (r.mag - 31.4)) if np.isfinite(r.mag) else np.nan
+        add("S00200", e, "1054", r.exp, int(r.det[3:]), fl, r.x, r.y, f, f * r.err * 0.921 if np.isfinite(r.err) else np.nan, np.nan, "1 of %d that night" % len(g))
+    # (b) thirteen bulge stars: first exposure per star, filter and date in F213/F184; every F062 exposure where F062 is measured
+    e = "roman-j175114-290014-bulge-brightening-candidates"; lc = pd.read_csv(S + e + "/lightcurves_per_exposure.csv"); cp = pd.read_csv(S + e + "/candidates_published.csv")
+    BST = {}
+    for c in cp.itertuples():
+        g = lc[(lc.id == c.internal_id) & lc.filt.isin(["F213", "F184", "F062"]) & lc.date.isin(["2026-10-07/08", "2026-10-19/20"])]
+        short = "B" + c.name.split()[1][:7]; BST[short] = c
+        for (fl, dt), h in g.groupby(["filt", "date"]):
+            if fl == "F062" and not bool(c.F062_measured): continue
+            h = h.sort_values("mjd"); h = h if fl == "F062" else h.head(1)
+            for r in h.itertuples():
+                m = getattr(c, "%s_AB_%s" % (fl, "1008" if dt.startswith("2026-10-07") else "1019")); f = 10 ** (-0.4 * (m - 31.4)) if np.isfinite(m) else np.nan
+                x, y = C.sky2pix("1054", "%s_%s_%s" % (r.exp, r.det, fl.lower()), c.ra_deg, c.dec_deg)
+                add(short, e, "1054", r.exp, int(r.det[3:]), fl, x[0], y[0], f, np.nan, np.nan, c.name)
+    # (a) LMC star 46793: exposures around the event (onset, plateau, end); positions from the detector-04 wcs
+    e = "roman-j052226-692032-hour-long-brightening"; ra, dec = 80.612182, -69.342433; lca = pd.read_csv(S + e + "/lightcurve.csv")
+    A = X[(X.prog == "1018") & (X.t_first > 61374.30) & (X.t_first < 61374.62)].copy(); P("\n(a) program 1018 exposures between MJD 61374.30 and 61374.62: %d" % len(A))
+    T0 = Time("2026-11-30T11:08:00", scale="utc").mjd; want = [T0 - 1.0 / 24, T0 - 0.86 / 24, T0 - 0.80 / 24, T0 - 0.70 / 24, T0 - 0.55 / 24, T0 - 0.30 / 24, T0, T0 + 0.30 / 24, T0 + 0.55 / 24, T0 + 0.80 / 24]
+    pick = sorted(set(int((A.t_first - w).abs().idxmin()) for w in want))
+    for i in pick:
+        r = X.loc[i]; x, y = C.sky2pix("1018", "%s_wfi04_%s" % (r["name"], r.filt), ra, dec); k = (lca.mjd - r.t_first - 0.0004).abs().idxmin()
+        add("LMC_46793", e, "1018", r["name"], 4, r.filt, x[0], y[0], 5075.0 * (lca.psf_flux_ratio[k] - 1), 5075.0 * lca.psf_err_empirical[k], 5075.0, "flux ratio %.3f" % lca.psf_flux_ratio[k])
+D = pd.DataFrame(D); D.to_csv(W + "detections%s.csv" % SUF, index=False); P("\ndetection exposures:", len(D)); P(D.groupby("obj").size().to_string())
+# ---------- 3. predecessors
+def info(prog, name):
+    try: return C.wcs_info(prog, name)
+    except Exception as ex: return None
+def sep(a, b): return 3600 * np.hypot((a["ra_ref"] - b["ra_ref"]) * np.cos(np.radians(a["dec_ref"])), a["dec_ref"] - b["dec_ref"])
+R = []
+for r in D.itertuples():
+    v, n = r.exp.rsplit("_", 1); i = IDX.get((v, int(n))); me = info(r.prog, "%s_wfi%02d_%s" % (r.exp, r.det, r.filt))
+    if i is None or me is None: P("NOT IN LIST", r.obj, r.exp); continue
+    t0 = Time(me["start"], scale="utc").mjd
+    for k in (1, 2):
+        if i - k < 0: continue
+        p = X.loc[i - k]; has = ("%02d" % r.det) in p.dets.split(); pi = info(p.prog, "%s_wfi%02d_%s" % (p["name"], r.det if has else int(p.dets.split()[0]), p.filt))
+        row = dict(r._asdict(), k=k, pred_prog=p.prog, pred_exp=p["name"], pred_filt=p.filt, pred_etype=p.etype, pred_has_det=has, det_start=me["start"], det_exptime=me["exptime"])
+        if pi is not None:
+            tp = Time(pi["start"], scale="utc").mjd; te = 2 * pi["mjd"] - tp
+            row.update(pred_start=pi["start"], pred_exptime=pi["exptime"], pred_etype=pi["etype"] or p.etype, gap_start_min=(t0 - tp) * 1440, gap_end_min=(t0 - te) * 1440,
+                       step_arcsec=sep(me, pi) if has else np.nan, droll=me["roll_ref"] - pi["roll_ref"])
+        row["pred_key"] = "roman/public/%s/L2/%s_wfi%02d_%s_cal.asdf" % (p.prog, p["name"], r.det, p.filt) if has else ""
+        R.append(row)
+R = pd.DataFrame(R).drop(columns=["Index"]); R.to_csv(W + "plan%s.csv" % SUF, index=False)
+u = R[R.pred_key != ""].pred_key.nunique(); P("\npredecessor rows: %d; unique detector images to read: %d; predecessor without that detector: %d" % (len(R), u, int((R.pred_key == "").sum())))
+P("predecessor elements:", R.pred_filt.value_counts().to_dict()); P("predecessor exposure types:", R.pred_etype.value_counts().to_dict())
+P("predecessor of another program:", int((R.pred_prog != R.prog).sum()), " gap (end to start) above 30 min:", int((R.gap_end_min > 30).sum()), " pointing step below 0.5 arcsec:", int((R.step_arcsec < 0.5).sum()))
+pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500)
+P(R.groupby(["obj", "k"]).agg(n=("exp", "size"), gap_min_med=("gap_start_min", "median"), gap_min_max=("gap_start_min", "max"), step_min=("step_arcsec", "min"), step_med=("step_arcsec", "median"), other_prog=("pred_prog", lambda v: int((v != R.loc[v.index, "prog"]).sum())), nimg=("pred_key", "nunique")).round(1).to_string())
+if not ONLY:
+    # ---------- time line for (a): every exposure of the release between 09:00 and 13:00 UT on 2026-11-30
+    TL = X[(X.t_first > 61374.375) & (X.t_first < 61374.542)].merge(V.drop_duplicates("visit")[["visit", "start", "exptime", "ra_ref", "dec_ref", "roll_ref"]], on="visit", how="left")
+    c = np.cos(np.radians(TL.dec_ref.median())); TL["dE_px"] = (TL.ra_ref - TL.ra_ref.median()) * c * 3600 / 0.11; TL["dN_px"] = (TL.dec_ref - TL.dec_ref.median()) * 3600 / 0.11; TL["cadence_s"] = TL.t_first.diff() * 86400
+    TL[["i", "prog", "name", "filt", "etype", "start", "exptime", "cadence_s", "ra_ref", "dec_ref", "roll_ref", "dE_px", "dN_px"]].to_csv(W + "timeline_a.csv", index=False)
+    P("\n(a) release exposures 2026-11-30 09:00-13:00 UT: %d; programs %s; elements %s; cadence s min %.1f median %.1f max %.1f; pointing offsets of detector 01 (px): E %.2f..%.2f, N %.2f..%.2f; roll range %.4f deg" % (
+        len(TL), TL.prog.value_counts().to_dict(), TL.filt.value_counts().to_dict(), TL.cadence_s.min(), TL.cadence_s.median(), TL.cadence_s.max(), TL.dE_px.min(), TL.dE_px.max(), TL.dN_px.min(), TL.dN_px.max(), TL.roll_ref.max() - TL.roll_ref.min()))
+
+### cls_cover.py   (Helper of latent_plan.py: exposure coverage and WCS from the public bucket)
+"""Which Roman imaging detector-exposures (any program) contain a sky position, with the pixel position on each.
+Method (no per-program footprint table needed):
+  1. release-wide visit index (first/last exposure of each visit, detector 01 wcsinfo) -> visits pointed within 1.3 deg;
+  2. for every exposure of those visits the detector-01 _wcs.asdf (51 KB; local copy if one exists) gives ra_ref/dec_ref/roll_ref;
+  3. a focal-plane template (18 detector polygons relative to detector 01's reference point and roll, built from one exposure of
+     program 1062 whose 18 wcs files are local) predicts which detector holds the position;
+  4. that detector's own _wcs.asdf gives the exact pixel position (gwcs inverse) and the exposure times.
+The template is only used to pick the detector; step 4 is exact.  Template accuracy is printed by the self-test
+(python cls_cover.py --selftest): predicted versus true corners for exposures at other rolls/programs.
+Library use:  plan = cover(cands_df)   -> DataFrame id, prog, visit, exp, det, filt, mjd, start, exptime, x, y, key"""
+import os, re, io, sys, json, warnings, numpy as np, pandas as pd, requests
+warnings.simplefilter("ignore")
+import asdf
+from astropy.time import Time
+B = "https://stpubdata.s3.amazonaws.com/"; UA = {"User-Agent": "python-requests"}
+WCS_LOCAL = ["work/transients/wcs/%s/%s", "work/transients2/wcs/%s/%s", "work/transients2/cls/wcs/%s/%s"]
+WCS_CACHE = "work/transients2/cls/wcs/%s/%s"
+ARC = 3600.0
+_sess = requests.Session(); _sess.headers.update(UA)
+
+def tan_project(ra, dec, ra0, dec0):
+    ra = np.radians(np.asarray(ra, float)); dec = np.radians(np.asarray(dec, float)); a0 = np.radians(ra0); d0 = np.radians(dec0)
+    c = np.sin(d0) * np.sin(dec) + np.cos(d0) * np.cos(dec) * np.cos(ra - a0)
+    return np.degrees(np.cos(dec) * np.sin(ra - a0) / c) * ARC, np.degrees((np.cos(d0) * np.sin(dec) - np.sin(d0) * np.cos(dec) * np.cos(ra - a0)) / c) * ARC
+
+def wcs_path(prog, name, fetch=True):
+    """local path of <name>_wcs.asdf (name = r..._NNNN_wfiDD_filt), downloading into the cls cache if needed"""
+    f = name + "_wcs.asdf"
+    for p in WCS_LOCAL:
+        if os.path.exists(p % (prog, f)) and os.path.getsize(p % (prog, f)) > 0: return p % (prog, f)
+    if not fetch: return None
+    dest = WCS_CACHE % (prog, f); os.makedirs(os.path.dirname(dest), exist_ok=True)
+    for k in range(4):
+        try:
+            r = _sess.get(B + "roman/public/%s/L2/%s" % (prog, f), timeout=120); r.raise_for_status()
+            open(dest + ".part", "wb").write(r.content); os.replace(dest + ".part", dest); return dest
+        except Exception as e: err = e
+    raise err
+
+def wcs_info(prog, name):
+    """wcsinfo + times of one detector-exposure; small json cache next to the wcs cache"""
+    cj = "work/transients2/cls/wcsinfo/%s/%s.json" % (prog, name)
+    if os.path.exists(cj): return json.load(open(cj))
+    with asdf.open(wcs_path(prog, name)) as af:
+        m = af["roman"]["meta"]; w = m["wcsinfo"]; e = m["exposure"]
+        t0 = Time(str(e["start_time"]), scale="utc"); t1 = Time(str(e["end_time"]), scale="utc")
+        d = dict(ra_ref=float(w["ra_ref"]), dec_ref=float(w["dec_ref"]), roll_ref=float(w["roll_ref"]), s_region=str(w["s_region"]),
+                 start=str(e["start_time"]), mjd=(t0.mjd + t1.mjd) / 2, exptime=float(e["effective_exposure_time"]), etype=str(e.get("type", "")))
+    os.makedirs(os.path.dirname(cj), exist_ok=True); json.dump(d, open(cj, "w")); return d
+
+def sky2pix(prog, name, ra, dec):
+    with asdf.open(wcs_path(prog, name)) as af:
+        w = af["roman"]["wcs_l2"]; x, y = w.invert(np.atleast_1d(ra), np.atleast_1d(dec))
+    return np.atleast_1d(x).astype(float), np.atleast_1d(y).astype(float)
+
+# ---------- focal-plane template
+_T = None
+def template():
+    """dict det -> 4x2 corner offsets (arcsec) in the frame of detector 01's reference point, rotated so that roll_ref = 0"""
+    global _T
+    if _T is not None: return _T
+    cj = "work/transients2/cls/fp_template.json"
+    if os.path.exists(cj): _T = {int(k): np.array(v) for k, v in json.load(open(cj)).items()}; return _T
+    exp = "r0106201001001005001_0001"; ref = wcs_info("1062", exp + "_wfi01_f158"); T = {}
+    th = np.radians(ref["roll_ref"])
+    for d in range(1, 19):
+        w = wcs_info("1062", "%s_wfi%02d_f158" % (exp, d)); v = np.array(w["s_region"].replace("POLYGON ICRS", "").split(), float).reshape(-1, 2)
+        xi, eta = tan_project(v[:, 0], v[:, 1], ref["ra_ref"], ref["dec_ref"])
+        # rotate by -roll (position angle measured N through E): u along roll direction
+        T[d] = np.c_[xi * np.cos(th) - eta * np.sin(th), xi * np.sin(th) + eta * np.cos(th)]
+    os.makedirs(os.path.dirname(cj), exist_ok=True); json.dump({k: v.tolist() for k, v in T.items()}, open(cj, "w")); _T = T; return T
+
+def predict(ra_ref, dec_ref, roll_ref):
+    """predicted detector polygons (tangent-plane arcsec about ra_ref/dec_ref) for a detector-01 reference pointing"""
+    th = np.radians(roll_ref); out = {}
+    for d, uv in template().items():
+        out[d] = np.c_[uv[:, 0] * np.cos(th) + uv[:, 1] * np.sin(th), -uv[:, 0] * np.sin(th) + uv[:, 1] * np.cos(th)]
+    return out
+
+def inside(px, py, poly, margin=0.0):
+    c = poly.mean(0); ok = True
+    for i in range(len(poly)):
+        a = poly[i]; b = poly[(i + 1) % len(poly)]; n = np.array([-(b[1] - a[1]), b[0] - a[0]]); n = n / np.hypot(*n)
+        if np.dot(c - a, n) < 0: n = -n
+        ok &= ((px - a[0]) * n[0] + (py - a[1]) * n[1]) >= margin
+    return ok
+
+_K = None
+def keys():
+    """exposure list of the release from the wcs key listing: DataFrame prog, visit, exp, filt, dets(set)"""
+    global _K
+    if _K is None:
+        rows = []
+        for l in open("work/transients/followup/third/keys_wcs.tsv"):
+            m = re.match(r"roman/public/(\d+)/L2/(r\d{19})_(\d{4})_wfi(\d\d)_(f\d{3})_wcs\.asdf", l)
+            if m: rows.append((m.group(1), m.group(2), m.group(2) + "_" + m.group(3), m.group(5), int(m.group(4))))
+        k = pd.DataFrame(rows, columns=["prog", "visit", "exp", "filt", "det"])
+        _K = k.groupby(["prog", "visit", "exp", "filt"]).det.agg(lambda v: sorted(set(v))).reset_index()
+    return _K
+
+def cover(cands, edge=12, radius_deg=1.3, skip_types=("WFI_WFSC",), verbose=True):
+    V = pd.read_csv("work/transients/followup/third/roman_visit_index.csv", dtype={"prog": str}); V = V[V.error.fillna("") == ""]
+    V = V[V.filt.str.match(r"f\d{3}$") & ~V.exposure_type.isin(skip_types)]
+    K = keys(); rows = []
+    ra = cands.ra.values; dec = cands.dec.values
+    # visits within radius of any candidate
+    vis = set()
+    for r in V.itertuples():
+        d = np.hypot((ra - r.ra_ref) * np.cos(np.radians(dec)), dec - r.dec_ref)
+        if (d < radius_deg).any(): vis.add(r.visit)
+    E = K[K.visit.isin(vis)]
+    if verbose: print("visits near the positions: %d ; exposures (name, filter): %d" % (len(vis), len(E)), flush=True)
+    for n, e in enumerate(E.itertuples()):
+        d0 = e.det[0]
+        if d0 != 1: continue                      # (every exposure in the release has detector 01; guard only)
+        try: w = wcs_info(e.prog, "%s_wfi01_%s" % (e.exp, e.filt))
+        except Exception as ex: print("  WCS FAIL", e.exp, repr(ex)[:80]); continue
+        if w["etype"] in skip_types: continue
+        xi, eta = tan_project(ra, dec, w["ra_ref"], w["dec_ref"]); P = predict(w["ra_ref"], w["dec_ref"], w["roll_ref"])
+        for i in range(len(cands)):
+            if np.hypot(xi[i], eta[i]) > 0.9 * 3600: continue
+            for d in e.det:
+                if not inside(xi[i], eta[i], P[d], margin=-6.0): continue     # 6" tolerance on the template; exact test follows
+                name = "%s_wfi%02d_%s" % (e.exp, d, e.filt)
+                try:
+                    x, y = sky2pix(e.prog, name, ra[i], dec[i]); wi = wcs_info(e.prog, name)
+                except Exception as ex: print("  WCS FAIL", name, repr(ex)[:80]); continue
+                if edge < x[0] < 4087 - edge and edge < y[0] < 4087 - edge:
+                    rows.append(dict(id=cands.id.values[i], prog=e.prog, visit=e.visit, exp=e.exp, det=d, filt=e.filt, mjd=wi["mjd"], start=wi["start"], exptime=wi["exptime"],
+                                     roll=wi["roll_ref"], x=x[0], y=y[0], key="roman/public/%s/L2/%s_cal.asdf" % (e.prog, name)))
+        if verbose and n % 500 == 499: print("  %d / %d exposures, %d hits" % (n + 1, len(E), len(rows)), flush=True)
+    return pd.DataFrame(rows)
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        # predicted versus true corners: program 1062 second epoch (other roll), programs 1084 and 1049 (local wcs)
+        import glob
+        tests = [("1062", "r0106202002001005001_0001", "f158"), ("1084", "r0108402001001001001_0001", "f184"), ("1084", "r0108413001001001004_0001", "f106"), ("1049", None, None)]
+        for prog, exp, filt in tests:
+            if exp is None:
+                f = sorted(glob.glob("work/transients/wcs/1049/*_wfi01_*_wcs.asdf"))[-1]; b = os.path.basename(f); exp = b[:25]; filt = b.split("_")[3]
+            ref = wcs_info(prog, "%s_wfi01_%s" % (exp, filt)); P = predict(ref["ra_ref"], ref["dec_ref"], ref["roll_ref"]); worst = 0
+            for d in range(1, 19):
+                w = wcs_info(prog, "%s_wfi%02d_%s" % (exp, d, filt)); v = np.array(w["s_region"].replace("POLYGON ICRS", "").split(), float).reshape(-1, 2)
+                xi, eta = tan_project(v[:, 0], v[:, 1], ref["ra_ref"], ref["dec_ref"]); worst = max(worst, np.hypot(xi - P[d][:, 0], eta - P[d][:, 1]).max())
+            print("template check %s %s %s roll %.1f : worst corner error %.2f arcsec" % (prog, exp, filt, ref["roll_ref"], worst))
+    else:
+        c = pd.read_csv(sys.argv[1], dtype={"id": str}); p = cover(c); p.to_csv(sys.argv[2], index=False); print(len(p), "detector-exposures")
+
+### latent_read.py   (Reads 51-row strips of each predecessor image (data and dq) and measures what sat on the object's pixel)
+"""Read the predecessor detector images of the latent-image plan and measure what sat on the object's detector pixel.
+For every unique predecessor image of work/transients2/latent/plan.csv only the detector rows y-25..y+25 of 'data' and 'dq' are
+transferred (latent_io.strips).  At the object's pixel (x, y of the detection exposure, same detector): SATURATED and DO_NOT_USE
+pixels within 6 px (and SATURATED within 20 px), local background (median of the 12-22 px annulus), brightest pixel within 6 px and
+its distance, raw sums within 6 px and within 0.4 arcsec (3.64 px) of the object's pixel, and the raw 0.4 arcsec sum centred on the
+brightest pixel (the 'brightest source'; AB without aperture correction, a lower limit to its brightness if saturated).
+All in DN/s and, for imaging predecessors, nJy.  The detection exposure's own header gives its DN/s -> nJy scale, so the latent
+expected in the detection exposure is k * (raw 0.4 arcsec sum of the predecessor at the pixel, DN/s) * scale, k = 1.2e-4
+(0.7e-4 to 2.4e-4) one exposure later and 0.19 of that two exposures later (work/transients2/p1084_x/full.txt).
+usage: latent_read.py <part> <nparts> -> work/transients2/latent/meas_<part>.jsonl (appended; finished images are skipped)"""
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[k] = "1"
+import sys, json, time, glob, numpy as np, pandas as pd
+sys.path.insert(0, "code/transients2"); import latent_io as IO
+W = "work/transients2/latent/"; part, npart = int(sys.argv[1]), int(sys.argv[2])
+R = pd.concat([pd.read_csv(f, dtype={"prog": str, "pred_prog": str}) for f in sorted(glob.glob(W + "plan*.csv"))], ignore_index=True); R = R[R.pred_key.notna() & (R.pred_key != "")]
+keys = sorted(R.pred_key.unique()); keys = [k for i, k in enumerate(keys) if i % npart == part]
+done = set()
+for f in glob.glob(W + "meas_*.jsonl"):
+    for l in open(f):
+        try: j = json.loads(l); done.add((j["pred_key"], round(j["x"], 2), round(j["y"], 2)))
+        except Exception: pass
+out = open(W + "meas_%d.jsonl" % part, "a"); R4 = 0.4 / 0.11
+def measure(st, x, y, njy):
+    ylo = st["ylo"]; d = st["data"]; q = st["dq"]; x0, y0 = int(round(x)), int(round(y)); a, b = max(0, x0 - 25), min(d.shape[1], x0 + 26); c0, c1 = max(0, y0 - 25 - ylo), min(d.shape[0], y0 + 26 - ylo)
+    im = d[c0:c1, a:b].astype(np.float64); dq = q[c0:c1, a:b]; yy, xx = np.mgrid[c0 + ylo:c1 + ylo, a:b]; r = np.hypot(xx - x, yy - y)
+    ann = (r >= 12) & (r <= 22) & np.isfinite(im) & ((dq & 1) == 0); bkg = float(np.median(im[ann])) if ann.sum() > 50 else float(np.nanmedian(im)); s = im - bkg
+    m6 = r <= 6; o = dict(nsat6=int(((dq & 2) > 0)[m6].sum()), nsat20=int(((dq & 2) > 0)[r <= 20].sum()), ndnu6=int(((dq & 1) > 0)[m6].sum()), nnan6=int((~np.isfinite(im))[m6].sum()), npix6=int(m6.sum()), bkg_dn=bkg,
+                  sig_dn=float(1.4826 * np.median(np.abs(im[ann] - bkg))) if ann.sum() > 50 else np.nan, dq_or6=int(np.bitwise_or.reduce(dq[m6])) if m6.any() else 0)
+    if not m6.any() or not np.isfinite(s[m6]).any(): o.update(peak6_dn=np.nan); return o
+    v = np.where(m6 & np.isfinite(s), s, -np.inf); j = np.unravel_index(np.argmax(v), v.shape); rp = np.hypot(xx - xx[j], yy - yy[j])
+    o.update(peak6_dn=float(s[j]), peak_dist=float(r[j]), sum6_dn=float(np.nansum(s[m6])), ap04_dn=float(np.nansum(s[r <= R4])), ap04pk_dn=float(np.nansum(s[rp <= R4])))
+    if njy:
+        o.update(peak6_njy=o["peak6_dn"] * njy, ap04_njy=o["ap04_dn"] * njy, ap04pk_njy=o["ap04pk_dn"] * njy, ab_brightest=float(31.4 - 2.5 * np.log10(o["ap04pk_dn"] * njy)) if o["ap04pk_dn"] > 0 else np.nan)
+    return o
+t00 = time.time(); nb = 0
+for n, key in enumerate(keys):
+    g = R[R.pred_key == key].drop_duplicates(["x", "y"]); g = g[[(key, round(x, 2), round(y, 2)) not in done for x, y in zip(g.x, g.y)]]
+    if not len(g): continue
+    rng = [(int(round(y)) - 25, int(round(y)) + 25) for y in g.y]
+    try:
+        st, meta = IO.strips(key, rng); nb += meta["nbytes"]
+        for s, r in zip(st, g.itertuples()):
+            o = measure(s, r.x, r.y, meta["njy_per_pix"]); o.update(pred_key=key, x=r.x, y=r.y, pred_njy_per_pix=meta["njy_per_pix"], pred_element=meta["element"], pred_etype_hdr=meta["etype"], pred_exptime_hdr=meta["exptime"], status="ok")
+            out.write(json.dumps(o) + "\n")
+    except Exception as ex:
+        out.write(json.dumps(dict(pred_key=key, status="failed: %s" % repr(ex)[:200])) + "\n")
+    out.flush()
+    if n % 10 == 0: print(n, len(keys), "%.0f s" % (time.time() - t00), "%.0f MB" % (nb / 1e6), flush=True)
+# DN/s -> nJy scale of the detection exposures (header only), part 0 does them all
+if part == 0:
+    D = pd.concat([pd.read_csv(f_, dtype={"prog": str}) for f_ in sorted(glob.glob(W + "detections*.csv"))], ignore_index=True); f = W + "det_scale.csv"; have = pd.read_csv(f) if os.path.exists(f) else pd.DataFrame(columns=["key", "njy_per_pix", "exptime", "ma_table"]); rows = have.to_dict("records"); hk = set(have.key)
+    for r in D.drop_duplicates(["prog", "exp", "det", "filt"]).itertuples():
+        key = "roman/public/%s/L2/%s_wfi%02d_%s_cal.asdf" % (r.prog, r.exp, r.det, r.filt)
+        if key in hk: continue
+        try: _, m = IO.header(key); rows.append(dict(key=key, njy_per_pix=m["njy_per_pix"], exptime=m["exptime"], ma_table=m["ma_table"]))
+        except Exception as ex: rows.append(dict(key=key, njy_per_pix=np.nan, exptime=np.nan, ma_table="failed"))
+    pd.DataFrame(rows).to_csv(f, index=False)
+print("done", len(keys), "%.0f s" % (time.time() - t00), "%.0f MB" % (nb / 1e6))
+
+### latent_io.py   (Helper of latent_read.py: partial reads of the public Level 2 files)
+"""Row-range reader for Roman L2 *_cal.asdf on the public bucket (latent-image check).
+The arrays are stored as asdf lz4 blocks: repeated [4-byte big-endian compressed length][lz4 block with a 4-byte little-endian
+uncompressed size].  Only the pieces that hold the wanted detector rows are transferred: the YAML header (300 kB), the block index,
+the 8-byte piece headers up to the wanted rows (one small request each) and the 1-2 pieces themselves (a few MB), in place of the
+~55 MB that a full read of data+dq needs.  rows(key, ylo, yhi) -> ({name: array[yhi-ylo+1, ncol]}, meta); meta as calio.read_cal
+plus 'ylo'.  Self-test: python latent_io.py <key> <y> compares the rows with calio.read_cal (one full read)."""
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ.setdefault(k, "1")
+import re, struct, sys, numpy as np, yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import calio
+B = calio.B
+def header(key, head_bytes=300000):
+    """YAML header only -> (yaml text, meta)"""
+    head = calio._rng(key, 0, head_bytes - 1); i = head.find(b"\n...\n")
+    if i < 0: head = calio._rng(key, 0, 4 * head_bytes - 1); i = head.find(b"\n...\n")
+    y = head[:i].decode("latin1"); g = lambda pat: re.search(pat, y); meta = {}
+    a, b = g(r"conversion_megajanskys: ([-\d.eE+]+)"), g(r"pixel_area: ([-\d.eE+]+)")
+    meta["njy_per_pix"] = float(a.group(1)) * float(b.group(1)) * 1e15 if a and b else None
+    for k_, pat in (("start", r"start_time: !time/time-1\.\d\.\d (\S+)"), ("end", r"end_time: !time/time-1\.\d\.\d (\S+)"), ("exptime", r"effective_exposure_time: ([-\d.eE+]+)"),
+                    ("detector", r"detector: (WFI\d\d)"), ("element", r"optical_element: (\w+)"), ("etype", r"\n\s+type: (WFI_\w+)"), ("ma_table", r"ma_table_name: (\S+)")):
+        m = g(pat); meta[k_] = m.group(1) if m else None
+    return y, meta
+def strips(key, ranges, names=("data", "dq")):
+    """ranges = [(ylo, yhi), ...] -> ([{name: array[rows, ncol], 'ylo': first row}, ...], meta)"""
+    y, meta = header(key); src = {}; dt = {}; shp = {}
+    for nm in names:
+        m = re.search(r"\n  %s: !core/ndarray-1\.\d\.\d\n((?:    .*\n)+)" % nm, y); g = m.group(1)
+        src[nm] = int(re.search(r"source: (\d+)", g).group(1)); dt[nm] = re.search(r"datatype: (\w+)", g).group(1)
+        shp[nm] = [int(v) for v in re.search(r"shape: \[([\d, ]+)\]", g).group(1).split(",")]
+    size = int(calio._sess().head(B + key, timeout=60).headers["Content-Length"])
+    tail = calio._rng(key, size - 4096, size - 1); j = tail.rfind(b"#ASDF BLOCK INDEX")
+    offs = yaml.safe_load(tail[j:].decode().split("\n", 2)[2]) if j >= 0 else None
+    if offs is None: raise RuntimeError("no block index in " + key)
+    out = [dict() for _ in ranges]; nreq = 0; nbytes = 0
+    for nm in names:
+        o = offs[src[nm]]; h = calio._rng(key, o, o + 53); assert h[:4] == b"\xd3BLK", "bad block magic"
+        hs = struct.unpack(">H", h[4:6])[0]; flags, comp, alloc, used, dsize = struct.unpack(">I4sQQQ", h[6:38]); comp = comp.rstrip(b"\x00"); start = o + 6 + hs
+        d = np.dtype(dt[nm]).newbyteorder("<"); nrow, ncol = shp[nm][-2], shp[nm][-1]; rb = ncol * d.itemsize
+        br = [(max(0, a) * rb, (min(nrow - 1, b) + 1) * rb) for a, b in ranges]; pieces = {}
+        if comp == b"lz4":
+            import lz4.block
+            pos = start; upos = 0; bmax = max(b1 for _, b1 in br)
+            while upos < bmax and pos < start + used:
+                hd = calio._rng(key, pos, pos + 7); nreq += 1; n = struct.unpack(">I", hd[:4])[0]; u = struct.unpack("<I", hd[4:8])[0]
+                if any(upos < b1 and upos + u > b0 for b0, b1 in br):
+                    c = calio._rng(key, pos + 4, pos + 4 + n - 1); nbytes += n; p = lz4.block.decompress(c); assert len(p) == u; pieces[upos] = p
+                upos += u; pos += 4 + n
+        elif comp != b"": raise RuntimeError("compression %r not handled" % comp)
+        for q, (b0, b1) in enumerate(br):
+            if comp == b"": raw = calio._rng(key, start + b0, start + b1 - 1); nbytes += len(raw)
+            else:
+                ks = sorted(k for k in pieces if k < b1 and k + len(pieces[k]) > b0); buf = b"".join(pieces[k] for k in ks); raw = buf[b0 - ks[0]:b1 - ks[0]]
+            out[q][nm] = np.frombuffer(raw, dtype=d).reshape(-1, ncol); out[q]["ylo"] = max(0, ranges[q][0])
+    meta.update(shape=shp[names[0]], nreq=nreq, nbytes=nbytes)
+    return out, meta
+def rows(key, ylo, yhi, names=("data", "dq")):
+    o, m = strips(key, [(ylo, yhi)], names); m["ylo"] = o[0].pop("ylo"); return o[0], m
+if __name__ == "__main__":
+    import time
+    key = sys.argv[1]; yc = int(sys.argv[2]); t = time.time(); a, m = rows(key, yc - 30, yc + 30); t1 = time.time() - t
+    print({k: v for k, v in m.items()}, "%.1f s" % t1)
+    t = time.time(); f, mf = calio.read_cal(key, names=("data", "dq"), nchunk=3); t2 = time.time() - t
+    for nm in a: print(nm, a[nm].shape, "identical to the full read:", bool(np.array_equal(a[nm], f[nm][m["ylo"]:m["ylo"] + a[nm].shape[0]], equal_nan=(nm == "data"))))
+    print("njy_per_pix", m["njy_per_pix"], mf["njy_per_pix"], "full read %.1f s" % t2)
+
+### calio.py   (Helper: reads the public Level 2 calibrated images)
+"""Read selected arrays of a Roman L2 *_cal.asdf straight from the public bucket with HTTP range requests.
+A cal file is ~215 MB, of which 'data' (float32), 'dq' (uint32) and 'err' (float16) are ~60-80 MB once lz4-compressed;
+only the YAML header, the block index at the end of the file and the wanted binary blocks are transferred. Nothing touches disk.
+    arr, meta = read_cal(key, names=("data", "dq", "err"))
+meta carries the photometric scale: arr["data"] * meta["njy_per_pix"] = nJy per pixel.
+Checked against a full asdf.open() read in the module self-test (python calio.py <key>)."""
+import io, re, struct, numpy as np, requests, yaml
+B = "https://stpubdata.s3.amazonaws.com/"; UA = {"User-Agent": "python-requests"}
+_s = None
+def _sess():
+    global _s
+    if _s is None: _s = requests.Session(); _s.headers.update(UA)
+    return _s
+def _rng(key, a, b, tries=5):
+    for k in range(tries):
+        try:
+            r = _sess().get(B + key, headers={"Range": "bytes=%d-%d" % (a, b)}, timeout=300); r.raise_for_status(); return r.content
+        except Exception as e:
+            err = e
+    raise err
+def _rng_par(key, a, b, nchunk=6):
+    """one byte range fetched as nchunk parallel sub-ranges (a single connection to the bucket is limited to a few MB/s)"""
+    n = b - a + 1
+    if n < 4_000_000 or nchunk <= 1: return _rng(key, a, b)
+    from concurrent.futures import ThreadPoolExecutor
+    edges = [a + (n * i) // nchunk for i in range(nchunk + 1)]
+    def one(i):
+        r = requests.get(B + key, headers=dict(UA, Range="bytes=%d-%d" % (edges[i], edges[i + 1] - 1)), timeout=300); r.raise_for_status(); return r.content
+    def safe(i):
+        for k in range(5):
+            try: return one(i)
+            except Exception as e: err = e
+        raise err
+    with ThreadPoolExecutor(nchunk) as pool: parts = list(pool.map(safe, range(nchunk)))
+    return b"".join(parts)
+def _lz4_asdf(buf, usize):
+    """asdf's lz4 block format: repeated [4-byte big-endian compressed length][lz4 block with its own 4-byte LE size prefix]"""
+    import lz4.block
+    out = bytearray(); i = 0
+    while i < len(buf):
+        n = struct.unpack(">I", buf[i:i + 4])[0]; i += 4
+        out += lz4.block.decompress(buf[i:i + n]); i += n
+    return bytes(out[:usize])
+def read_cal(key, names=("data", "dq", "err"), head_bytes=300000, nchunk=6):
+    head = _rng(key, 0, head_bytes - 1)
+    i = head.find(b"\n...\n")
+    if i < 0: head = _rng(key, 0, 4 * head_bytes - 1); i = head.find(b"\n...\n")
+    y = head[:i].decode("latin1")
+    src = {}; dt = {}; shp = {}
+    for nm in names:
+        m = re.search(r"\n  %s: !core/ndarray-1\.\d\.\d\n((?:    .*\n)+)" % nm, y)
+        g = m.group(1); src[nm] = int(re.search(r"source: (\d+)", g).group(1)); dt[nm] = re.search(r"datatype: (\w+)", g).group(1)
+        shp[nm] = [int(v) for v in re.search(r"shape: \[([\d, ]+)\]", g).group(1).split(",")]
+    g = lambda pat: re.search(pat, y)
+    meta = dict(conversion_megajanskys=float(g(r"conversion_megajanskys: ([-\d.eE+]+)").group(1)), pixel_area=float(g(r"pixel_area: ([-\d.eE+]+)").group(1)))
+    meta["njy_per_pix"] = meta["conversion_megajanskys"] * meta["pixel_area"] * 1e15
+    for k_, pat in (("start", r"start_time: !time/time-1\.\d\.\d (\S+)"), ("end", r"end_time: !time/time-1\.\d\.\d (\S+)"), ("exptime", r"effective_exposure_time: ([-\d.eE+]+)"),
+                    ("detector", r"detector: (WFI\d\d)"), ("element", r"optical_element: (\w+)")):
+        m = g(pat); meta[k_] = m.group(1) if m else None
+    # block index (YAML list of offsets) sits at the very end of the file
+    size = int(_sess().head(B + key, timeout=60).headers["Content-Length"])
+    tail = _rng(key, size - 4096, size - 1); j = tail.rfind(b"#ASDF BLOCK INDEX")
+    offs = yaml.safe_load(tail[j:].decode().split("\n", 2)[2]) if j >= 0 else None
+    if offs is None: raise RuntimeError("no block index in " + key)
+    out = {}
+    for nm in names:
+        o = offs[src[nm]]; h = _rng(key, o, o + 53)
+        assert h[:4] == b"\xd3BLK", "bad block magic"
+        hs = struct.unpack(">H", h[4:6])[0]; flags, comp, alloc, used, dsize = struct.unpack(">I4sQQQ", h[6:38])
+        raw = _rng_par(key, o + 6 + hs, o + 6 + hs + used - 1, nchunk)
+        comp = comp.rstrip(b"\x00")
+        if comp == b"lz4": raw = _lz4_asdf(raw, dsize)
+        elif comp == b"": pass
+        elif comp == b"zlib":
+            import zlib; raw = zlib.decompress(raw)
+        else: raise RuntimeError("compression %r not handled" % comp)
+        out[nm] = np.frombuffer(raw, dtype=np.dtype(dt[nm]).newbyteorder("<")).reshape(shp[nm])
+    return out, meta
+
+if __name__ == "__main__":
+    import sys, time, asdf
+    key = sys.argv[1] if len(sys.argv) > 1 else "roman/public/1062/L2/r0106201001001005001_0001_wfi01_f158_cal.asdf"
+    t = time.time(); a, m = read_cal(key); t1 = time.time() - t
+    print("partial read %.1f s" % t1, {k: (v.shape, v.dtype) for k, v in a.items()}, m)
+    t = time.time(); full = requests.get(B + key, headers=UA, timeout=600).content; t2 = time.time() - t
+    with asdf.open(io.BytesIO(full)) as af:
+        R = af["roman"]
+        for k in a: print(k, "identical to full read:", bool(np.array_equal(np.asarray(R[k]), a[k], equal_nan=True)))
+        print("scale check", float(R["meta"]["photometry"]["conversion_megajanskys"]) * float(R["meta"]["photometry"]["pixel_area"]) * 1e15, m["njy_per_pix"])
+    print("full download %.1f s for %.0f MB" % (t2, len(full) / 1e6))
+
+### latent_gate.sh   (Starts each single-threaded worker only below the shared machine's load ceiling)
+#!/bin/bash
+# Start one single-threaded worker only when the 1-minute load is below 27 (checked immediately before the start).
+# usage: latent_gate.sh <logfile> <command...>
+log=$1; shift
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+while :; do
+  L=$(cut -d' ' -f1 /proc/loadavg)
+  if awk "BEGIN{exit !($L<27)}"; then break; fi
+  sleep 20
+done
+echo "started at load $L $(date -u +%H:%M:%S)" > "$log"
+exec nice -n 19 ionice -c3 "$@" >> "$log" 2>&1
+
+### latent_l1list.py   (Lists Level 1 keys in the public bucket (there are none, so exposures that exist only at Level 1 cannot be ordered))
+"""List every L1 (uncal) exposure of the public Roman release, to test how complete the L2-based time-ordered exposure list is.
+For each program prefix under roman/public/ the L1/ keys are listed (anonymous S3 listing, 1000 keys per request, one request at a
+time) and reduced to unique exposures (prog, visit, exposure number, element) with the number of detectors.
+Result 2026-12-12: the bucket has no L1 prefix under any of the 53 programs (L2, L3, L4 only), so this listing is empty.
+usage: latent_l1list.py -> work/transients2/latent/l1_exposures.csv, l1_list.log"""
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[k] = "1"
+import re, sys, collections, requests
+from urllib.parse import quote
+B = "https://stpubdata.s3.amazonaws.com/"; S = requests.Session(); S.headers.update({"User-Agent": "python-requests"})
+W = "work/transients2/latent/"; log = open(W + "l1_list.log", "w")
+def page(prefix, token=None, delim=None):
+    u = B + "?list-type=2&prefix=" + quote(prefix, safe="")
+    if delim: u += "&delimiter=" + quote(delim, safe="")
+    if token: u += "&continuation-token=" + quote(token, safe="")
+    for k in range(5):
+        try:
+            r = S.get(u, timeout=120); r.raise_for_status(); return r.text
+        except Exception as e: err = e
+    raise err
+t = page("roman/public/", delim="/"); progs = re.findall(r"<Prefix>roman/public/(\d+)/</Prefix>", t)
+print(len(progs), "program prefixes", file=log, flush=True)
+ex = collections.Counter(); other = collections.Counter(); npage = 0
+for p in progs:
+    tok = None; n0 = len(ex)
+    while True:
+        t = page("roman/public/%s/L1/" % p, tok); npage += 1
+        for key in re.findall(r"<Key>([^<]+)</Key>", t):
+            m = re.match(r"roman/public/(\d+)/L1/(r\d{19})_(\d{4})_wfi(\d\d)_(\w+?)_uncal\.asdf$", key)
+            if m: ex[(m.group(1), m.group(2), int(m.group(3)), m.group(5))] += 1
+            else: other[key.rsplit("_", 1)[-1] if "_" in key else key] += 1
+        m = re.search(r"<NextContinuationToken>([^<]+)</NextContinuationToken>", t)
+        if not m: break
+        tok = m.group(1)
+    print(p, len(ex) - n0, "exposures", npage, "pages", file=log, flush=True)
+with open(W + "l1_exposures.csv", "w") as f:
+    f.write("prog,visit,n,filt,ndet\n")
+    for (p, v, n, e), c in sorted(ex.items()): f.write("%s,%s,%d,%s,%d\n" % (p, v, n, e, c))
+print("total", len(ex), "exposures; other key endings:", dict(other.most_common(10)), file=log, flush=True)
+
+### latent_verdict.py   (Expected and upper latent flux per detection exposure, the pass/fail rule and the tables)
+"""Verdicts of the predecessor-exposure (latent image) check: one row per published object.
+Inputs (work/transients2/latent/): plan.csv (detection exposures and their one and two predecessors), meas_*.jsonl (what sat on the
+pixel in each predecessor image), det_scale.csv (DN/s -> nJy of the detection exposures), shape.csv (footprint test), order.csv,
+l1_exposures.csv, timeline_a.csv.
+Expected latent flux in a detection exposure, in the units of the claimed flux (aperture-corrected nJy):
+    L = K * A * S * C * D,   K = 1.2e-4 (range 0.7e-4 to 2.4e-4), A = raw 0.4 arcsec sum at the object's pixel in the predecessor
+    (DN/s, local background removed), S = DN/s -> nJy of the detection exposure, C = 1.35 (0.2 arcsec aperture -> total, as applied to
+    the claimed fluxes), D = 1 for the exposure immediately before and 0.19 for the one before that.
+'upper' uses K = 2.4e-4 and the larger of A and the raw 0.4 arcsec sum centred on the brightest pixel within 6 px.
+Claimed signal: my eight transients, the forced 0.2 arcsec flux of that exposure; LMC star, the peak excess (510 nJy); bulge stars
+and S00200, the change of the star's flux between the dates of that filter (the star's flux itself if the filter has one date).
+Rules: FAIL if the expected latent (K = 1.2e-4, both predecessors) is at least half the claimed signal in at least half of the
+detection exposures; PASS if in every detection exposure checked the upper estimate is below 10 per cent of the signal, or if it is
+so in at least two thirds of them, on at least two exposures, and the exposures above 10 per cent do not carry more signal than the
+others; otherwise NOT DECIDED.
+usage: latent_verdict.py -> latent_rows.csv, latent_table.csv, latent_report.txt"""
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[k] = "1"
+import glob, json, numpy as np, pandas as pd
+W = "work/transients2/latent/"; K, KLO, KHI, C, D2 = 1.2e-4, 0.7e-4, 2.4e-4, 1.35, 0.19
+R = pd.concat([pd.read_csv(f, dtype={"prog": str, "pred_prog": str}) for f in sorted(glob.glob(W + "plan*.csv"))], ignore_index=True).drop_duplicates(["obj", "exp", "det", "k"]); R["pred_key"] = R.pred_key.fillna("")
+M = pd.DataFrame([json.loads(l) for f in sorted(glob.glob(W + "meas_*.jsonl")) for l in open(f)])
+fail = M[M.status != "ok"][["pred_key", "status"]].drop_duplicates("pred_key") if len(M) else pd.DataFrame(columns=["pred_key", "status"]); M = M[M.status == "ok"].drop_duplicates(["pred_key", "x", "y"], keep="last")
+for c in ("x", "y"): R[c + "r"] = R[c].round(6); M[c + "r"] = M[c].round(6)
+R = R.merge(M.drop(columns=["x", "y", "status"]), on=["pred_key", "xr", "yr"], how="left").merge(fail.rename(columns={"status": "read_error"}), on="pred_key", how="left")
+S = pd.read_csv(W + "det_scale.csv"); R["det_key"] = ["roman/public/%s/L2/%s_wfi%02d_%s_cal.asdf" % (r.prog, r.exp, r.det, r.filt) for r in R.itertuples()]; R = R.merge(S.rename(columns={"key": "det_key", "njy_per_pix": "det_njy", "exptime": "det_exptime_hdr", "ma_table": "det_ma"}), on="det_key", how="left")
+# T03 F158: the true predecessors are Level-1-only prism exposures (latent_t03prism.py); they replace the bucket-list predecessors
+if os.path.exists(W + "override_t03.csv"):
+    O = pd.read_csv(W + "override_t03.csv"); O = O[O.k <= 2]
+    for o in O.itertuples():
+        q = (R.obj == o.obj) & (R.exp == o.exp) & (R.k == o.k)
+        for c in ("ab_brightest", "peak6_njy", "ap04_njy", "ap04pk_njy", "pred_njy_per_pix", "nnan6", "ndnu6"): R.loc[q, c] = np.nan
+        for c in ("pred_exp", "pred_filt", "pred_etype", "pred_start", "pred_exptime", "gap_start_min", "gap_end_min", "step_arcsec", "nsat6", "nsat20", "bkg_dn", "peak6_dn", "peak_dist", "ap04_dn", "ap04pk_dn"): R.loc[q, c] = getattr(o, c)
+        R.loc[q, "pred_key"] = "MAST Level 1 " + o.pred_exp; R.loc[q, "pred_prog"] = "1062"; R.loc[q, "droll"] = 0.0
+R["read"] = R.peak6_dn.notna(); R["Dk"] = np.where(R.k == 1, 1.0, D2); A = R.ap04_dn.clip(lower=0); Amax = np.maximum(A, R.ap04pk_dn.clip(lower=0))
+R["latent_exp"] = K * A * R.det_njy * C * R.Dk; R["latent_up"] = KHI * Amax * R.det_njy * C * R.Dk
+# a SATURATED dispersed trace has no usable count rate in the cal image (ramps saturated in the first reads): the relation cannot be applied
+R["unpredictable"] = R.read & R.pred_njy_per_pix.isna() & (R.nsat6 > 0) & R.pred_key.str.startswith("roman"); R.loc[R.unpredictable, ["latent_exp", "latent_up"]] = np.nan
+# claimed signal per detection exposure
+R["claim"] = R.signal
+m = R.obj == "LMC_46793"; R.loc[m, "claim"] = 510.0
+for obj in R.obj.unique():
+    if not (obj == "S00200" or (obj.startswith("B") and obj[1:2] == "J")): continue
+    for fl in R[R.obj == obj].filt.unique():
+        q = (R.obj == obj) & (R.filt == fl); v = R[q].drop_duplicates("exp").signal.dropna()
+        R.loc[q, "claim"] = (v.max() - v.min()) if v.round(0).nunique() > 1 else (v.iloc[0] if len(v) else np.nan)
+R.to_csv(W + "latent_rows.csv", index=False)
+out = open(W + "latent_report.txt", "w")
+def P(*a):
+    s = " ".join(str(x) for x in a); print(s); out.write(s + "\n")
+pd.set_option("display.width", 260); pd.set_option("display.max_rows", 600); pd.set_option("display.max_colwidth", 60)
+T = []
+for obj, g in R.groupby("obj", sort=False):
+    e = g.groupby(["exp", "det"], sort=False).agg(filt=("filt", "first"), claim=("claim", "first"), esig=("esignal", "first"), npred=("k", "size"), nread=("read", "sum"), lat=("latent_exp", lambda v: v.sum(skipna=False)), up=("latent_up", lambda v: v.sum(skipna=False)), nsat=("nsat6", "max"),
+                                         gap1=("gap_start_min", "min"), step1=("step_arcsec", "first")).reset_index()
+    e["frac"] = e.lat / e.claim.abs(); e["fup"] = e.up / e.claim.abs(); full = e[e.nread == 2]; n = len(e)
+    clean = full[full.fup < 0.10]; dirty = full[full.fup >= 0.10]; expl = full[full.frac >= 0.5]
+    ag = g[g.read & ((g.nsat6 > 0) | (g.latent_up > 0.10 * g.claim.abs()))].sort_values("latent_up", ascending=False, na_position="first")
+    agtxt = "; ".join("%s %s<-%s %s (%d before, %.1f min, step %s): %d SAT px, brightest %s, latent %.3g (up to %.3g) vs %.3g nJy" % (
+        r.exp[-9:], r.filt, r.pred_exp[-9:], r.pred_filt, r.k, r.gap_start_min, "%.0f\"" % r.step_arcsec if np.isfinite(r.step_arcsec) else "?", r.nsat6,
+        ("AB %.1f" % r.ab_brightest if np.isfinite(r.ab_brightest) else "%.0f DN/s" % r.ap04pk_dn) if not r.unpredictable else "saturated dispersed trace, count rate not usable", r.latent_exp, r.latent_up, r.claim) for r in ag.head(4).itertuples()) or "none"
+    if len(full) and len(expl) >= 0.5 * len(full): v = "FAIL"
+    elif len(full) and len(dirty) == 0 and len(full) >= 0.66 * n: v = "PASS"
+    elif len(clean) >= 2 and len(clean) >= 0.66 * n and (not len(dirty) or dirty.claim.abs().median() <= 1.5 * clean.claim.abs().median()): v = "PASS"
+    else: v = "NOT DECIDED"
+    T.append(dict(object=obj, entry=g.entry.iloc[0], exposures_checked=n, predecessors_planned=len(g), predecessors_read=int(g.read.sum()), pred_other_program=int((g.pred_prog != g.prog).sum()),
+                  gap_min_median=round(float(g.gap_start_min.median()), 1), gap_min_max=round(float(g.gap_start_min.max()), 1), pointing_step_arcsec_median=round(float(g.step_arcsec.median()), 1),
+                  exposures_with_SAT_within_6px=int((e.nsat > 0).sum()), exposures_not_predictable=int(e.up.isna().sum()), max_latent_over_signal=round(float(e.frac.max()), 4), max_upper_over_signal=round(float(e.fup.max()), 4),
+                  median_upper_over_signal=round(float(e.fup.median()), 5), exposures_upper_below_10pct=len(clean), exposures_latent_above_half=len(expl), claimed_signal_nJy_median=round(float(e.claim.abs().median()), 1), aggressors=agtxt, verdict=v))
+T = pd.DataFrame(T); T.to_csv(W + "latent_table.csv", index=False)
+pub = T[~T.object.str.startswith("CTRL")]; f = pub[pub.verdict == "FAIL"]; nd = pub[pub.verdict == "NOT DECIDED"]
+P("PREDECESSOR-EXPOSURE (LATENT IMAGE) CHECK OF ELEVEN PUBLISHED ENTRIES")
+P("published objects that FAIL: %s" % (", ".join(f.object) if len(f) else "none") + "; not decided: %s" % (", ".join(nd.object) if len(nd) else "none"))
+P("controls (known latent images, must fail): " + ", ".join("%s %s" % (r.object, r.verdict) for r in T[T.object.str.startswith("CTRL")].itertuples())); P("")
+P("\n".join(l for l in open(W + "plan.txt").read().split("\n(a)")[0].strip().split("\n") if not l.startswith("L1 listing"))); P("")
+X = pd.read_csv(W + "order.csv", dtype={"prog": str}); have = set(X.name)
+P("The bucket holds no Level 1 files (no L1 prefix under any program), so the list is the set of exposures with Level 2 products.  Exposures that exist only as Level 1 at MAST are missing from it:")
+DI = pd.concat([pd.read_csv("work/transients2/spec/dispersed_index.csv"), pd.read_csv("work/transients2/spec/extra_l1_dispersed.csv")], ignore_index=True); DI["name"] = DI.exposure.str[:25]; DI = DI.drop_duplicates("name"); DI["t"] = pd.to_datetime(DI.start_utc)
+P("  MAST dispersed exposures (index of 2026-12-11, work/transients2/spec/): %d, of which not in the list: %d (programs %s).  Imaging exposures that exist only as Level 1, and exposures not released at all, cannot be listed from here." % (len(DI), int((~DI.name.isin(have)).sum()), DI[~DI.name.isin(have)].program.value_counts().to_dict()))
+g_ = X.groupby("visit").n.agg(["min", "max", "count"]); gap_v = set(g_.index[(g_["max"] - g_["min"] + 1) != g_["count"]]); used = set(R.exp.str.rsplit("_", n=1).str[0]) | set(R.pred_exp.str.rsplit("_", n=1).str[0])
+P("  visits used here (detection or predecessor) with a missing exposure number: %d" % len(gap_v & used))
+P(""); cols = ["object", "exposures_checked", "predecessors_read", "pred_other_program", "gap_min_median", "gap_min_max", "pointing_step_arcsec_median", "exposures_with_SAT_within_6px", "exposures_not_predictable", "claimed_signal_nJy_median", "max_latent_over_signal", "max_upper_over_signal", "exposures_upper_below_10pct", "verdict"]
+P(T[cols].to_string(index=False)); P("")
+for r in T.itertuples(): P("%s [%s]: %s" % (r.object, r.verdict, r.aggressors))
+P(""); P("predecessor images: planned %d rows, %d unique images, read %d rows; not read: %d rows (%s)" % (len(R), R[R.pred_key != ""].pred_key.nunique(), int(R.read.sum()), int((~R.read).sum()),
+    "; ".join("%s: %d" % (k_, v_) for k_, v_ in R[~R.read].assign(why=lambda d: np.where(d.pred_key == "", "detector not in that exposure", d.read_error.fillna("no measurement").str[:60])).why.value_counts().items())))
+P("predecessor elements read:", R[R.read].pred_filt.value_counts().to_dict(), "; exposure types:", R[R.read].pred_etype.value_counts().to_dict())
+d = R[R.read & R.pred_njy_per_pix.isna()]; P("dispersed or other predecessors without a flux scale (measured in DN/s): %d rows; with SATURATED pixels within 6 px: %d; largest raw 0.4 arcsec sum %.0f DN/s" % (len(d), int((d.nsat6 > 0).sum()), d.ap04_dn.max() if len(d) else np.nan))
+P("\nrows with SATURATED pixels within 6 px of the object's pixel in a predecessor, or an upper estimate above 10 per cent of the signal:")
+q = R[R.read & ((R.nsat6 > 0) | (R.latent_up > 0.10 * R.claim.abs()))]
+P(q[["obj", "exp", "filt", "k", "pred_exp", "pred_filt", "gap_start_min", "step_arcsec", "nsat6", "nsat20", "peak_dist", "ab_brightest", "ap04_dn", "ap04pk_dn", "latent_exp", "latent_up", "claim"]].round(2).to_string(index=False) if len(q) else "  none")
+if os.path.exists(W + "shape.txt"): P("\nFOOTPRINT TEST (latent_shape.py)\n" + "\n".join(l for l in open(W + "shape.txt").read().split("\n") if "filters:" in l or l.startswith("raw")))
+# completeness of the list for each detection exposure: can an unlisted exposure fit between the predecessor and the detection exposure
+k1 = R[R.k == 1]; P("\nend of the predecessor to start of the detection exposure: %d of %d detection exposures within 1.5 min (no room for an unlisted exposure); longer gaps:" % (int((k1.gap_end_min <= 1.5).sum()), len(k1)))
+P(k1[k1.gap_end_min > 1.5][["obj", "exp", "filt", "det", "pred_prog", "pred_exp", "pred_filt", "pred_etype", "gap_end_min", "signal", "esignal"]].round(1).to_string(index=False))
+for r in k1[k1.gap_end_min > 1.5].itertuples():
+    t1 = pd.to_datetime(r.det_start); m = DI[(DI.t > t1 - pd.Timedelta(minutes=r.gap_end_min + 1)) & (DI.t < t1) & ~DI.name.isin(have)]
+    if len(m): P("  %s %s %s: MAST Level-1-only dispersed exposures inside the gap of the bucket list: %s" % (r.obj, r.exp, r.filt, ", ".join("%s %s %s" % (a_, b_, str(c_)[11:19]) for a_, b_, c_ in zip(m.name, m.element, m.t))))
+if os.path.exists(W + "t03_prism.txt"): P("  T03 F158: the last three prism exposures of each tile were measured on local count-rate images (latent_t03prism.py) and are used as its predecessors:\n" + "".join("    " + l for l in open(W + "t03_prism.txt").readlines()[1:]))
+if os.path.exists(W + "g1089_grism.txt"): P("  G1089_T01 F158 exposure 1 (wfi02), saturated grism trace 37 min earlier, direct test (latent_g1089_grism.py):\n" + "".join("    " + l for l in open(W + "g1089_grism.txt").readlines()))
+# same-pixel pairs: detection exposure and its immediate predecessor at the same pointing, both detection exposures (a fresh latent would drop to about 0.2-0.4 in the second)
+P("\nSAME-PIXEL PAIRS (second exposure taken at the same pointing right after the first; a latent image fades to 0.2-0.4 of its flux, a source stays):")
+F = R.drop_duplicates(["obj", "exp"]).set_index(["obj", "exp"])
+for obj, g in R[(R.k == 1) & (R.step_arcsec < 0.5) & R.esignal.notna() & (R.pred_filt == R.filt) & (R.baseline == 0)].groupby("obj", sort=False):
+    a = [(F.signal.get((obj, r.pred_exp), np.nan), r.signal, F.esignal.get((obj, r.pred_exp), np.nan), r.esignal) for r in g.itertuples()]; a = np.array([v for v in a if np.isfinite(v[0])])
+    if len(a): P("  %-10s %d pairs: sum of second / sum of first = %.2f +- %.2f" % (obj, len(a), a[:, 1].sum() / a[:, 0].sum(), np.hypot(np.sqrt((a[:, 3] ** 2).sum()), a[:, 1].sum() / a[:, 0].sum() * np.sqrt((a[:, 2] ** 2).sum())) / a[:, 0].sum()))
+# first exposure after a long gap
+P("\nSIGNAL IN EXPOSURES WHOSE PREDECESSOR ENDED MORE THAN 30 MIN EARLIER (no fresh latent possible), my eight and the controls:")
+for obj, g in R[(R.k == 1) & R.esignal.notna() & (R.baseline == 0)].groupby("obj", sort=False):
+    c = g[g.gap_end_min > 30]; w = g[g.gap_end_min <= 30]
+    P("  %-10s after a gap: %d exposures, S/N %s; within 30 min of the predecessor: %d exposures, median S/N %.1f" % (obj, len(c), " ".join("%.1f" % v for v in (c.signal / c.esignal)) or "-", len(w), (w.signal / w.esignal).median() if len(w) else np.nan))
+# (a) time line
+if os.path.exists(W + "timeline_a.csv"):
+    TL = pd.read_csv(W + "timeline_a.csv", dtype={"prog": str}); P("\n(a) LMC star 46793, wfi04: every exposure of the release 2026-11-30 09:00-13:00 UT (timeline_a.csv): %d exposures, programs %s, elements %s" % (len(TL), TL.prog.value_counts().to_dict(), TL.filt.value_counts().to_dict()))
+    P("    start-to-start cadence: min %.1f s, median %.1f s, max %.1f s; pointing of detector 01 relative to the median: E %.2f to %.2f px, N %.2f to %.2f px; roll range %.4f deg" % (TL.cadence_s.min(), TL.cadence_s.median(), TL.cadence_s.max(), TL.dE_px.min(), TL.dE_px.max(), TL.dN_px.min(), TL.dN_px.max(), TL.roll_ref.max() - TL.roll_ref.min()))
+    from astropy.time import Time
+    lc = pd.read_csv("skydex_repo/findings/code/roman-j052226-692032-hour-long-brightening/lightcurve.csv"); TL["mjd"] = Time(list(TL.start), scale="utc").mjd; j = np.abs(lc.mjd.values[None, :] - TL.mjd.values[:, None]).argmin(1)
+    ok = np.abs(lc.mjd.values[j] - TL.mjd.values) < 60 / 86400; TL["flux_ratio"] = np.where(ok, lc.psf_flux_ratio.values[j], np.nan); TL["hh"] = TL.start.str[11:16]
+    TL["step_px"] = np.hypot(TL.dE_px.diff(), TL.dN_px.diff()); TL["cycle_resid_px"] = np.hypot(TL.dE_px - TL.dE_px.shift(12), TL.dN_px - TL.dN_px.shift(12)); TL.to_csv(W + "timeline_a.csv", index=False)
+    P("    exposures matched to the published light curve: %d of %d; step between consecutive exposures: median %.2f px, max %.2f px; the offsets repeat every 12 exposures (difference from 12 exposures earlier: median %.2f px, max %.2f px)" % (
+        int(ok.sum()), len(TL), TL.step_px.median(), TL.step_px.max(), TL.cycle_resid_px.median(), TL.cycle_resid_px.max()))
+    for lab, a, b in (("before 09:00-10:15", "09:00", "10:15"), ("rise 10:15-10:35", "10:15", "10:35"), ("plateau 10:35-11:40", "10:35", "11:40"), ("fall 11:40-12:00", "11:40", "12:00"), ("after 12:00-13:00", "12:00", "13:00")):
+        q = TL[(TL.hh >= a) & (TL.hh < b)]; P("    %-20s n %2d  flux ratio mean %.3f  offsets E %.2f+-%.2f N %.2f+-%.2f px  max step %.2f px  max cadence %.0f s" % (lab, len(q), q.flux_ratio.mean(), q.dE_px.mean(), q.dE_px.std(), q.dN_px.mean(), q.dN_px.std(), q.step_px.max(), q.cadence_s.max()))
+    P("    time line 10:05-10:45 UT (start, offset E, N px, flux ratio): " + " | ".join("%s %+.1f %+.1f %.3f" % (r.hh, r.dE_px, r.dN_px, r.flux_ratio) for r in TL[(TL.hh >= "10:05") & (TL.hh < "10:45")].itertuples()))
+    g = R[R.obj == "LMC_46793"]; P(g[["exp", "det_start", "note", "x", "y", "k", "pred_exp", "gap_start_min", "step_arcsec", "nsat6", "nsat20", "peak6_njy", "peak_dist", "ap04_njy", "ab_brightest", "latent_exp", "latent_up"]].round(2).to_string(index=False))
+
+### latent_shape.py   (Footprint test)
+"""Footprint test for the latent-image check (my eight published transients and two known latent images as controls).
+A latent image is broader than a star and does not grow with wavelength: raw 0.4/0.2 arcsec aperture ratio about 1.5 in every
+filter and brightest-pixel share 0.16-0.22, against stars 1.18-1.49 (F106-F184) and 0.29-0.34 (work/transients2/p1084_x/full.txt).
+From the forced-photometry tables (raw sums f_ap02, f_ap04; apc02/apc04 = star total/aperture ratios of the same detector-exposure)
+per object and filter, over the detection exposures of work/transients2/latent/detections.csv (all exposures of the detection dates):
+  ratio  = sum(f_ap04 - ref) / sum(f_ap02 - ref), ref = mean of the same filter's exposures on the other dates if any (host light);
+  star   = median apc02/apc04 (the raw 0.4/0.2 ratio of stars on the same exposures);
+  share  = median over exposures of (brightest pixel of the 3x3 box at the position, background subtracted) / raw 0.2 arcsec sum.
+usage: latent_shape.py -> work/transients2/latent/shape.csv, shape.txt"""
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[k] = "1"
+import numpy as np, pandas as pd
+W = "work/transients2/latent/"; CL = "work/transients2/cls/"
+M = [("T03", "T03", "T03", ["2026-10-11"]), ("G1089_T01", "g1089_t01", "G1089_T01", ["2026-11-16", "2026-11-17"]), ("C1020_T14", "vet_c1020", "C1020_T14", ["2026-11-01"]),
+     ("C1020_T16", "vet_c1020", "C1020_T16", ["2026-11-01"]), ("C1049_T07", "cosmos_t", "C1049_T07", ["2026-12-08"]), ("C1049_T08", "cosmos_t", "C1049_T08", ["2026-12-08"]),
+     ("P1084_T57", "p1084_t", "P1084_T57", ["2026-10-29", "2026-11-06", "2026-12-01", "2026-12-07"]), ("P1084_T60", "p1084_t", "P1084_T60", ["2026-10-29", "2026-11-06", "2026-12-01", "2026-12-06", "2026-12-07"]),
+     ("CTRL_T67", "vet_p1084_x", "P1084_T67", ["2026-12-01"]), ("CTRL_T61", "vet_p1084_x", "P1084_T61", ["2026-12-01"])]
+REFD = {"C1020_T14": ["2026-10-24"]}          # T14 is already bright on 10-24: its 10-24 level is the reference, the ratio is that of the rise
+rows = []
+for obj, tag, cid, dates in M:
+    d = pd.read_csv(CL + tag + "/forced.csv", dtype={"prog": str}); d = d[d.id == cid].copy(); d["date"] = d.start.str[:10]
+    for fl, g in d.groupby("filt"):
+        a = g[g.date.isin(dates) & (g.nbad_ap02 == 0)]; r = g[~g.date.isin(dates) & (g.nbad_ap02 == 0)]
+        if not len(a): continue
+        r2, r4 = (r.f_ap02.mean(), r.f_ap04.mean()) if len(r) else (0.0, 0.0); s2 = (a.f_ap02 - r2).sum(); s4 = (a.f_ap04 - r4).sum(); v2 = (a.e_ap02 ** 2).sum() + (len(a) ** 2 * (r.e_ap02 ** 2).sum() / len(r) ** 2 if len(r) else 0)
+        v4 = (a.e_ap04 ** 2).sum() + (len(a) ** 2 * (r.e_ap04 ** 2).sum() / len(r) ** 2 if len(r) else 0); q = s4 / s2 if s2 > 0 else np.nan; eq = np.sqrt(max(v4 + q * q * v2 - 2 * q * v2, 0)) / s2 if s2 > 0 else np.nan
+        sh = []
+        for e in a.itertuples():
+            f = CL + "%s/cut/%s/%s.npz" % (tag, cid, e.name)
+            if not os.path.exists(f) or not e.f_ap02 > 0: continue
+            z = np.load(f); i, j = int(round(e.yc)), int(round(e.xc)); im = z["data"].astype(float) - e.bkg; b = im[i - 1:i + 2, j - 1:j + 2]
+            if b.size == 9 and np.isfinite(b).all(): sh.append(b.max() / e.f_ap02)
+        rows.append(dict(obj=obj, filt=fl, n=len(a), nref=len(r), sn02=s2 / np.sqrt(v2), ratio=q, eratio=eq, star=float(np.median(a.apc02 / a.apc04)), share=float(np.median(sh)) if sh else np.nan, nshare=len(sh)))
+S = pd.DataFrame(rows); S["z_star"] = (S.ratio - S.star) / S.eratio; S["z_latent"] = (S.ratio - 1.5) / S.eratio; S.to_csv(W + "shape.csv", index=False)
+out = open(W + "shape.txt", "w")
+def P(*a):
+    s = " ".join(str(x) for x in a); print(s); out.write(s + "\n")
+pd.set_option("display.width", 220); P("raw 0.4/0.2 arcsec aperture ratio of the added light per object and filter; star = same ratio for stars on the same exposures; a latent image gives about 1.5 in every filter")
+P(S.round(3).to_string(index=False)); P("")
+for obj, g in S.groupby("obj", sort=False):
+    g = g[np.isfinite(g.ratio) & (g.eratio > 0) & (g.sn02 > 5)]
+    if not len(g): P(obj, "no filter with S/N > 5"); continue
+    w = 1 / g.eratio ** 2; ds = ((g.ratio - g.star) * w).sum() / w.sum(); dl = ((g.ratio - 1.5) * w).sum() / w.sum(); e = 1 / np.sqrt(w.sum())
+    P("%-10s %d filters: ratio minus star ratio %+.3f +- %.3f (%.1f sigma); ratio minus 1.5 %+.3f +- %.3f (%.1f sigma); chi2 against stars %.1f, against a latent image %.1f; median brightest-pixel share %.2f" % (
+        obj, len(g), ds, e, ds / e, dl, e, dl / e, (g.z_star ** 2).sum(), (g.z_latent ** 2).sum(), g.share.median()))
+
+### latent_t03prism.py   (Measures the prism predecessors of the F158 exposures)
+"""T03, F158 exposures of 2026-10-11: the exposures taken immediately before them are six prism exposures per tile that exist only
+as Level 1 at MAST (not in the bucket, so not in the time-ordered list).  The last three per tile were reduced to count-rate images
+for the prism follow-up (work/transients2/spec/rate/*_prism_rate.npz: rate DN/s, ngood = good reads per pixel, njump).  The prism
+exposures are at the same pointing as the F158 exposures.  Here: the same quantities as latent_read.py at T03's detector pixel in
+the three rate images of each tile (truncated ramps within 6 px in place of the SATURATED flag), and how unusual the local raw
+0.4 arcsec sum is among 4000 random positions of the same image.
+usage: latent_t03prism.py -> work/transients2/latent/override_t03.csv, t03_prism.txt"""
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[k] = "1"
+import ast, json, numpy as np, pandas as pd
+W = "work/transients2/latent/"; R4 = 0.4 / 0.11; rng = np.random.default_rng(3)
+R = pd.read_csv(W + "plan.csv", dtype={"prog": str}); T = R[(R.obj == "T03") & (R.filt == "f158") & (R.k == 1)]
+def meas(im, ng, x, y, nom):
+    x0, y0 = int(round(x)), int(round(y)); a, b, c, d = max(0, x0 - 25), min(im.shape[1], x0 + 26), max(0, y0 - 25), min(im.shape[0], y0 + 26); s = im[c:d, a:b].astype(float); yy, xx = np.mgrid[c:d, a:b]; r = np.hypot(xx - x, yy - y)
+    ann = (r >= 12) & (r <= 22) & np.isfinite(s); bkg = np.median(s[ann]); s = s - bkg; m6 = r <= 6; v = np.where(m6 & np.isfinite(s), s, -np.inf); j = np.unravel_index(np.argmax(v), v.shape); rp = np.hypot(xx - xx[j], yy - yy[j])
+    return dict(nsat6=int((ng[c:d, a:b][m6] < 0.9 * nom).sum()), nsat20=int((ng[c:d, a:b][r <= 20] < 0.9 * nom).sum()), bkg_dn=float(bkg), peak6_dn=float(s[j]), peak_dist=float(r[j]), ap04_dn=float(np.nansum(s[r <= R4])), ap04pk_dn=float(np.nansum(s[rp <= R4])), npix6=int(m6.sum()))
+rows = []; out = open(W + "t03_prism.txt", "w")
+def P(*a):
+    s = " ".join(str(x) for x in a); print(s); out.write(s + "\n")
+for t in T.itertuples():
+    n = int(t.exp[-4:]); t1 = pd.to_datetime(t.det_start); wi = json.load(open("work/transients2/cls/wcsinfo/1062/%s_wfi%02d_f158.json" % (t.exp, t.det)))
+    seq = [("%s004002_%04d" % (t.exp[:14], k_), "prism") for k_ in (3, 2, 1)]
+    if n == 2: seq = [(t.exp[:-4] + "0001", "f158")] + seq
+    for k, (nm, el) in enumerate(seq[:3], 1):
+        if el != "prism": continue
+        f = "work/transients2/spec/rate/%s_wfi%02d_prism_rate.npz" % (nm, t.det)
+        if not os.path.exists(f): P("missing", f); continue
+        z = np.load(f, allow_pickle=True); meta = ast.literal_eval(str(z["meta"][0])); im = z["rate"]; ng = z["ngood"]; nom = float(np.median(ng)); o = meas(im, ng, t.x, t.y, nom)
+        xs = rng.uniform(40, 4040, 4000); ys = rng.uniform(40, 4040, 4000); ref = np.array([meas(im, ng, a, b, nom)["ap04_dn"] for a, b in zip(xs, ys)]); t0 = pd.to_datetime(meta["start"]); ex = meta["frame_time"] * meta["nread"]
+        o.update(obj="T03", exp=t.exp, k=k, pred_exp=nm, pred_filt="prism", pred_etype="WFI_SPECTRAL (Level 1 at MAST, local count-rate image)", pred_start=meta["start"], pred_exptime=ex, gap_start_min=(t1 - t0).total_seconds() / 60,
+                 gap_end_min=(t1 - t0).total_seconds() / 60 - ex / 60, step_arcsec=3600 * np.hypot((meta["ra_ref"] - wi["ra_ref"]) * np.cos(np.radians(wi["dec_ref"])), meta["dec_ref"] - wi["dec_ref"]), pct_of_random=float((ref < o["ap04_dn"]).mean() * 100), random_p50=float(np.median(ref)), random_p99=float(np.percentile(ref, 99)), nominal_reads=nom)
+        rows.append(o)
+O = pd.DataFrame(rows); O.to_csv(W + "override_t03.csv", index=False); pd.set_option("display.width", 250)
+P("T03 pixel in the prism exposures that precede the F158 exposures (DN/s; nsat = pixels with fewer than 0.9 of the nominal good reads)")
+P(O[["exp", "k", "pred_exp", "gap_start_min", "gap_end_min", "nsat6", "nsat20", "bkg_dn", "peak6_dn", "ap04_dn", "ap04pk_dn", "pct_of_random", "random_p50", "random_p99", "nominal_reads"]].round(2).to_string(index=False))
+
+### t2latent_notes.py   (Writes this note from the tables)
+"""Draft one Skydex follow-up per published entry with the outcome of the predecessor-exposure (latent image) check.
+Reads the finished check (work/transients2/latent/: latent_table.csv, latent_rows.csv, shape.csv, g1089_grism.txt/.png,
+t03_prism.txt, override_t03.csv, timeline_a.csv) and writes, for each of the eleven parent entries,
+skydex/transients2_latent/<parent>/latent-image-check/{latent-image-check.md, files/, assets/}.
+No new measurement is made here; every number comes from those tables (written 2026-12-12 by latent_verdict.py, latent_shape.py,
+latent_g1089_grism.py, latent_t03prism.py).  Staging: skydex/stage_transients2_latent.sh.
+usage (from the project root): t2latent_notes.py"""
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[k] = "1"
+import json, shutil, numpy as np, pandas as pd
+W = "work/transients2/latent/"; T = "code/transients2/"; OUT = "skydex/transients2_latent/"; SL = "latent-image-check"
+DATE = "2026-12-12"; AUTHOR = "@pmcao, Anna Cao, Alex Cao"
+TB = pd.read_csv(W + "latent_table.csv"); RW = pd.read_csv(W + "latent_rows.csv", low_memory=False); SH = pd.read_csv(W + "shape.csv")
+CTRL = ["CTRL_T67", "CTRL_T61"]
+q = lambda s: json.dumps(s, ensure_ascii=False)
+
+# per detection exposure: both predecessors summed (as in latent_verdict.py)
+def per_exposure(objs):
+    r = RW[RW.obj.isin(objs)].copy()
+    g = r.groupby(["obj", "exp", "det", "filt"], sort=False)
+    e = g.agg(start=("det_start", "first"), claim=("claim", "first"), lat=("latent_exp", "sum"), up=("latent_up", lambda s: s.sum(min_count=len(s))),
+              nsat=("nsat6", "sum"), gap1=("gap_start_min", "first")).reset_index()
+    return e
+
+def fmt(x, nd=4):
+    if pd.isna(x): return "n/a"
+    return ("%.*f" % (nd, x)) if abs(x) >= 10 ** -nd or x == 0 else "%.1e" % x
+
+CODE_COMMON = [("latent_plan.py", "Plan: time-ordered list of every exposure with Level 2 products (53 programs), the detection exposures and their one and two predecessors"),
+               ("cls_cover.py", "Helper of latent_plan.py: exposure coverage and WCS from the public bucket"),
+               ("latent_read.py", "Reads 51-row strips of each predecessor image (data and dq) and measures what sat on the object's pixel"),
+               ("latent_io.py", "Helper of latent_read.py: partial reads of the public Level 2 files"),
+               ("calio.py", "Helper: reads the public Level 2 calibrated images"),
+               ("latent_gate.sh", "Starts each single-threaded worker only below the shared machine's load ceiling"),
+               ("latent_l1list.py", "Lists Level 1 keys in the public bucket (there are none, so exposures that exist only at Level 1 cannot be ordered)"),
+               ("latent_verdict.py", "Expected and upper latent flux per detection exposure, the pass/fail rule and the tables"),
+               ("t2latent_notes.py", "Writes this note from the tables")]
+
+ENTRIES = []
+def entry(**kw): ENTRIES.append(kw)
+
+COMMON_LIMITS = [
+    "The latent fraction (1.2e-4, range 0.7e-4 to 2.4e-4, of the star's raw 0.4 arcsec sum, and 0.19 of that one exposure later) was measured in program 1084 at gaps of 5.7 min between exposures. It was not re-measured in other programs, other filters or other gaps.",
+    "The time-ordered list holds only exposures that have Level 2 products in the public bucket (17035 exposures in 6670 visits; the bucket holds no Level 1 files). An exposure that exists only as Level 1 at MAST, or was not released, cannot be placed in the sequence; this matters only where the gap between the end of the listed predecessor and the start of the detection exposure is longer than about 1.5 min.",
+    "Dispersed (grism, prism) and dark predecessors have no flux scale; their pixels were measured in DN/s, and saturated pixels were counted.",
+    "Only the detector rows within 25 px of the object's pixel were read in each predecessor image.",
+]
+
+# ---------------------------------------------------------------- my eight transients
+def tr(parent, obj, name, title, summary, findings, limits, extra_files=(), extra_assets=(), extra_code=()):
+    entry(parent=parent, objs=[obj], names={obj: name}, title=title, summary=summary, findings=findings, limits=limits,
+          extra_files=list(extra_files), extra_assets=list(extra_assets), extra_code=list(extra_code), footprint=True)
+
+tr("roman-j035439-492257-transient", "T03", "T03",
+   "Latent-image check: T03 is not a latent image of a saturated star (one exposure and the prism gap noted)",
+   "Predecessor test on all 24 detection exposures (48 earlier images read): no saturated star under the pixel; upper latent below 10% of the signal in 23 of 24. A latent fades, but T03 keeps its flux in 12 same-pixel pairs (1.00 +- 0.05).",
+   ["**One exposure has a larger upper estimate than the others, and it does not fit a latent image.** The first F062 exposure on detector wfi01 (r0106202001001001001_0001) follows a program 1028 F146 exposure of another field (pointing step 88798 arcsec) taken 68.5 min earlier. No pixel within 6 px of T03's pixel was saturated there; the brightest source within 6 px is AB 20.4 at 5.5 px. The latent expected at T03's own pixel is 0; the upper estimate, centred on that neighbour with the largest latent fraction, is 20.4 + 6.9 nJy, 0.52 of the 52.8 nJy measured in that exposure. The second exposure at the same pixel is brighter, not fainter, while a latent fades from one exposure to the next, and 68.5 min is twelve times the gap at which the latent fraction was measured.",
+    "**T03 keeps its flux when the pointing stays.** In 12 pairs of exposures taken at the same pointing one after the other, the second carries 1.00 +- 0.05 of the flux of the first. A latent image would fall to 0.2 to 0.4 of it.",
+    "**The F158 predecessors are prism exposures that exist only as Level 1 at MAST.** The three prism exposures immediately before each F158 exposure were read from local count-rate images built from those Level 1 files: no saturated pixel within 20 px of T03's pixel, and the raw sum at the pixel between the 0.02nd and 71st percentiles of random positions on the same images (t03_prism.txt).",
+    "**Footprint.** Over four filters the raw 0.4/0.2 arcsec aperture ratio of the added light matches stars on the same exposures (+0.095 +- 0.088) and is 2.3 sigma below the 1.5 of a latent image (chi-square 3.5 against stars, 8.6 against a latent); the brightest pixel holds 0.33 of the 0.2 arcsec flux (stars 0.29 to 0.34, latent images 0.16 to 0.22)."],
+   ["Of the 24 prism exposures of program 1062 that exist only as Level 1, the last three before each F158 exposure of T03 were measured; the earlier ones (three or more exposures before) were not. A latent from those would have faded by at least another factor 0.19 per exposure.",
+    "Two detection exposures follow their listed predecessor by more than 1.5 min (67.5 min and 26.9 min, end to start), so an unlisted exposure in between cannot be excluded from here."],
+   extra_files=[("t03_prism.txt", "Prism (Level 1 only) predecessors of the F158 exposures, measured on local count-rate images"),
+                ("override_t03.csv", "The same rows as used by latent_verdict.py")],
+   extra_code=[("latent_t03prism.py", "Measures the prism predecessors of the F158 exposures")])
+for e in ENTRIES: e["src_extra"] = {"t03_prism.txt": W + "t03_prism.txt", "override_t03.csv": W + "override_t03.csv"}
+
+tr("roman-j034215-471306-transient", "G1089_T01", "G1089_T01",
+   "Latent-image check: G1089_T01 is not a latent image; one exposure after a saturated grism trace measured directly",
+   "Predecessor test on 40 detection exposures (80 earlier images): upper latent below 10% of the signal in 39. The 40th follows a saturated grism trace by 37 min; its latent there is at most 22 +- 11 nJy against 448 +- 163 nJy.",
+   ["**39 of 40 detection exposures pass with a wide margin**: the largest upper estimate is 0.49 percent of the signal.",
+    "**One exposure follows a saturated dispersed trace.** The first F158 exposure of 2026-11-16 on detector wfi02 (r0108905037001002001_0001) follows a program 1019 grism exposure that started 38.7 min earlier (37.3 min end to start). That grism exposure has 44 saturated pixels within 6 px of the object's pixel (a 15 x 121 px saturated strip), so the latent fraction cannot be applied (no usable count rate under saturation). It was measured directly instead: in the F158 exposure the sky inside the saturated strip is brighter than in a ring 2 to 8 px outside it by 2.11 +- 1.07 nJy per pixel (object's own pixels left out). A latent of that surface brightness adds 21.9 +- 11.2 nJy to the 0.2 arcsec aperture before the local background is removed; the object's flux in this exposure is 448 +- 163 nJy.",
+    "**Same pointing, same flux.** In 4 pairs at the same pointing, the second exposure carries 0.82 +- 0.21 of the first (a latent would fall to 0.2 to 0.4).",
+    "**Footprint.** Over five filters the aperture ratio matches stars (+0.026 +- 0.072) and is 4.3 sigma below a latent image (chi-square 1.1 against stars, 19.9 against a latent); brightest-pixel share 0.37."],
+   ["Two detection exposures follow their listed predecessor by more than 1.5 min (37.3 min after the grism exposure, and 21.7 min), so an unlisted exposure in between cannot be excluded from here."],
+   extra_files=[("g1089_grism.txt", "Direct measurement of the grism latent in the F158 exposure 37 min later")],
+   extra_assets=[("g1089_grism.png", "Grism exposure before the first F158 exposure of 2026-11-16 (saturated pixels) and the F158 exposure 37 min later")],
+   extra_code=[("latent_g1089_grism.py", "Direct measurement of the grism latent")])
+ENTRIES[-1]["src_extra"] = {"g1089_grism.txt": W + "g1089_grism.txt", "g1089_grism.png": W + "g1089_grism.png"}
+
+tr("roman-j092338-265538-transient", "C1020_T14", "C1020_T14",
+   "Latent-image check: C1020_T14 is not a latent image of a saturated star",
+   "Predecessor test on all 12 detection exposures (24 earlier images read): no saturated pixel near the object's pixel and an upper latent estimate of at most 0.02 percent of the signal; the footprint is a star's, not a latent's.",
+   ["**All 12 detection exposures pass**: no saturated pixel within 6 px of the object's pixel in any of the 24 predecessors, all of program 1020, 5.9 to 12.8 min earlier; largest upper estimate 0.02 percent of the signal.",
+    "**Footprint.** Over three filters the aperture ratio matches stars (+0.004 +- 0.038) and is 8.5 sigma below a latent image (chi-square 6.4 against stars, 76.5 against a latent); brightest-pixel share 0.28."],
+   [])
+ENTRIES[-1]["src_extra"] = {}
+tr("roman-j092348-265845-transient", "C1020_T16", "C1020_T16",
+   "Latent-image check: C1020_T16 is not a latent image of a saturated star",
+   "Predecessor test on all 6 detection exposures (12 earlier images read, all program 1020, 6 to 12 min earlier): no saturated pixel near the pixel; upper latent estimate at most 1.4 percent of the signal. The footprint test is not decisive here.",
+   ["**All 6 detection exposures pass**: no saturated pixel within 6 px of the object's pixel in any of the 12 predecessors; largest upper estimate 1.4 percent of the signal. Every detection exposure follows its predecessor within 1.5 min (end to start), so no unlisted exposure fits in between.",
+    "**The footprint test does not decide for this faint object.** Only one filter has enough signal: the aperture ratio is 1.9 sigma above stars and 1.0 sigma from a latent image (chi-square 3.8 against stars, 1.0 against a latent), and the brightest pixel holds 0.41 of the flux (more concentrated than both stars and latent images). The outcome rests on the predecessor images, which hold no star bright enough to leave a latent."],
+   [])
+ENTRIES[-1]["src_extra"] = {}
+tr("roman-j095945p022342-transient", "C1049_T07", "C1049_T07",
+   "Latent-image check: C1049_T07 is not a latent image; it is bright in an exposure that no fresh latent can reach",
+   "Predecessor test on 10 detection exposures (20 earlier images): upper latent at most 0.8 percent of the signal. One F062 exposure that follows a 229 min gap after a dark, where no fresh latent is possible, carries the source at S/N 17.7.",
+   ["**All 10 detection exposures pass**: no saturated pixel within 6 px of the object's pixel in any predecessor; largest upper estimate 0.8 percent of the signal.",
+    "**Seen where no fresh latent is possible.** The first F062 exposure of the visit (r0104903003001001001_0001) starts 228.9 min after the end of the preceding exposure (a program 1025 dark); the object is there at S/N 17.7.",
+    "**Footprint.** The aperture ratio matches stars (+0.022 +- 0.088) and is 3.8 sigma below a latent image (chi-square 0.1 against stars, 14.2 against a latent); brightest-pixel share 0.36."],
+   ["Two detection exposures follow their listed predecessor by more than 1.5 min (30.1 min and 228.9 min, end to start); an exposure that exists only as Level 1 or was not released could sit in such a gap."])
+ENTRIES[-1]["src_extra"] = {}
+tr("roman-j100103p022338-transient", "C1049_T08", "C1049_T08",
+   "Latent-image check: C1049_T08 is not a latent image of a saturated star",
+   "Predecessor test on all 8 detection exposures (16 earlier images read, all program 1049, 1.7 to 4.3 min earlier): no saturated pixel near the object's pixel; upper latent estimate at most 0.02 percent of the signal.",
+   ["**All 8 detection exposures pass**: no saturated pixel within 6 px in any of the 16 predecessors; largest upper estimate 0.02 percent of the signal.",
+    "**Footprint.** Over two filters the aperture ratio matches stars (+0.006 +- 0.080) and is 3.9 sigma below a latent image (chi-square 0.1 against stars, 15.5 against a latent); brightest-pixel share 0.30."],
+   ["One detection exposure (first F158 of its visit) follows its listed predecessor by 1.5 min, end to start, at the edge of the range where an unlisted exposure could fit."])
+ENTRIES[-1]["src_extra"] = {}
+tr("roman-j174023p730300-transient", "P1084_T57", "P1084_T57",
+   "Latent-image check: P1084_T57 is not a latent image of a saturated star",
+   "Predecessor test on all 18 detection exposures over four dates (36 earlier images read): no saturated pixel near the object's pixel; upper latent estimate at most 3.7 percent of the signal. The footprint is a star's.",
+   ["**All 18 detection exposures pass**: no saturated pixel within 6 px of the object's pixel in any of the 36 predecessors (programs 1084, 1039, 1042); largest upper estimate 3.7 percent of the signal.",
+    "**Detected on several dates.** The object is measured on 2026-10-29, 11-06, 12-01 and 12-07, at different pointings; a latent lasts minutes, not days.",
+    "**Seen after a long gap.** One F158 exposure starts 101 min after the end of the preceding exposure (a program 1039 dark) and carries the object at S/N 5.7.",
+    "**Footprint.** Over three filters the aperture ratio matches stars (-0.113 +- 0.109) and is 2.7 sigma below a latent image (chi-square 1.1 against stars, 7.5 against a latent); brightest-pixel share 0.29."],
+   ["Two detection exposures follow their listed predecessor by more than 1.5 min (101.0 min after a dark, 7.1 min after a program 1042 F062 exposure)."])
+ENTRIES[-1]["src_extra"] = {}
+tr("roman-j173931p725738-transient", "P1084_T60", "P1084_T60",
+   "Latent-image check: P1084_T60 is not a latent image of a saturated star",
+   "Predecessor test on all 20 detection exposures over five dates (40 earlier images read): no saturated pixel near the object's pixel; upper latent estimate at most 0.03 percent of the signal. The footprint is a star's (8.8 sigma from a latent).",
+   ["**All 20 detection exposures pass**: no saturated pixel within 6 px of the object's pixel in any of the 40 predecessors (all program 1084, 5.6 to 12.0 min earlier); largest upper estimate 0.03 percent of the signal. Every detection exposure follows its predecessor within 1.5 min, end to start.",
+    "**Footprint.** Over five filters the aperture ratio matches stars (-0.001 +- 0.030) and is 8.8 sigma below a latent image (chi-square 1.8 against stars, 84.1 against a latent); brightest-pixel share 0.32.",
+    "This test is independent of the parent's case, which rests on the rise at fixed roll angle and on the pixels."],
+   [])
+ENTRIES[-1]["src_extra"] = {}
+
+# ---------------------------------------------------------------- three entries of other searches in this project
+entry(parent="roman-j174700-285411-microlensing-candidate", objs=["S00200"], names={"S00200": "S00200"}, footprint=False,
+      title="Latent-image check: the brightening of S00200 is not a latent image of a saturated star",
+      summary="Predecessor test on 10 detection exposures (one per filter and date; 20 earlier images read): three predecessors have a saturated star 5.7-5.9 px away, but the upper latent estimate is at most 0.17 percent of the flux change.",
+      findings=["**All 10 detection exposures pass.** The predecessors are program 1054 exposures 1.6 to 4.2 min earlier. In three of them a saturated star (AB 15.3 to 17.0) lies 5.7 to 5.9 px from the star's pixel; the latent expected at the pixel is 1.5 to 1.9 nJy, and even centred on that star with the largest latent fraction it is at most 188 nJy, against flux changes of 1.1e5 to 1.9e6 nJy in those three exposures (largest ratio over all ten: 0.17 percent).",
+                "The claimed signal here is the change of the star's flux between the dates of each filter (the star's flux where a filter has one date)."],
+      limits=["Capped at one detection exposure per filter and date (10 of the exposures of the event); the others were not read.",
+              "The cadence here (1.6 to 4.2 min) is shorter than the 5.7 min at which the latent fraction was measured. A latent ten times larger than assumed would still be under 2 percent of the change."],
+      extra_files=[], extra_assets=[], extra_code=[], src_extra={})
+BJ = ["BJ175114", "BJ174320", "BJ174435", "BJ174511", "BJ175059", "BJ174519", "BJ174813", "BJ174635", "BJ174853", "BJ174611", "BJ174322", "BJ174500", "BJ174224"]
+names = {r.obj: str(r.note).replace("Roman ", "") for r in RW[RW.obj.isin(BJ)].drop_duplicates("obj").itertuples()}
+entry(parent="roman-j175114-290014-bulge-brightening-candidates", objs=BJ, names=names, footprint=False,
+      title="Latent-image check: none of the thirteen bulge brightenings is a latent image of a saturated star",
+      summary="Predecessor test on 63 detection exposures of all 13 stars (126 earlier images read): four stars have a saturated neighbour 3.5-5.4 px away in a predecessor, but every upper latent estimate is below 0.9 percent of the flux change.",
+      findings=["**All 13 stars pass, in every exposure checked.** The predecessors are program 1054 exposures 1.6 to 4.5 min earlier. Four stars (J174320.01-292329.7, J174813.10-275316.2, J174853.34-300212.1, J174500.74-272329.1) have a saturated neighbour (AB 14.6 to 15.7) 3.5 to 5.4 px from their pixel in one or two predecessors. The latent expected at the pixel is at most 358 nJy, and the upper estimate at most 1742 nJy, against flux changes of 1.1e5 to 1.5e6 nJy in those exposures; the largest ratio over all 13 stars is 0.85 percent (J174500.74-272329.1).",
+                "The claimed signal is the change of the star's flux between the two dates of each filter (the star's flux itself where a filter has one date)."],
+      limits=["Capped at one detection exposure per star, filter and date; the other exposures were not read.",
+              "The cadence here (1.6 to 4.5 min) is shorter than the 5.7 min at which the latent fraction was measured. A latent ten times larger than assumed would still be under 9 percent of the change for every star."],
+      extra_files=[], extra_assets=[], extra_code=[], src_extra={})
+entry(parent="roman-j052226-692032-hour-long-brightening", objs=["LMC_46793"], names={"LMC_46793": "LMC star 46793"}, footprint=False,
+      title="Latent-image check: the hour-long brightening of LMC star 46793 is not a latent image",
+      summary="Predecessor test on 10 exposures across the rise, plateau and fall (20 earlier images, all program 1018 F146): no saturated pixel within 20 px; upper latent estimate at most 2.6 nJy, 0.5 percent of the 510 nJy peak excess.",
+      findings=["**All 10 exposures pass.** Every predecessor is a program 1018 F146 exposure of the same field 1.8 to 4.1 min earlier, with pointing steps of 0.2 to 0.6 arcsec. No pixel within 20 px of the star's pixel is saturated in any of them; the brightest source within 6 px is AB 21.7 to 22.3 (the star and its neighbours). The latent expected at the pixel is at most 0.81 nJy and the upper estimate at most 2.57 nJy, against the peak excess of 510 nJy.",
+                "**Nothing else was observed in between.** All 123 exposures of the release between 09:00 and 13:00 UT on 2026-11-30 on this detector are program 1018 F146 exposures (cadence 110.7 to 137.6 s). The dither offsets repeat every 12 exposures (difference from 12 exposures earlier: median 0.11 px), while the flux rises over about 20 min, stays up for about 65 min and falls over about 20 min; the brightening does not follow the dither cycle.",
+                "The star itself is not saturated (no saturated pixel within 20 px of its pixel in any predecessor), so its own persistence cannot make the signal."],
+      limits=["The cadence here (about 2 min) is shorter than the 5.7 min at which the latent fraction was measured. A latent ten times larger than assumed would still be 5 percent of the excess."],
+      extra_files=[("timeline_a.csv", "Every exposure of 2026-11-30 09:00-13:00 UT on this field: start, pointing offsets, flux ratio")],
+      extra_assets=[], extra_code=[], src_extra={"timeline_a.csv": W + "timeline_a.csv"})
+
+ROWCOLS = ["obj", "prog", "exp", "det", "filt", "x", "y", "det_start", "claim", "k", "pred_prog", "pred_exp", "pred_filt", "pred_etype", "pred_start",
+           "gap_start_min", "gap_end_min", "step_arcsec", "nsat6", "nsat20", "peak_dist", "ab_brightest", "ap04_njy", "ap04pk_njy", "latent_exp", "latent_up", "unpredictable"]
+
+def write(E):
+    P = E["parent"]; D = OUT + P + "/" + SL + "/"; F = D + "files/"; A = D + "assets/"
+    shutil.rmtree(D, ignore_errors=True); os.makedirs(F); os.makedirs(A)
+    objs = E["objs"]; tb = pd.concat([TB[TB.object.isin(objs)], TB[TB.object.isin(CTRL)]])
+    tb.to_csv(F + "latent_summary.csv", index=False)
+    RW[RW.obj.isin(objs + CTRL)][ROWCOLS].to_csv(F + "latent_rows.csv", index=False)
+    files = [("latent_summary.csv", "One row per object: exposures checked, predecessors read, gaps, saturated pixels, largest expected and upper latent over the signal, verdict (two known latent images of program 1084 as controls)"),
+             ("latent_rows.csv", "One row per detection exposure and predecessor (one and two exposures before): what sat on the object's pixel and the latent expected from it")]
+    if E["footprint"]:
+        SH[SH.obj.isin(objs + CTRL)].to_csv(F + "latent_footprint.csv", index=False)
+        files.append(("latent_footprint.csv", "Footprint test per filter: raw 0.4/0.2 arcsec aperture ratio of the added light against stars and against a latent image, brightest-pixel share"))
+    for n, lab in E["extra_files"]: shutil.copy(E["src_extra"][n], F + n); files.append((n, lab))
+    code = CODE_COMMON[:-1] + ([("latent_shape.py", "Footprint test")] if E["footprint"] else []) + E["extra_code"] + CODE_COMMON[-1:]
+    # the scripts go in one text file, each after a line '### <file name>' (keeps every draft to a few files; see AGENTS_COMMON.md, 2026-12-12)
+    with open(F + "latent_code.txt", "w") as fo:
+        fo.write("# Scripts of the latent-image check, concatenated. Split at the lines '### <file name>' and run from the project root.\n# Order of use: latent_l1list.py, latent_plan.py, latent_read.py (through latent_gate.sh), latent_shape.py, latent_verdict.py, then t2latent_notes.py.\n")
+        for n, lab in code: fo.write("\n### %s   (%s)\n" % (n, lab) + open(T + n).read().rstrip("\n") + "\n")
+    code = [("latent_code.txt", "The scripts, concatenated (split at the '### <file name>' lines): " + "; ".join("%s, %s" % (n, l[0].lower() + l[1:]) for n, l in code))]
+    for n, lab in E["extra_assets"]: shutil.copy(E["src_extra"][n], A + n)
+    # numbers for the evidence rows
+    t = tb[tb.object.isin(objs)]; ex = per_exposure(objs); ec = per_exposure(CTRL)
+    nexp = int(t.exposures_checked.sum()); npred = int(t.predecessors_read.sum())
+    nsat = int(t.exposures_with_SAT_within_6px.sum()); nlow = int(t.exposures_upper_below_10pct.sum())
+    dates = sorted(set(RW[RW.obj.isin(objs)].det_start.str[:10])); filts = sorted(set(RW[RW.obj.isin(objs)].filt))
+    pr = RW[RW.obj.isin(objs)]; progs = sorted(set(pr.pred_prog.astype(str))); et = pr.pred_etype.value_counts().to_dict()
+    gmin, gmax = pr.gap_start_min.min(), pr.gap_start_min.max()
+    verdicts = t.verdict.value_counts().to_dict()
+    ev = [("Why", "a star that saturates a detector pixel leaves a latent image at that pixel in the next exposure (about 1.2e-4 of its flux 5.7 min later, 0.19 of that one exposure on); in a three-exposure mosaic visit the latents of one star land on one sky position at two pixel positions in every filter, so two pixel positions and several filters do not exclude a latent (found in program 1084: 1518 such sky positions on one date)"),
+          ("Detection exposures checked", "%d (%s; %s)" % (nexp, " ".join(f.upper() for f in filts), ", ".join(dates))),
+          ("Predecessor images read", "%d: the one and two exposures taken immediately before on the instrument, any program, filter or type (programs %s; %s); %.1f to %.1f min earlier, start to start" % (npred, ", ".join(progs), ", ".join("%d %s" % (v, k) for k, v in et.items()), gmin, gmax)),
+          ("Saturated pixel within 6 px of the object's pixel in a predecessor", "%d of %d detection exposures" % (nsat, nexp)),
+          ("Largest expected latent / claimed signal", fmt(t.max_latent_over_signal.max())),
+          ("Largest upper estimate / claimed signal", "%s (largest latent fraction, 2.4e-4, applied to the brightest source within 6 px)" % fmt(t.max_upper_over_signal.max())),
+          ("Detection exposures with the upper estimate below 10 percent of the signal", "%d of %d" % (nlow, nexp)),
+          ("Controls", "two known latent images of program 1084 (P1084_T67, P1084_T61) fail: expected latent 0.6 to 1.3 times their flux in all 4 exposures of each"),
+          ("Outcome", ("pass for all %d objects" % len(objs)) if len(objs) > 1 else "pass")]
+    assert set(verdicts) == {"PASS"}, verdicts
+    # plot: per detection exposure, upper estimate over the signal against the gap to the exposure before
+    def pts(e):
+        e = e[(e.claim > 0) & e.up.notna()]
+        return [[round(float(g), 2), round(float(np.log10(max(u / c, 1e-5))), 3)] for g, u, c in zip(e.gap1, e.up, e.claim)]
+    lab = ("%s (%d exposures)" % (E["names"][objs[0]], len(ex))) if len(objs) == 1 else ("these %d stars (%d exposures)" % (len(objs), len(ex)))
+    plot = ["plot:", "  mode: scatter", "  x_label: Minutes since the start of the exposure before (start to start)", "  x_log: true",
+            "  y_label: log10 of upper latent estimate / claimed signal (floor -5; pass line -1)", "  y_ref: -1", "  legend_pos: center-left", "  series:"]
+    for lb, col, e in ((lab, "#1d4ed8", ex), ("known latent images, controls (8 exposures)", "#dc2626", ec)):
+        plot += ["  - label: %s" % q(lb), "    color: '%s'" % col, "    style: points", "    points:"] + ["    - [%s, %s]" % (a, b) for a, b in pts(e)]
+    # front matter
+    fm = ["---", "parent: " + P, "id: " + SL, "title: " + q(E["title"]), "kind: follow-up", "author: " + q(AUTHOR), "date: " + DATE, "summary: " + q(E["summary"]),
+          "credit:", "  found_by: " + q("@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)"),
+          "  measured_by: " + q("@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products"),
+          "  observed_by: " + q("Nancy Grace Roman Space Telescope, Wide Field Instrument, public commissioning data (MAST, STScI)"), "evidence:"]
+    for k, v in ev: fm += ["- label: " + q(k), "  value: " + q(v)]
+    imgs = []
+    if E["extra_assets"]:
+        fm += ["images:", "  cutouts:"]
+        for n, l in E["extra_assets"]: fm += ["  - src: findings/followups/%s/assets/%s/%s" % (P, SL, n), "    label: " + q(l)]
+    fm += plot
+    fm += ["reproduce:", "  command: null", "  files:"]
+    for n, l in files + code: fm += ["  - path: findings/followups/%s/code/%s/%s" % (P, SL, n), "    label: " + q(l)]
+    fm += ["  data_inputs: " + q("Roman public Level 2 calibrated images and WCS files (anonymous HTTPS from the public bucket; only 51-row strips of each predecessor image are read) and the detection lists of the parent entry; the scripts are run from the root of the search's project directory"), "---", ""]
+    # body
+    b = ["## Findings"]
+    b.append("- **No object of this entry is a latent image of a saturated star.** For every detection exposure the one and two exposures taken just before it on the instrument (whatever the program, filter or exposure type) were read at the same detector pixel, and the latent flux they could leave was compared with the claimed signal. The rule, as written in latent_verdict.py: fail if the expected latent is at least half the signal in at least half of the detection exposures; pass if the upper estimate is below 10 percent of the signal in every exposure, or in at least two thirds of them (at least two) and the others carry no more signal; otherwise not decided.")
+    b += ["- " + s for s in E["findings"]]
+    b.append("- **The test catches real latent images.** Two known latent images of program 1084 (P1084_T67 and P1084_T61, never published) fail it: a star of AB 16.3 or 17.1, saturated in 16 to 38 pixels at the same detector pixel 5.7 min earlier, predicts 0.6 to 1.3 times their measured flux in each of their 4 detection exposures.")
+    b += ["", "| Object | Detection exposures | Predecessors read (from other programs) | Gap to the exposure before, min, start to start (median, largest) | Exposures with a saturated pixel within 6 px in a predecessor | Largest expected latent / signal | Largest upper estimate / signal | Exposures with upper below 10 percent | Outcome |", "|---|---|---|---|---|---|---|---|---|"]
+    for r in tb.itertuples():
+        nm = E["names"].get(r.object, {"CTRL_T67": "P1084_T67 (control)", "CTRL_T61": "P1084_T61 (control)"}.get(r.object, r.object))
+        b.append("| %s | %d | %d (%d) | %.1f, %.1f | %d | %s | %s | %d | %s |" % (nm, r.exposures_checked, r.predecessors_read, r.pred_other_program, r.gap_min_median, r.gap_min_max,
+                 r.exposures_with_SAT_within_6px, fmt(r.max_latent_over_signal), fmt(r.max_upper_over_signal), r.exposures_upper_below_10pct, {"PASS": "pass", "FAIL": "fails (latent image)"}[r.verdict]))
+    b += ["", "Expected latent = 1.2e-4 x (raw 0.4 arcsec sum at the object's pixel in the predecessor, local background removed) x (flux scale of the detection exposure) x 1.35 (0.2 arcsec aperture to total, as for the claimed fluxes), and 0.19 of that for the exposure two before; the two are summed. The upper estimate uses 2.4e-4 and the larger of that sum and the raw 0.4 arcsec sum centred on the brightest pixel within 6 px.", ""]
+    b.append("## Limits")
+    FPL = ["The aperture-ratio part of the footprint test does not separate the two control latent images from stars (chi-square 1.3 and 0.6 against stars, 1.2 and 3.4 against a latent image); their brightest-pixel shares (0.14 and 0.24) do lie below those of stars. The footprint is supporting evidence only; the outcome rests on the predecessor images."] if E["footprint"] else []
+    b += ["- " + s for s in E["limits"] + FPL + COMMON_LIMITS]
+    b.append("")
+    open(D + SL + ".md", "w").write("\n".join(fm + b))
+    return D, len(files) + len(code) + len(E["extra_assets"]) + 1
+
+for E in ENTRIES:
+    D, n = write(E); print("%-60s %2d files" % (D, n))
