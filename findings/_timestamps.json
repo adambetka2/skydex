@@ -2214,6 +2214,10 @@
       "at": "2026-12-11T13:29:46Z",
       "sha": "27cc157"
     },
+    "cwise-j061548-vanishing-midir-source/deblended-lightcurve-spitzer-ukidss-higal": {
+      "at": "2026-12-12T06:29:58Z",
+      "sha": "71d3f38"
+    },
     "decam-etno-psdn01/archive-precovery-audit": {
       "at": "2026-12-11T04:29:53Z",
       "sha": "e6fda6f"
@@ -2233,6 +2237,14 @@
     "elg-22-j190359/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
+    },
+    "elg-23-j164930/dr4-epoch-refit-mass-floor": {
+      "at": "2026-12-12T06:29:58Z",
+      "sha": "71d3f38"
+    },
+    "elg-24-j130950/dr4-epoch-refit-mass-floor": {
+      "at": "2026-12-12T06:29:58Z",
+      "sha": "71d3f38"
     },
     "elg-6-j201328/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
@@ -2818,6 +2830,10 @@
       "at": "2026-12-12T05:01:02Z",
       "sha": "83c5b86"
     },
+    "grb-251115a-251214b-lensed/spectral-lightcurve-xray-audit": {
+      "at": "2026-12-12T06:29:58Z",
+      "sha": "71d3f38"
+    },
     "hd-134407/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
@@ -2862,6 +2878,10 @@
       "at": "2026-12-11T19:25:30Z",
       "sha": "6055129"
     },
+    "hd-97841-ab-b/rv-pinned-refit-eclipse-timing-rvs-hgca": {
+      "at": "2026-12-12T06:29:58Z",
+      "sha": "71d3f38"
+    },
     "hd165353-nearest-neutron-star-candidate/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
@@ -2893,6 +2913,10 @@
     "ogle-2017-blg-0074/vista-kmtnet-ogle-2015-blg-0142": {
       "at": "2026-12-11T07:37:19Z",
       "sha": "0b301f4"
+    },
+    "rave-j040618-giant-roche-limit/dr4-sb1-roche-class-test": {
+      "at": "2026-12-12T06:29:58Z",
+      "sha": "71d3f38"
     },
     "roman-1020-kbo-candidates/binary-candidate": {
       "at": "2026-12-12T02:36:51Z",
@@ -3099,6 +3123,9 @@
     "cep-ob3b-yso-j22572702/ztf-2026-january": [
       "findings/followups/cep-ob3b-yso-j22572702/assets/ztf-2026-january/lightcurve.png"
     ],
+    "cwise-j061548-vanishing-midir-source/deblended-lightcurve-spitzer-ukidss-higal": [
+      "findings/followups/cwise-j061548-vanishing-midir-source/assets/deblended-lightcurve-spitzer-ukidss-higal/lightcurve.webp"
+    ],
     "decam-etno-psdn01/archive-precovery-audit": [
       "findings/followups/decam-etno-psdn01/assets/archive-precovery-audit/fig_psdn01_precovery.png"
     ],
@@ -3137,6 +3164,9 @@
     ],
     "gct0098/decam-precovery-2014-2019": [
       "findings/followups/gct0098/assets/decam-precovery-2014-2019/gct0098_precovery.png"
+    ],
+    "grb-251115a-251214b-lensed/spectral-lightcurve-xray-audit": [
+      "findings/followups/grb-251115a-251214b-lensed/assets/spectral-lightcurve-xray-audit/fig_lc_spec.webp"
     ],
     "roman-1020-kbo-candidates/binary-candidate": [
       "findings/followups/roman-1020-kbo-candidates/assets/binary-candidate/sh-r1020-007_stack.webp"
