@@ -2842,6 +2842,10 @@
       "at": "2026-12-11T06:52:31Z",
       "sha": "fca7e1a"
     },
+    "grb-251115a-251214b-lensed/gbm-delay-recovery": {
+      "at": "2026-12-12T07:26:54Z",
+      "sha": "8e6be83"
+    },
     "grb-251115a-251214b-lensed/independent-gbm-37k-null-and-cspec-audit": {
       "at": "2026-12-12T05:09:09Z",
       "sha": "d9a4ab8"
@@ -3248,6 +3252,9 @@
     ],
     "gct0098/decam-precovery-2014-2019": [
       "findings/followups/gct0098/assets/decam-precovery-2014-2019/gct0098_precovery.png"
+    ],
+    "grb-251115a-251214b-lensed/gbm-delay-recovery": [
+      "findings/followups/grb-251115a-251214b-lensed/assets/gbm-delay-recovery/gbm_delay.webp"
     ],
     "grb-251115a-251214b-lensed/spectral-lightcurve-xray-audit": [
       "findings/followups/grb-251115a-251214b-lensed/assets/spectral-lightcurve-xray-audit/fig_lc_spec.webp"
