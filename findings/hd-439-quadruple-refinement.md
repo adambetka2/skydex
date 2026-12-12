@@ -1,9 +1,9 @@
 ---
 id: hd-439-quadruple-refinement
-name: 'HD 439 + Gaia DR4 4978130467754999168: a four-star 2+2 system, not five'
-short_description: 'HD 439 is a four-star 2+2 system: its claimed 4.58-day fifth star is ruled out by Gaia velocities'
-subtitle: 2+2 quadruple · P = 916 d and ~2000 d · 4.58 d fifth body excluded (needs K₁ ≥ 52 km/s)
-claim: 'HD 439 (Gaia DR4 4978130467754999040) and its 7.25″ companion (Gaia DR4 4978130467754999168), 132.5 pc away, are a four-star 2+2 hierarchy, ((Aa+Ab)+(Ba+Bb)), and the fifth body that an earlier Skydex listing left open is not there. That listing (findings/gaia-dr4-exotic-multiples.md, CAND_5EX_059, Skydex PR #184, merged 2026-12-10) counted 4 stars as robust and 5 as an upper limit, pending a radial-velocity check of a 4.58-day orbit on star B. Gaia DR4''s own epoch velocities for B settle it: a 0.167 mas photocentre wobble at 4.58 d needs a velocity semi-amplitude of at least 52 km/s for any flux ratio, but B''s cleaned velocities scatter by only 12.0 km/s (41 epochs), and an injected 25 km/s signal always exceeds the observed χ². The other two orbits are real: Aa+Ab (915.7 d, along-scan RMS 1.56 → 0.074 mas, K = 5.57 km/s, a dark companion of about 0.40 M☉) and Ba+Bb (about 2,005 d from astrometry alone, a 0.05–0.06 M☉ companion; the period exceeds the 1,837-day data span). This refinement credits the earlier listing and ESA''s Gaia DR4 nss_two_body_orbit, nss_multiple_orbits and nss_masses solutions.'
+name: HD 439 + Gaia DR4 4978130467754999168 · candidate 2+2 hierarchy
+short_description: Gaia velocities disfavour the proposed 4.58-day orbit in this candidate 2+2 system
+subtitle: Candidate 2+2 hierarchy · star B’s long orbit exceeds the observing span
+claim: HD 439 and its neighbour may form a 2+2 hierarchy. At the reported geometry, if the photocentre and measured velocities trace B’s primary, its velocities strongly disfavour the proposed 4.58-day orbit. The total body count and binding remain open.
 claim_type: refinement
 status: candidate
 kind: hierarchical-multiple-star-refinement
@@ -35,24 +35,24 @@ images:
   fov_arcsec: 40
   scale_label: 10″ (~1,330 AU at 132.5 pc)
 summary_rows:
-- label: verdict
-  value: 4 stars, not 5 · ((Aa+Ab)+(Ba+Bb))
+- label: interpretation
+  value: Candidate 2+2 hierarchy · binding uncertain
   dim: 'Earlier listing: 4 robust / 5 upper (CAND_5EX_059, Skydex PR #184)'
 - label: Aa+Ab
   value: P 915.7 d · e 0.145 · a₀ 3.526 mas · K₁ 5.57 km/s
   dim: RMS 1.562 → 0.074 mas · 137 transits · a₀/a₁ = 0.994
-- label: Ba+Bb
-  value: P ≈ 2,005 d (> 1,837 d span) · a₀ 1.90 mas
-  dim: ΔBIC 336 over jerk + scan-angle harmonics · 139 transits
-- label: 4.58 d fifth body
-  value: 'Excluded: needs K₁ ≥ 52 km/s'
-  dim: 'B''s Gaia RVs: std 12.0 km/s (41 epochs) · 25 km/s injections always exceed the observed χ²'
-- label: companions
-  value: Ab ≈ 0.40 M☉, dark · Bb ≈ 0.05–0.06 M☉
-  dim: 'Gaia nss_masses: Ab 0.403 M☉ with flux ratio 0.000 ± 0.004'
+- label: candidate Ba+Bb
+  value: Fit near 2,005 d · only 1,837 d observed
+  dim: Partial arc · long orbit unconstrained
+- label: 4.58 d test
+  value: K₁ ≳ 52 km/s if the photocentre follows the primary at the reported inclination
+  dim: Circular fit at fixed period · 8.6 km/s clipped · 12.4 km/s before clipping
+- label: companion estimates
+  value: Gaia Ab 0.389–0.417 M☉ · Bb 0.074–0.090 M☉
+  dim: Bb would be 0.05–0.06 M☉ for a lower-mass primary
 - label: binding
-  value: 7.25″ = 961 AU · Δv_tan 1.41 < v_esc 2.20 km/s
-  dim: Parallaxes agree to 0.5σ · P_chance ≤ 4×10⁻⁶
+  value: 7.25″ · 961 au projected · Δvₜ = 1.41 km/s
+  dim: Systemic velocity difference ≈ 2.71 ± 1.39 km/s after clipping
 - label: coords
   value: RA 2.202789° · Dec -47.060982° (HD 439)
   dim: Parallax 7.488 mas (133.5 pc raw, 132.5 pc corrected)
@@ -611,9 +611,9 @@ reproduce:
   command: python3 findings/code/hd-439-quadruple-refinement/verify_orbit.py
   files:
   - path: findings/code/hd-439-quadruple-refinement/verify_orbit.py
-    label: Astrometric and velocity refits of both stars, a₀/a₁, masses, the 4.58 d velocity-amplitude limit, injection tests, binding and stability
+    label: Astrometric fits, velocity tests before and after clipping, conditional masses and stability estimates
   - path: findings/code/hd-439-quadruple-refinement/results.json
-    label: Gaia DR4 transits and epoch velocities of both stars, fitted orbit elements and every derived number
+    label: Gaia DR4 transits, velocities and orbital fits for both stars
   repo: null
   data_inputs: Public ESA Gaia DR3 (gaia_source) and Gaia DR4 (gaia_source, nss_two_body_orbit, nss_multiple_orbits, nss_masses, rvs_two_body_orbit, EPOCH_ASTROMETRY, RvsEpochParametersSingle), and 2MASS Ks-band Atlas imaging (CDS HiPS, resampled by hips2fits)
 credit:
@@ -642,33 +642,41 @@ known_check:
   - Zenodo
   - arXiv
   - Skydex
-  result: 'Already listed on Skydex: findings/gaia-dr4-exotic-multiples.md, CAND_5EX_059 (Ricardo Pinho, PR #184, merged 2026-12-10), lists HD 439 as 4 robust / 5 upper stars. HD 439 was a known accelerating star (proper-motion anomaly S/N 53) with no published orbit before Gaia DR4. SIMBAD gives it no multiplicity type; no entry in WDS, the 2018 MSC, SB9 or Hipparcos multiplicity flags; no Zenodo or arXiv hit. Not checked: the El-Badry et al. 2021 table and Tokovinin''s live MSC (CDS was unreachable). New here: the radial-velocity exclusion of the 4.58-day fifth body, and independent refits that confirm the two other orbits.'
+  result: 'Already listed on Skydex: findings/gaia-dr4-exotic-multiples.md, CAND_5EX_059 (Ricardo Pinho, PR #184, merged 2026-12-10), lists HD 439 as 4 robust / 5 upper stars. HD 439 was a known accelerating star (proper-motion anomaly S/N 53) with no published orbit before Gaia DR4. SIMBAD gives it no multiplicity type; no entry in WDS, the 2018 MSC, SB9 or Hipparcos multiplicity flags; no Zenodo or arXiv hit. Not checked: the El-Badry et al. 2021 table and Tokovinin''s live MSC (CDS was unreachable). The velocity test disfavours the proposed short orbit under the stated assumptions.'
 reported_to: not yet
 ---
 ## Credit and prior listing
 
-**This is a refinement of an existing Skydex entry, not a new discovery.** HD 439 and its companion were listed as `CAND_5EX_059` (rank 10) in `findings/gaia-dr4-exotic-multiples.md` by Ricardo Pinho ([Skydex PR #184](https://github.com/macrogrants/skydex/pull/184), merged 2026-12-10). That entry counted **4 robust / 5 upper** stars, with `915.2 d` Orb+SB1 on the primary, a `2022 d` solution on B, and an inner `4.58 d` orbit on B flagged `O?` (FAP 1e-3, sig35 = 7.3). Its own caveat reads: "robust count is 4* until RV confirms Ba+Bb". The entry called the 2022-day companion `Bc` and the 4.58-day pair `Ba+Bb`; this page calls the confirmed 2,000-day pair **Ba+Bb** and treats the 4.58-day orbit as the open fifth body.
+[Skydex PR #184](https://github.com/macrogrants/skydex/pull/184) listed HD 439 and its neighbour as `CAND_5EX_059`, with **four robust components and a possible fifth**. It left the 4.58-day signal on B open pending a velocity test. That listing called the long-period companion Bc. Here Ba+Bb denotes the candidate long-period pair on B.
 
 The orbits themselves are ESA's. Gaia DR4 `nss_two_body_orbit` published the 915-day orbit of HD 439 (`Orbital`, `OrbitalAlternative` and `SB1` rows), the ~1,973-day orbit of B, and `nss_multiple_orbits` published B's `OrbitalAlternativeMultiple` solution with the 2,022-day outer and 4.58-day inner periods. `nss_masses` published the companion masses. What this page adds is an independent refit of both stars' epoch data and a radial-velocity test of the 4.58-day orbit.
 
 ## Evidence
 
-**HD 439 (Aa+Ab): the 915-day orbit is real.** Binning Gaia DR4 epoch astrometry per transit with ESA's recipe gives **137 transits over 1,837 days**. A single-star fit leaves an along-scan RMS of **1.562 mas**; one Keplerian brings it to **0.074 mas** (P = 915.7 d, e = 0.145, a₀ = **3.526 mas**; ESA: 915.2 d, 0.144, 3.533 mas). With a common jitter of 0.042 mas the Keplerian beats a nine-parameter jerk model by ΔBIC = 72,128, and scan-angle harmonics add nothing (ΔBIC = +27 for the worse). Gaia's own 80 epoch velocities, fitted independently as a single-lined orbit (P = 918.5 ± 4.2 d, e = 0.123, ω = 292°), give **K₁ = 5.57 ± 0.06 km/s** (ESA SB1: 5.58 km/s) with 0.57 km/s RMS, against 4.07 km/s scatter for a constant velocity.
+**HD 439 (Aa+Ab).** Binning Gaia DR4 epoch astrometry per transit with ESA's recipe gives **137 transits over 1,837 days**. A single-star fit leaves an along-scan RMS of **1.562 mas**; one Keplerian brings it to **0.074 mas** (P = 915.7 d, e = 0.145, a₀ = **3.526 mas**; ESA: 915.2 d, 0.144, 3.533 mas). With a common jitter of 0.042 mas the Keplerian beats a nine-parameter jerk model by ΔBIC = 72,128, and scan-angle harmonics add nothing (ΔBIC = +27 for the worse). Gaia's own 80 epoch velocities, fitted independently as a single-lined orbit (P = 918.5 ± 4.2 d, e = 0.123, ω = 292°), give **K₁ = 5.57 ± 0.06 km/s** (ESA SB1: 5.58 km/s) with 0.57 km/s RMS, against 4.07 km/s scatter for a constant velocity.
 
-**Mass and light of Ab.** With ESA's inclination (96.9°) the velocity orbit has a₁ = 0.470 AU = 3.549 mas, so the photocentre orbit matches the primary's own motion (**a₀/a₁ = 0.994**) and the companion adds almost no light (ESA's flux ratio is 0.000 ± 0.004). For M₁ = 1.60 M☉ the companion mass is **0.40 M☉** (ESA `nss_masses`: 0.403, range 0.389–0.417). A white dwarf fits; so does a 0.4 M☉ M dwarf, which would add well under 1% of the G light and so cannot be separated from a white dwarf by this test. Ab is called dark here only in that sense.
+**Mass and light of Ab.** With ESA's inclination (96.9°) the velocity orbit has a₁ = 0.470 AU = 3.549 mas, so the photocentre orbit matches the primary's own motion (**a₀/a₁ = 0.994**) and the companion adds almost no light (ESA's flux ratio is 0.000 ± 0.004). For M₁ = 1.60 M☉ the companion mass is **0.40 M☉** (ESA `nss_masses`: 0.403, range 0.389–0.417). Either a white dwarf or an M dwarf could be faint enough relative to Aa to fit the measured orbit.
 
-**Star B (Ba+Bb): a roughly 2,000-day orbit, real but poorly constrained in period.** With a common jitter of 0.126 mas, a Keplerian (P = 2,005 d, e = 0.17, a₀ = **1.90 mas**; ESA: 1,973 ± 122 d, a₀ = 1.87 mas) reaches BIC = 186, against 589 for a jerk model and 523 for a jerk model plus scan-angle harmonics: **ΔBIC = 336.5** over the harder alternative (403 over the jerk alone). **The period (2,005 d) is longer than the 1,837-day data span**, so it is only loosely fixed; ESA's two solutions give 1,973 and 2,022 d. A dark companion would have M₂ ≈ **0.05–0.06 M☉** for M₁ = 0.45–0.55 M☉, a brown dwarf or the lowest-mass stars at a ≈ 2.6 AU (ESA's `nss_masses` row lists 0.074–0.090 M☉ for its own adopted primary mass of 0.94 M☉). The predicted K₁ is only about 0.7 km/s, far below B's per-epoch velocity errors (median 6.8 km/s), so velocities cannot confirm or test this orbit.
+**Star B (candidate Ba+Bb).** The fitted period of **2,005 days exceeds the 1,837 days observed**. The data favour orbital curvature over a jerk model with scan-angle harmonics (ΔBIC = 336.5 at a common jitter of 0.126 mas), but the long orbit remains unconstrained beyond the observed arc. Gaia’s two solutions give 1,973 and 2,022 days. The predicted velocity amplitude of about 0.7 km/s is small compared with B’s median error of 6.8 km/s.
 
-**Is star B's orbit an artefact of HD 439's glare?** ESA's diagnostics do flag contamination, but the orbit survives the test. They flag B's astrometry (`astrometric_scan_angle` significance 7.28, amplitude/error 6.87) and its photometry (significance 6.04, with a variability period of about 183 d, half a year, a scanning-law signature), because B sits 7.25″ from a G = 7.7 star. But fitting scan-angle harmonics to the residuals of the orbit fit leaves a signal of only **0.039 mas** (Δχ² = 24.9), about 1/48 of the 1.9 mas orbit, and harmonics cannot absorb the orbit (the harmonics-plus-orbit model is worse by ΔBIC = 34).
+If Bb contributes negligible light, the fit gives 0.05–0.06 M☉ for a primary of 0.45–0.55 M☉. Gaia’s `nss_masses` gives 0.074–0.090 M☉ with its adopted primary of 0.94 M☉.
 
-**The 4.58-day fifth body is excluded by velocities.** ESA's `OrbitalAlternativeMultiple` solution adds an inner orbit to B with P = 4.5817 d and a photocentre semi-major axis a₀ = **0.167 ± 0.027 mas** (e = 0.41 ± 0.39, i = 96° ± 11°). Its four Thiele-Innes terms have S/N of only 1.9, 1.6, 0.6, 2.0. A photocentre orbit cannot be larger than the orbit of the star it follows, so for any flux ratio a₁ ≥ a₀. At B's parallax (corrected to 7.586 mas) that is a₁ ≥ 0.0221 AU, which requires **K₁ ≥ 52.1 km/s** and, for a dark companion, M₂ ≈ 0.39 M☉ (ESA's lowest `nss_masses` value for this orbit is 0.32 M☉). Gaia DR4 published 61 epoch velocities for B, 49 flagged valid. Removing the 8 that ESA marks as outliers or that lie more than 4σ from the median (per-epoch error included) leaves 41, with **standard deviation 12.0 km/s** about a mean of 1.0 km/s against a median error of 6.8 km/s (χ² = 89 for 40 degrees of freedom). The required amplitude is 4.3 times that scatter. Injecting a 4.58-day signal into the measured velocities at 720 phases, an amplitude of **25 km/s exceeds the observed χ² at every phase** (median χ² 480, smallest 160, against 89 observed); at 52.5 km/s the median is 1,630. A circular fit at ESA's period finds K = 8.8 km/s (Δχ² = 31), no higher than the best peak anywhere in a 1.5–3,000 d search (Δχ² = 31 at 2.48 d), so it is noise-level and a factor of 6 too small. A near-equal-luminosity inner pair cannot rescue the orbit either: it would cancel the photocentre motion that ESA fitted, and DR4 reports no double-lined spectrum. The astrometry alone does not settle it (adding a second Keplerian near 4.58 d improves formal χ² by 243, but 300 random periods between 2 and 10 d give a median of 112 and a maximum of 220); the velocities do.
+**Is star B's orbit an artefact of HD 439's glare?** Glare could affect the astrometry. Gaia flags B's astrometry (`astrometric_scan_angle` significance 7.28, amplitude/error 6.87) and its photometry (significance 6.04, with a variability period of about 183 d, half a year, a scanning-law signature), because B sits 7.25″ from a G = 7.7 star. But fitting scan-angle harmonics to the residuals of the orbit fit leaves a signal of only **0.039 mas** (Δχ² = 24.9), about 1/48 of the 1.9 mas orbit, and harmonics cannot absorb the orbit (the harmonics-plus-orbit model is worse by ΔBIC = 34).
 
-**The two pairs are bound and stable.** The stars are 7.25″ apart, 961 AU projected at 132.5 pc (the parallax is corrected with ESA's per-source bias; the raw parallaxes give 133.5 pc and 968 AU). Their parallaxes agree (1.5σ as published, 0.5σ refitted), the tangential velocity difference is 1.41 km/s against an escape speed of 2.20 km/s for 2.6 M☉, and the systemic velocities agree within 1.9σ (3.69 km/s for HD 439; 0.98 ± 1.39 km/s for B). No other DR4 star within 1° has a parallax within 0.5 mas and a proper motion within 20 mas/yr, so a chance alignment has probability ≤ 4×10⁻⁶. By the Mardling-Aarseth criterion both inner orbits are stable at every outer eccentricity tried: margins of 132× (Aa+Ab) and 73× (Ba+Bb) for a circular outer orbit, and 6.5× and 3.5× at e_out = 0.9.
+**Testing the proposed fifth orbit.** Gaia’s `OrbitalAlternativeMultiple` solution gives B an inner period of 4.58170785 days, a photocentre semimajor axis of 0.167 ± 0.027 mas and an inclination of 96° ± 11°. At the nominal inclination and corrected parallax of 7.586 mas, a photocentre that follows the measured primary implies **K₁ ≳ 52 km/s** even for a circular orbit. This estimate depends on which star supplies the light and the measured velocities.
+
+At that exact period, a weighted circular fit gives **12.4 km/s** with all 49 valid velocities and **8.6 km/s** with the 41 left after clipping. The cleaned sample has a standard deviation of 12.0 km/s. Adding a 25 km/s circular signal to the cleaned velocities raises χ² from 89 to at least 160 across 720 trial phases.
+
+The velocities strongly disfavour the proposed amplitude under these assumptions. Clipping precedes the injection test and can remove large excursions. The test leaves other inclinations, eccentric velocity curves, flux ratios, blended spectra and additional bodies open.
+
+**Could the pairs be bound?** At 132.5 pc the 7.25″ separation corresponds to 961 au in projection. The tangential speed difference is 1.41 km/s. For an assumed total mass of 2.6 M☉ the escape speed at that projected distance is 2.20 km/s, leaving at most about 1.69 km/s for the radial difference. The clipped systemic velocities differ by about **2.71 ± 1.39 km/s**. More precise systemic velocities that put the relative speed above the escape speed would rule out the common hierarchy.
+
+The stability estimates assume a bound outer orbit. For the adopted separation and an outer eccentricity of 0.9, the Mardling–Aarseth margins are 6.5 for Aa+Ab and 3.5 for Ba+Bb. The actual outer orbit is unknown.
 
 ## Limitations and open questions
 
 - **Ba+Bb comes from astrometry only.** Its period exceeds the data span, its inclination is poorly constrained, and its velocity signal (~0.7 km/s) is below Gaia's per-epoch errors. Gaia DR5 or a few precise velocities over several years would tighten it.
-- **The exclusion of the 4.58-day body assumes ESA's inclination.** K₁ scales with sin i, which for the inner orbit is 96° ± 11°; the 25 km/s limit corresponds to a nearly face-on orbit (i below 29° or above 151°). A signal below Gaia's velocity sensitivity at 4.58 d is not excluded, only the amplitude ESA's astrometric solution implies.
+- **Short-period test.** Precise, phase-resolved spectra of B could separate blended lines and test the proposed velocity curve without clipping on velocity.
 - **Light from Ab and Bb is not measured.** Ab's light is below ESA's limit, which cannot tell a white dwarf from an M dwarf; Bb's light is unconstrained.
 - **A faint neighbour is unverified.** Gaia DR4 4978130467756029696 (G = 13.4, 1.42″ from HD 439, a 2-parameter solution, absent from DR3 and DR2) is most likely spurious next to a G = 7.7 star. It is not counted; if real it would be a third body near Aa at about 190 AU. High-contrast imaging would settle it.
 - **Aa+Ab `OrbitalAlternative` is not an extra body.** It is the same 915-day orbit in a different parameterisation (P = 915.15 d, a₀ = 3.533 mas).
@@ -680,4 +688,8 @@ The image is a 40″ 2MASS Ks-band field from the Atlas imaging (CDS hips2fits r
 
 ## Reproduce
 
-`python3 findings/code/hd-439-quadruple-refinement/verify_orbit.py` (Python 3.8 or later, standard library only) recomputes every number on this page from `results.json`, which stores the Gaia DR4 transits and epoch velocities of both stars. Gaia data are public; the DataLink epoch-data products were binned per transit following ESA's recipe.
+`python3 findings/code/hd-439-quadruple-refinement/verify_orbit.py` recomputes the orbit comparisons, circular fits at the reported period, injection tests and conditional binding and stability estimates from the Gaia epoch data in `results.json`.
+
+## Corrections
+
+- **2026-12-11:** The earlier claim of exactly four bound stars assumed that the photocentre followed the velocity source for every flux ratio. The velocity test disfavours one proposed orbit under specific assumptions. The published 8.8 km/s fit used a nearby period of 4.5840 days. At the catalogue period the amplitudes are 8.6 km/s after clipping and 12.4 km/s before clipping. B’s long orbit exceeds the observed span, and binding and stability remain conditional.

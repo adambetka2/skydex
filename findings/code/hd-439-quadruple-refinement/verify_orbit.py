@@ -8,7 +8,7 @@ It recomputes, from the stored Gaia DR4 transit abscissae and epoch radial veloc
     jitter, the Keplerian semi-major axes and the 915-day (Aa+Ab) and ~2000-day (Ba+Bb) orbits;
   * the SB1 fit of the primary (chi-square, jitter, formal errors), a0/a1 and the companion mass;
   * the outer-orbit mass of Ba+Bb;
-  * the refutation of the 4.58-day inner orbit of star B: the minimum velocity amplitude its photocentre wobble would need,
+  * the 4.58-day orbit test for B assuming the photocentre follows the primary at the reported inclination,
     and the star's cleaned epoch velocities (constancy, injected signals, circular-orbit amplitude);
   * binding (parallax, tangential velocity, escape speed, chance alignment) and Mardling-Aarseth stability margins.
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 
 
 SOURCE_ID = "4978130467754999040"
-CANONICAL_SHA256 = "1259f8c501db49cd3ae0dab4ccf9176c8418e8293c1a12550c90375f2ca0156e"
+CANONICAL_SHA256 = "eafffc2eb591ba7b697b0366cd6aa732a25769dacb1bfcf5e1eb0b7e92073b48"
 AU_KM = 149_597_870.7
 GM_SUN_M3S2 = 1.32712440018e20
 AU_M = 1.495978707e11
@@ -378,6 +378,8 @@ def rv_ba(section, inner, epochs):
         out[f"ba_rv_wmean_error_{label}_kms"] = 1 / math.sqrt(sum(w))
         out[f"ba_rv_chi2_constant_{label}"] = chi
         out[f"ba_rv_std_{label}_kms"] = std(v)
+        _, fixed = circular_scan([r[0] for r in sel], v, [r[2] for r in sel], [inner["inner_period_days"]])
+        out[f"ba_rv_fixed_{label}_k_kms"] = fixed[0][2]
     out["ba_rv_dof_kept"] = len(kept) - 1
     out["ba_rv_wmean_error_inflated_kept_kms"] = out["ba_rv_wmean_error_kept_kms"] * math.sqrt(out["ba_rv_chi2_constant_kept"] / out["ba_rv_dof_kept"])
     t = [r[0] for r in kept]
@@ -445,7 +447,7 @@ def derive_aa_masses(aa, coords_derived):
 def derive_inner(inner, ba, coords_derived):
     """What the 4.58-day photocentre wobble of star B would imply if it were a real orbit."""
     plx = coords_derived["b_parallax_corrected_mas"]
-    a1_au = inner["inner_a0_mas"] / plx  # a1 >= a0 for any companion flux, with equality for a dark companion
+    a1_au = inner["inner_a0_mas"] / plx  # assume the photocentre follows the primary
     p = inner["inner_period_days"]
     k_per_sini = 2 * math.pi * a1_au * AU_KM / (p * 86400)
     sin_i = math.sin(math.radians(inner["inner_inclination_deg"]))
@@ -516,7 +518,7 @@ def derive_all(results):
     ep = results["epochs"]
     coords = results["coords"]
     cd = derive_coords(coords)
-    aa, ba, inner, bind = results["aa_ab"], results["ba_bb"], results["inner_refutation"], results["binding"]
+    aa, ba, inner, bind = results["aa_ab"], results["ba_bb"], results["inner_orbit_test"], results["binding"]
     out = {"coords": dict(cd)}
     ast_a = astrometry(aa, "aa", ep["transits_A"], cd["pa_b_from_a_deg"])
     ast_b = astrometry(ba, "ba", ep["transits_B"], cd["pa_a_from_b_deg"])
@@ -527,7 +529,7 @@ def derive_all(results):
     out["aa_ab"] = {**ast_a, **rv_a, **aa_masses}
     out["ba_bb"] = {**ast_b, **ba_outer}
     out["ba_bb_rv"] = rv_b
-    out["inner_refutation"] = derive_inner(inner, rv_b, cd)
+    out["inner_orbit_test"] = derive_inner(inner, rv_b, cd)
     out["binding"] = derive_binding(coords, cd, aa["aa_rv_gamma_kms"], rv_a, rv_b, ast_a, ast_b, aa_masses, ba_outer, bind)
     return out
 
@@ -564,6 +566,15 @@ def verify_canonical(results, canonical_path):
             "results.json differs from the canonical physics snapshot")
     if canonical_path is not None:
         upstream = json.loads(canonical_path.read_text(encoding="utf-8"))
+        # The original catalogue snapshot predates the interpretation and fixed-period fits.
+        if hashlib.sha256(json_bytes(upstream)).hexdigest() == "1259f8c501db49cd3ae0dab4ccf9176c8418e8293c1a12550c90375f2ca0156e":
+            upstream["inner_orbit_test"] = upstream.pop("inner_refutation")
+            system = upstream["system"]
+            system.pop("refuted_body")
+            for key in ("system_class", "n_bodies_refined", "inner_orbit_test"):
+                system[key] = results["system"][key]
+            for key in ("ba_rv_fixed_valid_k_kms", "ba_rv_fixed_kept_k_kms"):
+                upstream["ba_bb_rv"][key] = results["ba_bb_rv"][key]
         require(serialized == json_bytes(upstream), f"results.json differs from {canonical_path.name}")
 
 
@@ -583,10 +594,10 @@ def main():
     compare_tree(derived["aa_ab"], results["aa_ab"], "aa_ab")
     compare_tree(derived["ba_bb"], results["ba_bb"], "ba_bb")
     compare_tree(derived["ba_bb_rv"], results["ba_bb_rv"], "ba_bb_rv")
-    compare_tree(derived["inner_refutation"], results["inner_refutation"], "inner_refutation")
+    compare_tree(derived["inner_orbit_test"], results["inner_orbit_test"], "inner_orbit_test")
     compare_tree(derived["binding"], results["binding"], "binding")
 
-    aa, ba, inner, bind = derived["aa_ab"], derived["ba_bb"], derived["inner_refutation"], derived["binding"]
+    aa, ba, inner, bind = derived["aa_ab"], derived["ba_bb"], derived["inner_orbit_test"], derived["binding"]
     rvb = derived["ba_bb_rv"]
     # Claims the finding makes, tested against the recomputed numbers
     require(aa["aa_rms_mas_5p"] > 20 * aa["aa_rms_mas_orb"], "Aa+Ab orbit does not remove the single-star residual")
@@ -597,11 +608,11 @@ def main():
     require(rvb["ba_rv_std_kept_kms"] < 13.0 and inner["inner_k1_min_over_rv_std"] > 4.0, "B's velocities are not far below the required amplitude")
     by_k = {row["k_kms"]: row for row in rvb["ba_rv_injection_grid"]}
     require(by_k[25.0]["frac_phases_above_observed"] == 1.0 and by_k[25.0]["min_chi2"] > rvb["ba_rv_chi2_constant_kept"],
-            "a 25 km/s inner orbit is not always excluded")
-    require(by_k[52.5]["frac_phases_above_observed"] == 1.0, "a 52.5 km/s inner orbit is not always excluded")
-    require(bind["dv_tan_kms"] < bind["v_esc_kms"], "pair is not bound")
+            "25 km/s injection did not raise chi-square at every phase")
+    require(by_k[52.5]["frac_phases_above_observed"] == 1.0, "52.5 km/s injection did not raise chi-square at every phase")
+    require(bind["dv_tan_kms"] < bind["v_esc_kms"], "tangential speed exceeds projected escape speed")
     require(bind["plx_refit_sigma"] < 1.0 and bind["drv_clipped_sigma"] < 2.5, "parallax or systemic velocity disagree")
-    require(bind["ma01_aa_e09"] > 1.0 and bind["ma01_ba_e09"] > 1.0, "hierarchy is not Mardling-Aarseth stable")
+    require(bind["ma01_aa_e09"] > 1.0 and bind["ma01_ba_e09"] > 1.0, "stability test failed for the assumed outer orbit")
 
     checked = "canonical_physics.json and the canonical snapshot" if canonical_path else "the canonical snapshot"
     print(f"OK: verified {checked}.")
@@ -609,7 +620,9 @@ def main():
           f"RV K = {results['aa_ab']['aa_rv_k_kms']:.2f} km/s, a0/a1 = {aa['aa_a0_over_a1']:.3f}, M2 = {aa['aa_m2_dark_msun']:.3f} Msun.")
     print(f"Ba+Bb: dBIC (jerk+harmonics - orbit) = {ba['ba_dbic_jerk_harm_minus_orbit']:.1f}, a0 = {ba['ba_a0_mas']:.3f} mas, "
           f"P/span = {ba['ba_period_over_span']:.2f}, M2 = {ba['ba_m2_dark_low_msun']:.3f}-{ba['ba_m2_dark_high_msun']:.3f} Msun.")
-    print(f"4.58-day inner orbit: needs K1 >= {inner['inner_k1_min_kms']:.1f} km/s; B's cleaned RV std = {rvb['ba_rv_std_kept_kms']:.1f} km/s "
+    print(f"Fixed-period circular K: {rvb['ba_rv_fixed_kept_k_kms']:.1f} km/s clipped, "
+          f"{rvb['ba_rv_fixed_valid_k_kms']:.1f} km/s before clipping.")
+    print(f"4.58-day orbit at nominal inclination, photocentre following primary: K1 >= {inner['inner_k1_min_kms']:.1f} km/s; B's cleaned RV std = {rvb['ba_rv_std_kept_kms']:.1f} km/s "
           f"({rvb['ba_rv_n_kept']} of {rvb['ba_rv_n_valid']} epochs); a 25 km/s signal exceeds the observed chi-square in "
           f"{100 * by_k[25.0]['frac_phases_above_observed']:.0f}% of phases.")
     print(f"Binding: dv_tan = {bind['dv_tan_kms']:.2f} < v_esc = {bind['v_esc_kms']:.2f} km/s at {bind['projected_sep_au']:.0f} au; "

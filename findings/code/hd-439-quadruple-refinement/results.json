@@ -10,11 +10,11 @@
  "ref_epoch_jd_tcb": 2457936.875,
  "system": {
   "structure": "((Aa+Ab)+(Ba+Bb))",
-  "system_class": "2+2 hierarchical quadruple",
+  "system_class": "candidate 2+2 hierarchy",
   "n_bodies_prior_robust": 4,
   "n_bodies_prior_upper": 5,
-  "n_bodies_refined": 4,
-  "refuted_body": "Inner 4.58-day orbit of star B (Gaia DR4 OrbitalAlternativeMultiple period2): not present at the published amplitude.",
+  "n_bodies_refined": null,
+  "inner_orbit_test": "Velocities disfavour the 4.58-day orbit at the reported geometry if the photocentre and measured velocities trace the primary.",
   "identifiers_a": [
    "Gaia DR4 4978130467754999040",
    "HD 439",
@@ -261,6 +261,8 @@
   "ba_rv_std_kept_kms": 11.99848028822995,
   "ba_rv_dof_kept": 40,
   "ba_rv_wmean_error_inflated_kept_kms": 1.3902370671617097,
+  "ba_rv_fixed_valid_k_kms": 12.43172291,
+  "ba_rv_fixed_kept_k_kms": 8.55415153,
   "ba_rv_circular_period_days": 4.583998702386193,
   "ba_rv_circular_dchi2": 30.893201370344507,
   "ba_rv_circular_k_kms": 8.830836591216416,
@@ -301,7 +303,7 @@
    }
   ]
  },
- "inner_refutation": {
+ "inner_orbit_test": {
   "inner_period_days": 4.581707848461963,
   "inner_period_error_days": 0.001040074,
   "inner_a0_mas": 0.1673271124695763,
