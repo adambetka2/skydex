@@ -92,6 +92,10 @@
       "at": "2026-12-09T15:54:27Z",
       "sha": "2d00c43"
     },
+    "agu-maxi-daily-timing": {
+      "at": "2026-12-12T05:21:21Z",
+      "sha": "64e85cc"
+    },
     "alma-venus-titan-enceladus-bvoc": {
       "at": "2026-12-09T18:31:46Z",
       "sha": "b2cb2bb"
@@ -175,6 +179,10 @@
     "cep-ob3b-yso-j22572702": {
       "at": "2026-12-09T20:49:20Z",
       "sha": "c414758"
+    },
+    "chime-period-audit": {
+      "at": "2026-12-12T05:21:21Z",
+      "sha": "64e85cc"
     },
     "clarke-exobelt-opacity-limits-kepler-tess": {
       "at": "2026-12-11T21:20:55Z",
@@ -1255,6 +1263,14 @@
     "mpc-itf-trojans-centaur-2026-12-11": {
       "at": "2026-12-11T02:13:20Z",
       "sha": "48bc06c"
+    },
+    "n2403-2002-12a-xray": {
+      "at": "2026-12-12T05:21:21Z",
+      "sha": "64e85cc"
+    },
+    "nearby-nova-xray-links": {
+      "at": "2026-12-12T05:21:21Z",
+      "sha": "64e85cc"
     },
     "neptune-decam-moon-recovery": {
       "at": "2026-12-12T02:39:01Z",
