@@ -586,4 +586,5 @@ Three leads handed over from the general transient search were examined first as
 `run_all.sh` lists the commands in order; the code reads the public bucket anonymously. Rules: `RULES_tde_2026-12-12.txt`. Per-field numbers: `fields_summary.csv`. Objects: `all_objects.csv`. The index of Skydex used for the duplicate check is commit 26d3d1f3.
 
 ## Corrections
-None yet.
+
+- `2026-12-12`: hltds1062_37065 (listed as an off-nuclear supernova candidate) and pfac1084_104260 (listed as a compact object) are single-pixel detector artefacts. Counts become: off-centre transients 6 -> 5, artefacts among the 61 galaxies 4 -> 5, single-pixel events among the 39 compact objects 17 -> 18. No candidate is gained or lost; the null result stands. Details in the follow-up `correction-single-pixel-artefacts`.
