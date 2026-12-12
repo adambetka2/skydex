@@ -370,4 +370,5 @@ The counts, the control comparisons and the injection recovery are computed. The
 `sh findings/code/roman-commissioning-close-quasar-pair-search-null/run_all.sh` from a directory with Python 3.12, numpy, scipy, pandas, pyarrow, requests, lz4, matplotlib, PyYAML and Pillow. The images are read from the public bucket by range requests (at most 10 at a time); catalogue queries go to public VizieR mirrors, SIMBAD and NED. Row-level tables (parent list, per-exposure measurements, cutouts) are not attached; the scripts rebuild them.
 
 ## Corrections
-None yet.
+
+- `2026-12-12`: The companion excess at 2.5 to 5 arcsec was a counting artefact of the control expectation. Corrected: 37 against 32.6 +- 5.1 expected (was 45 against 19.1), 52 against 55.3 +- 6.8 overall (was 61 against 35.8); the upper limit is 13 companions, not 40. The conclusion (no quasar pair candidate) is unchanged. Details in the follow-up `controls-corrected`.
