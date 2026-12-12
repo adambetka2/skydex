@@ -2870,6 +2870,10 @@
       "at": "2026-12-12T07:45:44Z",
       "sha": "6436618"
     },
+    "grb-251115a-251214b-lensed/master-lat-coverage-and-galaxy-shape": {
+      "at": "2026-12-12T08:25:53Z",
+      "sha": "d85d699"
+    },
     "grb-251115a-251214b-lensed/raw-heasarc-eso-audit": {
       "at": "2026-12-12T05:01:02Z",
       "sha": "83c5b86"
@@ -3283,6 +3287,9 @@
     ],
     "grb-251115a-251214b-lensed/gbm-delay-recovery": [
       "findings/followups/grb-251115a-251214b-lensed/assets/gbm-delay-recovery/gbm_delay.webp"
+    ],
+    "grb-251115a-251214b-lensed/master-lat-coverage-and-galaxy-shape": [
+      "findings/followups/grb-251115a-251214b-lensed/assets/master-lat-coverage-and-galaxy-shape/coverage_and_galaxy_shape.webp"
     ],
     "grb-251115a-251214b-lensed/spectral-lightcurve-xray-audit": [
       "findings/followups/grb-251115a-251214b-lensed/assets/spectral-lightcurve-xray-audit/fig_lc_spec.webp"
