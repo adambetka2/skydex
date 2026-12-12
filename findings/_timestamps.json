@@ -2922,6 +2922,10 @@
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
     },
+    "roman-j034215-471306-transient/latent-image-check": {
+      "at": "2026-12-12T06:04:11Z",
+      "sha": "3c04f8f"
+    },
     "roman-j035439-492257-transient/prism-null-and-classification": {
       "at": "2026-12-12T00:53:52Z",
       "sha": "1e051aa"
@@ -3107,6 +3111,9 @@
     ],
     "roman-cosmos-distant-object-ct1/companion-limit": [
       "findings/followups/roman-cosmos-distant-object-ct1/assets/companion-limit/ct1_companion_stacks.webp"
+    ],
+    "roman-j034215-471306-transient/latent-image-check": [
+      "findings/followups/roman-j034215-471306-transient/assets/latent-image-check/g1089_grism.png"
     ],
     "roman-j035439-492257-transient/prism-null-and-classification": [
       "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/cls_chi2_vs_z.webp",
