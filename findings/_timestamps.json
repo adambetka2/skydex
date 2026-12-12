@@ -2926,6 +2926,10 @@
       "at": "2026-12-11T03:53:39Z",
       "sha": "dd8f75c"
     },
+    "spherex-wd-j180159-draco-debris-disk/euclid-dr1-and-neowise-pm-lock": {
+      "at": "2026-12-12T05:57:32Z",
+      "sha": "8e0752b"
+    },
     "tic-154844593-transit-candidate/independent-recovery": {
       "at": "2026-12-11T10:12:42Z",
       "sha": "328e337"
@@ -2989,6 +2993,10 @@
     "wise-warm-dust-sun-like-stars/archival-plates": {
       "at": "2026-12-11T03:09:48Z",
       "sha": "3359ea2"
+    },
+    "wisea-j053441-auriga-class1-fader/spherex-dr1-l2-spectrum-2025-2026": {
+      "at": "2026-12-12T05:57:35Z",
+      "sha": "97742fb"
     },
     "xmm40d/symplectic-100myr-dynamics": {
       "at": "2026-12-10T11:45:08Z",
@@ -3077,6 +3085,9 @@
       "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_linesearch.webp",
       "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_spectrum.webp"
     ],
+    "spherex-wd-j180159-draco-debris-disk/euclid-dr1-and-neowise-pm-lock": [
+      "findings/followups/spherex-wd-j180159-draco-debris-disk/assets/euclid-dr1-and-neowise-pm-lock/euclid_neowise_triple_lock.webp"
+    ],
     "tic-369602295-eclipses/dasch-plates": [
       "findings/followups/tic-369602295-eclipses/assets/dasch-plates/dasch_eclipse_search.png"
     ],
@@ -3095,6 +3106,9 @@
     ],
     "wise-warm-dust-sun-like-stars/archival-plates": [
       "findings/followups/wise-warm-dust-sun-like-stars/assets/archival-plates/plates_lightcurves.png"
+    ],
+    "wisea-j053441-auriga-class1-fader/spherex-dr1-l2-spectrum-2025-2026": [
+      "findings/followups/wisea-j053441-auriga-class1-fader/assets/spherex-dr1-l2-spectrum-2025-2026/spherex_followup_figure.webp"
     ]
   }
 }
