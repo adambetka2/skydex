@@ -1,0 +1,80 @@
+Selection rules for the sector-104 transit pass. Written 2026-12-09 (about 23:10 EST) before any transit-search output existed.
+Only a run-time benchmark of TLS on one light curve (TIC 6252939... first star of chunk 0) had been made.
+
+[Local re-run note, 2026-12-10, added before any local output: the rules below are unchanged; the sample is now QLP sector 98 (stars at |b| > 20 deg only), streamed on a second machine after the first went down.]
+Sample: the same QLP sector-104 light curves as the eclipsing-binary search (chunks 0-79 of the fixed random sample).
+Dwarfs only: TIC radius in the QLP header finite and <= 1.5 Rsun. Stars without a TIC radius are not searched (counted).
+Input: QUALITY == 0, DET_FLUX, 10-minute bins. Transit Least Squares 2.3.0, periods 0.6-8.9 d (so that >= 3 transits fit in the sector),
+stellar radius from the TIC, mass set equal to radius in solar units (clipped 0.1-1.5), oversampling 3, duration grid step 1.1.
+
+T. Periodic transit hit:
+   SDE >= 9  AND  TLS snr >= 8  AND  0.0005 <= depth <= 0.01  AND  distinct transits with data >= 3
+   AND  odd/even mismatch < 3 sigma  AND  |box depth at phase 0.5| < 3 sigma
+   AND  0.3 <= duration / T_expected <= 1.6, with T_expected = 0.0757 d x P^(1/3) x R^(2/3) (central transit, M = R)
+   AND  the shallowest individual transit >= 0.3 x the mean depth.
+T-control: the identical search and rule on the flux mirrored about its median. Both counts reported.
+   A star whose mirrored light curve also passes is dropped (symmetric variability).
+S. Single-event hit (lone deep transit): deepest box of width 0.1, 0.2 or 0.3 d on the binned light curve with
+   depth >= 0.005  AND  box S/N >= 12  AND  box and both flanks (one width each side) >= 80% filled
+   AND  flank means within 2 sigma of the baseline  AND  centre >= 0.75 d from the sector start/end and from any gap > 0.5 d
+   AND  no second non-overlapping box with S/N >= 6 (otherwise it is periodic or noisy).
+S-control: same on the mirrored flux.
+Excluded before vetting: stars already flagged by the eclipsing-binary search (rule A), TOIs/CTOIs, and anything catalogued.
+Recovery: TOIs and confirmed planets among the searched dwarfs with catalogue period 0.6-8.9 d: flagged by rule T with period within
+2% of P, P/2 or 2P. Also reported without the depth ceiling, because many TOIs are deeper than 1% or below the noise at Tmag > 12.
+Any rule added after this point is labelled as added afterwards.
+
+[Note added 2026-12-10 03:25 EST, before any selection on these sectors. Rules T and S above are unchanged.]
+Further samples: QLP sector 94 and sector 102, run on the first machine after it came back (sector 98 runs on the second machine).
+In all three sectors only stars at |b| > 20 deg are searched; the rest are counted as low_lat.
+Selection source: sector 98 takes radius and galactic latitude from the TIC service at MAST. Sectors 94 and 102 take the TIC-8 radius
+(RADIUS) from the primary header of each QLP file and compute b from RA_OBJ, DEC_OBJ, because the TIC service became too slow
+(~106 s per 300 stars). The two sources gave identical radii on 6 test stars. The first ~6,300 stars of sector 94 were selected
+through the TIC service before the switch.
+Sector 102 is only about one third at |b| > 20 deg (sample of 354 stars); no unclaimed recent sector is mostly at high latitude.
+
+[Note added 2026-12-10 12:50 EST, before any output from these sectors. Rules T and S unchanged.]
+Further samples: QLP sectors 101 and 93 (each about a quarter at |b| > 20 deg; only those stars are searched), header-based selection as for 94 and 102.
+
+[Note added 2026-12-10 13:42 EST, before any output from it: QLP sector 103 added (about one sixth at |b| > 20 deg; only those stars searched), header-based selection, rules unchanged.]
+
+==== Sector 96 (post-processing 2026-12-12, about 04:35 to 06:30 EST) ====
+[Note added 2026-12-12 by the post-processing agent. Sector 96 was searched on the second machine with this file unchanged (the copy in the
+search directory s0096 is byte-identical to the top-level file; the sector-96 sample was not announced in a dated note above before
+the search started, the same gap as sectors 99 and 100). Rules T, S, E, the triage and the pixel rules V1 to V7 were applied
+unchanged. Everything marked POST HOC below was decided after looking at the stars it applies to.]
+
+Pre-set screens applied (Skydex rules of 2026-12-10 17:50 and the 21:00 amendment):
+ (a) Gaia DR4 phot_variable_flag VARIABLE or a non-transit best class -> flagged; deep-dive only if the best class is a transit class
+     (for M and late-K dwarfs a SOLARLIKE or class-less VARIABLE flag is disclosed only). TIC 406406338 (G star, 5440 to 5704 K):
+     DR4 VARIABLE (score 0.98), no best class; DR3 NOT_AVAILABLE. Screen (a) FIRES; the amendment does not cover a G star.
+     -> declared override (below). Held lead TIC 155083892 (F star): DR4 VARIABLE, best class SOLARLIKE -> screen (a) also fires.
+ (b) host > 0.5 mag above the main-sequence locus at its BP-RP, or RUWE > 1.4 -> eclipsing-companion track.
+     TIC 406406338: 0.87 mag (DR3), 0.91 mag (DR4) above; RUWE 5.73 (DR3) / 5.94 (DR4). Screen (b) fires (both parts).
+ (c) odd/even > 3 sigma or secondary > 3 sigma -> eclipsing-companion track. TIC 406406338: odd/even 1.45 sigma; phase-0.5 depth
+     0.8 sigma; calibrated all-phase scan maximum 2.1 sigma, p = 0.86. Screen (c) does not fire.
+ Planet wording also needs a limb-darkened fit allowing a non-grazing solution with Rp < ~1.3 Rjup. TIC 406406338: 28_fit.py allows
+ no non-grazing solution; the density-prior MCMC puts 100% (TIC prior) of its samples on grazing chords, 96% with free density.
+
+Unchanged pipeline: as listed for sector 99 above (proc_sector.sh, steps 05 to 30 and helpers from
+findings/code/tic-219329329-transit-candidate/; 25_deep_p93.py, 33, 34, 35, 35b_ephem_p93.py, 36_hr_p93.py, 39_dr4_cone_p93.py,
+42_archives.py, 09_novelty_p93.py, fit_p93.py, tmodel.py from findings/code/tic-349197137-eclipsing-companion/;
+26_planet_tables_p93.py, 27_positional_p93.py, 43_pertransit_null_p99.py from findings/code/tic-121288508-eclipsing-companion/).
+
+Changes and additions for sector 96:
+ 1. proc_sector.sh wrapped exactly as for sector 99 (p96_run.sh = p99_run.sh with 99 -> 96). First run accepted 05:01:55 EST:
+    controls passed before (04:38) and after (05:01), kostov.csv written, 0 lookup errors.
+ 2. User-Agent "skydex-client" for every post-processing step (sitecustomize shim). The search itself was run by the coordinator.
+ 3. All 6 pixel-clean stars that are not TOIs/CTOIs (by TIC or within 21 arcsec) went to the all-sector check (25_deep_p93.py).
+    Single-pixel-rule failures were NOT followed this time: all 5 of them are TOIs (2389, 2650, 3261, 328, 2648).
+ 4. Added after seeing output: 40_collect_p96.py (sector-96 collect: star, sector, queue TOI list); 38_fig_p96.py (label "S96" only).
+ 5. Density priors: TIC 8.2 (R 1.482 +- 0.103, M 1.02, rho 0.313 +- 0.080 solar -> log10 -0.504 +- 0.11 dex) and Gaia DR3 FLAME
+    (R 1.421, M 0.944 -> 0.329 solar, log10 -0.483 +- 0.05 dex); free-density run. (Sector 99 used +-0.08 dex; here the TIC error.)
+ 6. Centroid-method control: 33_centroid_sky.py on the 6 known TOIs that came out pixel-clean in sector 96 (TOI 842, 2649, 2308,
+    2376, 361, 6845) with the search's own TLS ephemerides.
+
+Rule overrides (post hoc) for TIC 406406338: ONE, screen (a) (Gaia DR4 VARIABLE flag with no best class on a G star). Same override
+as the merged TIC 349197137 (sector 93). Reason: the flag carries no class; the star's RUWE 5.7, ipd_gof_harmonic_amplitude 1.77 and
+astrometric_excess_noise 0.74 mas mark an unresolved pair, for which Gaia photometry is known to vary with scan direction; this is a
+plausible, untested cause. 25_deep_p93.py grades it "not staged: RUWE 5.7", which bars planet wording only; it is framed as an
+eclipsing companion candidate (screens b, grazing fit).

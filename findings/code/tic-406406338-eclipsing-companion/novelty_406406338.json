@@ -1,0 +1,337 @@
+{
+ "tic": 406406338,
+ "per_star_lookups": {
+  "tic": "406406338",
+  "gaia_source_id": "2401512512379264896",
+  "checked_utc": "2026-12-12T10:08:11+00:00",
+  "vsx_live_10_status": "no_match",
+  "vsx_live_10": "",
+  "vsx_live_63_status": "no_match",
+  "vsx_live_63": "",
+  "simbad_strasbourg_status": "error",
+  "simbad_strasbourg": "control failed",
+  "simbad_harvard_status": "no_match",
+  "simbad_harvard": "",
+  "simbad_harvard_nrefs": "0",
+  "simbad_harvard_refs": "",
+  "dr4_source_id": "2401512512379264896",
+  "dr4_vari_eb": "0",
+  "dr4_eb_period": "",
+  "dr4_class": "Ovr:--(nan)",
+  "dr4_nss": "",
+  "dr4_status": "ok",
+  "vizier_tables_checked": "20",
+  "vizier_errors": "",
+  "vizier_matches_21as": "",
+  "villanova_status": "no_match",
+  "villanova": "page 972 bytes",
+  "toi_status": "ok",
+  "toi": "",
+  "ctoi_status": "ok",
+  "ctoi": "",
+  "arxiv_status": "no_match",
+  "arxiv": ""
+ },
+ "lookup_controls": {
+  "vsx_live_pos": [
+   "match",
+   "FU Pup [EA] P=1.00012"
+  ],
+  "simbad_strasbourg_pos": [
+   "error",
+   "HTTP 404: <!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device"
+  ],
+  "simbad_strasbourg_neg": [
+   "error",
+   "HTTP 404: <!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device"
+  ],
+  "simbad_harvard_pos": [
+   "match",
+   "V* FU Pup [SB*; all: *,EB*,EB?,NIR,Opt,SB*,V*] nbref=6 d=0.1"
+  ],
+  "simbad_harvard_neg": [
+   "no_match",
+   ""
+  ],
+  "vizier_tables": {
+   "B/vsx/vsx": "ok",
+   "B/gcvs/gcvs_cat": "ok",
+   "II/366/catv2021": "ok",
+   "II/264/asas3": "ok",
+   "J/AJ/156/241/table4": "ok",
+   "J/ApJS/249/18/table2": "ok",
+   "J/ApJS/237/28/table2": "ok",
+   "J/ApJS/258/16/tess-ebs": "ok",
+   "I/358/vclassre": "ok",
+   "I/358/veb": "ok",
+   "I/358/varisum": "ok",
+   "I/358/vrm": "ok",
+   "J/AcA/66/405": "ok",
+   "J/AcA/63/115": "ok",
+   "J/ApJS/279/50": "ok",
+   "J/A+A/652/A120": "ok",
+   "J/ApJS/268/4": "ok",
+   "J/MNRAS/503/200": "error: no rows / unknown table",
+   "J/ApJS/247/44": "ok",
+   "J/MNRAS/469/3688": "ok",
+   "J/ApJS/213/9": "ok"
+  },
+  "vizier_pos_FU_Pup": {
+   "B/vsx/vsx": 1,
+   "B/gcvs/gcvs_cat": 1,
+   "II/366/catv2021": 1,
+   "II/264/asas3": 1,
+   "J/AJ/156/241/table4": 2,
+   "J/ApJS/237/28/table2": 1,
+   "I/358/vclassre": 1,
+   "I/358/veb": 1,
+   "I/358/varisum": 1
+  },
+  "vizier_neg": {},
+  "villanova_pos": [
+   "match",
+   "page 7801 bytes"
+  ],
+  "villanova_neg": [
+   "no_match",
+   "page 960 bytes"
+  ],
+  "arxiv_pos": [
+   "match",
+   "2204.10600v2 Mergers prompted by dynamics in compact, multiple-star systems: a stel; 2202.06964v1 Planet Hunters TESS IV: A massive, compact hierarchical triple star sy; 2505.12852v1 A magnetic tertiary in the most massive compact triple-star system"
+  ],
+  "gaia_dr4_eb_pos_FU_Pup": 1,
+  "toi_rows": 7841,
+  "ctoi_rows": 4936,
+  "toi_pos_TIC_261136679": true
+ },
+ "planet_lists_by_tic": {
+  "tic": "406406338",
+  "P": "3.7151839575021386",
+  "depth": "0.0021605943564615426",
+  "tmag": "11.6285",
+  "toi_status": "ok",
+  "toi": "",
+  "ctoi_status": "ok",
+  "ctoi": "",
+  "ea_status": "no_match",
+  "ea": "",
+  "tce_status": "no_match",
+  "tce": "",
+  "listed": "False",
+  "any_error": "False"
+ },
+ "planet_list_controls": {
+  "toi_rows": 7841,
+  "ctoi_rows": 4936,
+  "toi_pos": true,
+  "ea_pos": [
+   "match",
+   "ps:pi Men d; ps:HD 39091 b; ps:pi Men c; toi:144.01"
+  ],
+  "ea_neg": [
+   "no_match",
+   ""
+  ],
+  "tce_pos": [
+   "match",
+   "s0001-s0001:TCE_1; s0001-s0006:TCE_1; s0001-s0009:TCE_1; s0001-s0013:TCE_1; s0001-s0036:TCE_1; s0001-s0039:TCE_1; s0001-s0065:TCE_1; s0001-s0069:TCE_1; s0001-s0096:TCE_1; s0008-s0008:TCE_1; s0011-s0011:TCE_1; s0012-s0012:TCE_1; s0013-s0013:TCE_1; s0028-s0028:TCE_1; s0031-s0031:TCE_1; s0034-s0034:TCE"
+  ],
+  "tce_neg": [
+   "no_match",
+   ""
+  ]
+ },
+ "positional_60as": {
+  "toi_60as": "",
+  "ctoi_60as": "",
+  "exoplanet_archive_60as": [
+   "no_match",
+   ""
+  ],
+  "simbad_30as": [
+   "no_match",
+   "",
+   ""
+  ]
+ },
+ "positional_controls": {
+  "toi_rows": 8183,
+  "ctoi_rows": 5139,
+  "toi_pos_pi_Men": "144.01 (TIC 261136679, 17 as)",
+  "ctoi_pos_first_row": "17361.01 (TIC 17361, 0 as)",
+  "ea_pos_pi_Men": [
+   "match",
+   "ps:HD 39091 b; ps:pi Men c; ps:pi Men d; toi:144.01"
+  ],
+  "simbad_pos_pi_Men": [
+   "match",
+   "HD  39091d [Pl?; all: *,Pl?] nbref=10 d=0.0 || * pi. Men [PM*; all: *,IR,MIR,NIR,PM*,UV,X] nbref=406 d=0.0 || * pi. Men c [Pl; all: *,Pl,Pl?] nbref=125 d=0.0 || * pi. Men b [Pl; all: *,Pl,Pl?] nbref=85 d=0.0",
+   "2022AJ....163..223H A Radial Velocity Study of the Planetary System of {pi} Mens; 2023AJ....165..176L Doppler Constraints on Planetary Companions to Nearby Sun-li; 2023RAA....23h5002C A Catalog of Collected Debris Disks: Properties, Classificat; 2023A&A...678A..96C Large Interferometer For Exoplanets (LIFE) X. Detectability ; 2024AJ....168..115B Different Planetary Eccentricity-period (PEP) Distributions ; 2024AJ....168..195K Dynamical Viability Assessment for Habitable Worlds Observat; 2024ApJS..275....1B X-Ray Emission of Nearby Low-mass and Sunlike Stars with Dir; 2025AJ....170..147P Astrom"
+  ],
+  "simbad_neg": [
+   "no_match",
+   "",
+   ""
+  ],
+  "ea_neg": [
+   "no_match",
+   ""
+  ]
+ },
+ "vizier_planet_tables": {
+  "vizier": {},
+  "n_tables": 7,
+  "gaia_dr3_planetary_transit": 0
+ },
+ "vizier_planet_tables_controls": {
+  "J/AJ/167/202": "error: no rows / unknown table",
+  "J/AJ/167/203": "ok",
+  "J/MNRAS/498/1726": "ok",
+  "J/AJ/161/273": "ok",
+  "J/ApJS/255/6": "ok",
+  "J/AJ/158/138": "error: no rows / unknown table",
+  "J/ApJS/254/39": "ok",
+  "J/ApJS/265/4": "ok",
+  "J/AJ/165/71": "error: no rows / unknown table",
+  "J/MNRAS/516/4432": "error: no rows / unknown table",
+  "J/A+A/619/A97": "ok",
+  "J/MNRAS/475/4476": "error: no rows / unknown table",
+  "gaiadr3.vari_planetary_transit": "ok"
+ },
+ "gaia_dr4_cone_21as": {
+  "vari_eclipsing_binary": [],
+  "nss_two_body_orbit": [],
+  "gaia_exoplanet_candidates": [],
+  "vari_planetary_transit": [],
+  "nss_multiplicity": []
+ },
+ "gaia_dr4_cone_controls": {
+  "vari_eclipsing_binary": "ok",
+  "nss_two_body_orbit": "ok",
+  "gaia_exoplanet_candidates": "ok",
+  "vari_planetary_transit": "ok",
+  "nss_multiplicity": "ok"
+ },
+ "gaia_dr4_flag_control_FU_Pup": [
+  {
+   "angular_distance": 0.30466345,
+   "source_id": 5718992633890406912,
+   "phot_g_mean_mag": 11.906049,
+   "parallax": 1.3371250138794268,
+   "ruwe": 1.0224042,
+   "phot_variable_flag": "VARIABLE",
+   "phot_variable_score": 0.9999932,
+   "phot_variable_best_class": "ECL",
+   "radial_velocity": 45.205463,
+   "radial_velocity_error": 3.0876434,
+   "rv_nb_transits": 49,
+   "rv_renormalised_gof": null,
+   "rv_single_outlier_probability": null,
+   "rv_assumed_sb2": "false",
+   "has_systemic_rv": "false",
+   "vbroad": null,
+   "ipd_frac_multi_peak": 0,
+   "ipd_gof_harmonic_amplitude": 0.31946355,
+   "astrometric_excess_noise": 0.01805457
+  }
+ ],
+ "hand_run_lookups": {
+  "note": "Lookups run by hand on 2026-12-12 (UTC times given), recorded by the post-processing agent.",
+  "kostov2025_J_ApJS_279_50_21as": {
+   "server": "vizier.cfa.harvard.edu asu-tsv, User-Agent skydex-client",
+   "session_utc": "2026-12-12T10:02:48 to 10:03:06",
+   "control_before": "TIC 1051 at 0.000 arcsec (recovered)",
+   "control_after": "TIC 1051 at 0.000 arcsec (recovered)",
+   "result": {
+    "406406338": "empty",
+    "155083892": "empty",
+    "220017782": "empty",
+    "31998499": "empty",
+    "201815085": "empty",
+    "441462420": "empty"
+   }
+  },
+  "simbad_cfa_tap_30as": {
+   "server": "simbad.cfa.harvard.edu/simbad/sim-tap",
+   "session_utc": "2026-12-12T10:04:50 to 10:04:51",
+   "control_before": "pi Men recovered (0.47 arcsec, with pi Men b, c and HD 39091d)",
+   "control_after": "pi Men recovered",
+   "negative_empty_field": "RA 10 Dec -60: one field star at 22 arcsec (query returns rows when present)",
+   "result": {
+    "406406338": "no object within 30 arcsec",
+    "155083892": "TYC 7506-872-1 (otype *, 0 references) at 0.003 arcsec; no planet or binary identifier; GAMA 5284173 galaxy at 18.7 arcsec"
+   },
+   "pipeline_note": "09_novelty_p93.py SIMBAD Strasbourg: control failed (not counted); its CfA attempt matched the same (none for 406406338)"
+  },
+  "exofop_csv_chk2": {
+   "files": "toi.csv and ctoi.csv downloaded 2026-12-12 04:39 EST (8,183 TOI rows, 5,139 CTOI rows)",
+   "match": "by TIC ID and within 21 arcsec (TOI RA/Dec parsed from sexagesimal)",
+   "control": "pi Men = TOI 144.01 by TIC 261136679 and by position (pass)",
+   "result": {
+    "406406338": "none",
+    "155083892": "none",
+    "220017782": "none",
+    "31998499": "none",
+    "201815085": "none",
+    "441462420": "none"
+   }
+  },
+  "skydex_main_git_grep": {
+   "commit": "origin/main aa97817 (2026-12-12 09:35 UTC)",
+   "scope": "findings/ including code/ tables, by TIC and Gaia DR3 ID",
+   "control": "TIC 349197137 -> 15 files (pass)",
+   "result": "0 hits for 406406338, 2401512512379264896, 155083892, 6605015662312457216, 220017782, 31998499, 201815085, 441462420"
+  },
+  "skydex_prs": {
+   "open_prs": "7 open; diffs of all open PRs grepped for the six TICs: none",
+   "gh_search_all_states": "control 349197137 -> #559 (pass); none for the six TICs"
+  },
+  "gaia_dr4_vari_classifier_result_406406338": {
+   "classifier": "Ovr",
+   "best_class": null,
+   "top_probabilities": {
+    "solarlike": 0.598,
+    "other": 0.554,
+    "yso": 0.0072,
+    "dsct_sxphe": 0.00053,
+    "ea_eb": 0.00025,
+    "ecl": 0.0001
+   }
+  },
+  "gaia_dr4_vari_rad_vel_statistics_406406338": {
+   "num_selected_rv": 30,
+   "time_duration_rv_d": 1875.8,
+   "std_dev_rv_kms": 2.58,
+   "std_dev_over_rms_err_rv": 0.925,
+   "range_rv_kms": 13.25,
+   "trimmed_range_rv_kms": 8.28,
+   "median_rv_kms": -13.22
+  },
+  "gaia_dr4_vari_summary_406406338": "HTTP 408 (job timeout) - NOT CHECKED",
+  "gaia_dr4_nss_155083892_held_lead": {
+   "nss_two_body_orbit": {
+    "solution_type": "SB1",
+    "period_d": 5.969508,
+    "period_error": 0.000334,
+    "eccentricity": 0.699,
+    "eccentricity_error": 0.071,
+    "arg_periastron_deg": 52.6,
+    "arg_periastron_error": 21.8,
+    "semi_amplitude_primary_kms": 8.46,
+    "semi_amplitude_primary_error": 1.27,
+    "center_of_mass_velocity_kms": -14.54,
+    "significance": 6.65,
+    "gof": 4.55,
+    "rv_n_good_obs_primary": 34
+   },
+   "nss_masses": {
+    "m1": 1.148,
+    "m1_lower": 1.124,
+    "m1_upper": 1.169,
+    "m2_lower": 0.0511,
+    "combination_method": "SB1_M1"
+   }
+  }
+ }
+}
