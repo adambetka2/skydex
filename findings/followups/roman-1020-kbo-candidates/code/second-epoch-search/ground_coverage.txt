@@ -1,0 +1,90 @@
+DECam: 9384 archive files, 5835 exposures (distinct start times), 2012-12-27 to 2026-07-01
+CADC: 8939 planes; by collection and instrument: {('CFHT', 'MegaPrime'): 5629, ('CFHT', 'SITELLE'): 951, ('CFHT', 'WIRCam'): 1219, ('SUBARU', 'FOCAS'): 99, ('SUBARU', 'HSC'): 578, ('SUBARU', 'Suprime-Cam'): 463}
+  kept (MegaCam, HSC, Suprime-Cam; one plane per start time): {'HSC': 578, 'MegaCam': 2818, 'SuprimeCam': 463}
+frames by telescope: {'DECam': 5834, 'HSC': 578, 'MegaCam': 2818, 'SuprimeCam': 463}; with a band that is assessed: {'DECam': 5683, 'HSC': 569, 'MegaCam': 2111, 'SuprimeCam': 127}; deep by the rule: {'DECam': 100, 'HSC': 35, 'MegaCam': 177}
+bands not assessed (count): {('MegaCam', 'CaHK.MP9303'): 598, ('DECam', 'u DECam c0006 3500.0 1000.0'): 52, ('MegaCam', 'u.MP9302'): 51, ('MegaCam', 'u.MP9301'): 42, ('MegaCam', 'Ha.MP9603'): 12, ('DECam', 'N395 DECam c0015 3950.0 100.0'): 5, ('MegaCam', 'OIII.MP7504'): 4}
+
+frames covering any sample: A 2964, T 1505, M 413, B 213; of these deep by the rule: A 50, T 29, M 0, B 0
+family M (T with e <= 0.6): 0.170 of T's weight; e of T: 16/50/84% 0.59 / 0.90 / 0.99
+  DECam: 844 frames cover part of T or B; exposure time median 46 s, max 500 s; bands {'VR': 263, 'i': 149, 'g': 129, 'z': 127, 'r': 117, 'other': 59}; deep 4; largest single-frame weight T 0.576, M 0.711, B 0.999; among deep frames T 0.142, M 0.000, B 0.000
+  HSC: 50 frames cover part of T or B; exposure time median 30 s, max 30 s; bands {'r': 48, 'g': 1, 'i': 1}; deep 0; largest single-frame weight T 0.077, M 0.191, B 0.290; among deep frames T 0.000, M 0.000, B 0.000
+  MegaCam: 286 frames cover part of T or B; exposure time median 100 s, max 1100 s; bands {'r': 95, 'other': 79, 'gri': 72, 'i': 26, 'g': 10, 'z': 4}; deep 25; largest single-frame weight T 1.000, M 1.000, B 1.000; among deep frames T 0.000, M 0.000, B 0.000
+  SuprimeCam: 327 frames cover part of T or B; exposure time median 120 s, max 120 s; bands {'other': 285, 'i': 22, 'g': 20}; deep 0; largest single-frame weight T 0.013, M 0.038, B 0.079; among deep frames T 0.000, M 0.000, B 0.000
+
+share of each family inside at least one listed frame, by year (all frames | deep frames only):
+  2012: frames    76 (deep    0)  T 0.001 | 0.000   M 0.000 | 0.000   B 0.000 | 0.000   A nan | nan
+  2013: frames   659 (deep   53)  T 0.220 | 0.000   M 0.297 | 0.000   B 0.073 | 0.000   A nan | nan
+  2014: frames   460 (deep   14)  T 0.208 | 0.000   M 0.350 | 0.000   B 0.267 | 0.000   A nan | nan
+  2015: frames   597 (deep   64)  T 0.290 | 0.000   M 0.286 | 0.000   B 0.033 | 0.000   A nan | nan
+  2016: frames  1490 (deep    5)  T 1.000 | 0.000   M 1.000 | 0.000   B 1.000 | 0.000   A nan | nan
+  2017: frames   991 (deep   11)  T 1.000 | 0.000   M 1.000 | 0.000   B 1.000 | 0.000   A nan | nan
+  2018: frames  1601 (deep   33)  T 1.000 | 0.000   M 1.000 | 0.000   B 1.000 | 0.000   A nan | nan
+  2019: frames   878 (deep   46)  T 0.991 | 0.000   M 1.000 | 0.000   B 1.000 | 0.000   A nan | nan
+  2020: frames   295 (deep   25)  T 0.372 | 0.000   M 0.000 | 0.000   B 0.000 | 0.000   A nan | nan
+  2021: frames   833 (deep   14)  T 1.000 | 0.000   M 1.000 | 0.000   B 1.000 | 0.000   A nan | nan
+  2022: frames   274 (deep    0)  T 0.216 | 0.000   M 0.369 | 0.000   B 0.064 | 0.000   A nan | nan
+  2023: frames   401 (deep   23)  T 0.355 | 0.000   M 0.019 | 0.000   B 0.000 | 0.000   A nan | nan
+  2024: frames   357 (deep   24)  T 1.000 | 0.146   M 1.000 | 0.000   B 1.000 | 0.000   A nan | nan
+  2025: frames   311 (deep    0)  T 0.000 | 0.000   M 0.000 | 0.000   B 0.000 | 0.000   A nan | nan
+  2026: frames   470 (deep    0)  T 1.000 | 0.000   M 1.000 | 0.000   B 1.000 | 0.000   A nan | nan
+
+groups of deep frames covering part of a family: 27; with 3 or more frames: 9; of those with T > 0: 4, with B > 0: 0
+    tel             date  n_deep bands  exptime_med  limit_med  expected_med  span_h       ra     dec         prop    w_T  w_M  w_B  w_A  counts  score
+MegaCam 2013-03-09 07:40       7     i     560.1340    24.4354         24.03 22.3579 145.1224  7.6157       13AC10 0.0001  0.0  0.0  NaN    True 0.0010
+MegaCam 2013-03-11 05:21      10     i     560.1220    24.4354         24.03  4.9490 145.1240  7.6241       13AC10 0.0001  0.0  0.0  NaN    True 0.0010
+MegaCam 2013-04-10 05:40       3     r     460.0890    24.8286         24.33  0.2830 145.1264  7.5954       13AC10 0.0001  0.0  0.0  NaN    True 0.0003
+MegaCam 2013-04-13 05:44       5     i     560.1630    24.4354         24.03 23.9403 145.1249  7.6271       13AC10 0.0000  0.0  0.0  NaN    True 0.0002
+  DECam 2024-03-18 05:10       2    VR     430.0000    25.0905         24.53 24.0553 153.5902 11.9194 2024A-463033 0.1460  0.0  0.0  NaN   False 0.0000
+  DECam 2024-03-16 05:29       1    VR     380.0000    25.0247         24.53  0.0000 152.3600 10.0181 2024A-463033 0.0001  0.0  0.0  NaN   False 0.0000
+  DECam 2024-03-18 05:17       1    VR     360.0000    24.9954         24.53  0.0000 152.3582 10.0225 2024A-463033 0.0001  0.0  0.0  NaN   False 0.0000
+MegaCam 2014-02-01 12:52       4     r     500.1395    24.8739         24.33  0.4620 156.6299  9.1536       13BB99 0.0000  0.0  0.0  NaN    True 0.0000
+MegaCam 2015-01-26 11:45       4     r     345.1330    24.6725         24.33  0.6643 151.4369 12.9527       14BP08 0.0000  0.0  0.0  NaN    True 0.0000
+MegaCam 2015-01-26 12:18       1     r     345.1470    24.6725         24.33  0.0000 151.2231 12.7943       14BP08 0.0000  0.0  0.0  NaN   False 0.0000
+    HSC 2015-03-17 06:31       3     r     330.0000    25.4481         24.33  5.0183 159.5292  7.8000          nan 0.0000  0.0  0.0  NaN    True 0.0000
+    HSC 2015-03-19 06:10       4    gi     180.0000    25.0691         24.53  4.0656 158.8232  6.0000          nan 0.0000  0.0  0.0  NaN    True 0.0000
+MegaCam 2016-05-05 07:15       2   gri     300.0540    24.9965         24.53 23.1443 159.2893  8.9157       16AP05 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2017-03-24 05:58       1   gri     300.1170    24.9966         24.53  0.0000 136.4743 17.0281       17AC99 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2017-03-29 06:26       1   gri     300.0920    24.9966         24.53  0.0000 136.4743 17.0281       17AC99 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2017-10-21 14:00       2   gri     300.1295    24.9966         24.53  0.6493 140.6881 15.7026       17BC08 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2017-11-17 15:16       1   gri     300.1320    24.9966         24.53  0.0000 140.9001 15.6338       17BC08 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2017-11-21 12:33       1   gri     300.1570    24.9967         24.53  0.0000 140.9000 15.6334       17BC08 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2017-11-25 14:52       1   gri     300.1900    24.9967         24.53  0.0000 140.8916 15.6356       17BC08 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2017-12-23 14:43       1   gri     300.0840    24.9966         24.53  0.0000 140.6318 15.7132       17BC08 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2018-01-14 15:50       1   gri     300.1170    24.9966         24.53  0.0000 140.1768 15.8500       17BC08 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2018-02-09 07:41      13   gri     300.1840    24.9967         24.53 28.4114 137.4204 16.0486       18AH22 0.0000  0.0  0.0  NaN    True 0.0000
+MegaCam 2021-04-20 05:50       2   gri     320.1895    25.0318         24.53  2.0389 142.9711 15.0999       21AD95 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2021-04-20 06:03       2   gri     320.1945    25.0318         24.53  2.0379 142.8584 15.4832       21AD95 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2021-05-05 05:37       1   gri     320.2030    25.0318         24.53  0.0000 142.8292 15.1832       21AD95 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2021-05-09 05:59       2   gri     320.1455    25.0317         24.53 23.9896 142.8292 15.1832       21AD95 0.0000  0.0  0.0  NaN   False 0.0000
+MegaCam 2021-05-11 05:59       1   gri     320.1690    25.0317         24.53  0.0000 142.8292 15.1832       21AD95 0.0000  0.0  0.0  NaN   False 0.0000
+
+share of each family inside at least one counting group (any year): T 0.000, M 0.000, B 0.000, A nan
+
+stack groups (10 or more frames, one telescope, band, field and night) covering part of T or B: 3; passing the stack-depth test: 3
+    tel band             date  n  exptime_med  span_h  single_limit  stack_limit  expected  passes       ra     dec       prop    w_T    w_M  w_B
+  DECam   VR 2019-01-01 07:12 88       40.000  1.6705       23.8026      26.2332     24.53    True 143.9209 14.3264 2018A-0273 0.0488 0.0385  0.0
+MegaCam    r 2015-02-25 07:40 10      180.316  0.5937       24.3200      25.5700     24.33    True 149.1593  9.0565     15AH06 0.0001 0.0000  0.0
+MegaCam    i 2013-03-11 05:21 10      560.122  4.9490       24.4354      25.6854     24.03    True 145.1240  7.6241     13AC10 0.0001 0.0000  0.0
+share of each family inside at least one passing stack group: T 0.049, M 0.038, B 0.000
+  DECam: inside a counting group of the rule T 0.000, M 0.000, B 0.000; inside a passing stack group T 0.049, M 0.038, B 0.000; either T 0.049, M 0.038, B 0.000
+  HSC: inside a counting group of the rule T 0.000, M 0.000, B 0.000; inside a passing stack group T 0.000, M 0.000, B 0.000; either T 0.000, M 0.000, B 0.000
+  MegaCam: inside a counting group of the rule T 0.000, M 0.000, B 0.000; inside a passing stack group T 0.000, M 0.000, B 0.000; either T 0.000, M 0.000, B 0.000
+  SuprimeCam: inside a counting group of the rule T 0.000, M 0.000, B 0.000; inside a passing stack group T 0.000, M 0.000, B 0.000; either T 0.000, M 0.000, B 0.000
+
+pairs of deep frames of one field on different nights (not counting groups; listed only): 98
+    tel                                 id1                                 id2      mjd1  dt_d band  exptime  limit      ra    dec  w_T_both  w_M_both  w_B_both  e_min  e_med  q_med
+  DECam c4d_240318_051028_ooi_VR_v1.fits.fz c4d_240319_051347_ooi_VR_v1.fits.fz 60387.216 1.002   VR  400.000 25.053 153.588 11.922     0.131       0.0       0.0  0.849  0.960  1.161
+  DECam c4d_240316_052900_ooi_VR_v1.fits.fz c4d_240318_051741_ooi_VR_v1.fits.fz 60385.228 1.992   VR  380.000 25.025 152.360 10.018     0.000       0.0       0.0  0.969  0.983  1.700
+MegaCam                             1612229                             1612416 56360.341 0.910    i  560.138 24.435 145.128  7.620     0.000       0.0       0.0  1.000  1.000  0.068
+MegaCam                             1612227                             1612416 56360.327 0.925    i  560.134 24.435 145.116  7.604     0.000       0.0       0.0  1.000  1.000  0.069
+MegaCam                             1612228                             1612416 56360.334 0.917    i  560.136 24.435 145.124  7.587     0.000       0.0       0.0  1.000  1.000  0.069
+MegaCam                             1612226                             1612416 56360.320 0.932    i  560.115 24.435 145.122  7.612     0.000       0.0       0.0  1.000  1.000  0.069
+MegaCam                             1612231                             1612416 56360.355 0.896    i  560.148 24.435 145.118  7.629     0.000       0.0       0.0  1.000  1.000  0.069
+MegaCam                             1612230                             1612416 56360.348 0.903    i  560.131 24.435 145.120  7.637     0.000       0.0       0.0  1.000  1.000  0.069
+MegaCam                             1612416                             1612546 56361.252 0.972    i  560.127 24.435 145.128  7.620     0.000       0.0       0.0  1.000  1.000  0.066
+MegaCam                             1612416                             1612547 56361.252 0.979    i  560.127 24.435 145.128  7.620     0.000       0.0       0.0  1.000  1.000  0.066
+MegaCam                             1612416                             1612554 56361.252 1.046    i  560.127 24.435 145.128  7.620     0.000       0.0       0.0  1.000  1.000  0.066
+MegaCam                             1612416                             1612593 56361.252 1.178    i  560.127 24.435 145.128  7.620     0.000       0.0       0.0  1.000  1.000  0.066
+MegaCam                             1612416                             1612552 56361.252 1.028    i  560.127 24.435 145.128  7.620     0.000       0.0       0.0  1.000  1.000  0.066
+MegaCam                             1612416                             1612553 56361.252 1.035    i  560.127 24.435 145.128  7.620     0.000       0.0       0.0  1.000  1.000  0.066
+MegaCam                             1612229                             1612549 56360.341 1.917    i  560.138 24.435 145.128  7.620     0.000       0.0       0.0  1.000  1.000  0.066

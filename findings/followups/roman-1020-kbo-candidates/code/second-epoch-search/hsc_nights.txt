@@ -1,0 +1,24 @@
+
+2016-01-11, HSC HSC-g, 7 deep frames of 200 s, 11:29 to 11:53 UT, fields SDSSJ0924005
+  images: HSCA05191400 HSCA05191600 HSCA05191800 HSCA05192000 HSCA05192200 HSCA05192400 HSCA05192600
+  T (20000 samples): centre 147.7972 +12.1775; 1-sigma 5.064 x 0.315 deg at PA 110; 95% area 21.982 deg2; RA 137.408 to 157.129, Dec 7.113 to 15.859; rate east -2.82 (-8.07 to -2.02), north 0.98 (0.67 to 3.12) arcsec/h; scatter of the rate at a given place 0.600 east, 0.214 north; distance 12.6 to 52.2 au
+  M ( 3316 samples): centre 142.9450 +13.9046; 1-sigma 1.865 x 0.180 deg at PA 108; 95% area 4.955 deg2; RA 139.073 to 146.537, Dec 12.448 to 15.458; rate east -2.54 (-3.19 to -2.16), north 0.85 (0.71 to 1.06) arcsec/h; scatter of the rate at a given place 0.231 east, 0.076 north; distance 33.2 to 48.4 au
+  B (20000 samples): centre 142.3623 +14.1018; 1-sigma 0.881 x 0.166 deg at PA 108; 95% area 2.245 deg2; RA 140.485 to 144.166, Dec 13.053 to 15.120; rate east -2.51 (-2.77 to -2.30), north 0.83 (0.76 to 0.92) arcsec/h; scatter of the rate at a given place 0.111 east, 0.036 north; distance 37.9 to 45.4 au
+
+2016-01-12, HSC HSC-i, 7 deep frames of 220 s, 10:57 to 11:22 UT, fields SDSSJ0924005
+  images: HSCA05223000 HSCA05223200 HSCA05223400 HSCA05223600 HSCA05223800 HSCA05224000 HSCA05224200
+  T (20000 samples): centre 147.7763 +12.1848; 1-sigma 5.062 x 0.316 deg at PA 110; 95% area 22.039 deg2; RA 137.390 to 157.079, Dec 7.133 to 15.864; rate east -2.85 (-8.20 to -2.04), north 1.00 (0.68 to 3.18) arcsec/h; scatter of the rate at a given place 0.608 east, 0.217 north; distance 12.6 to 52.2 au
+  M ( 3316 samples): centre 142.9279 +13.9102; 1-sigma 1.865 x 0.180 deg at PA 108; 95% area 4.955 deg2; RA 139.055 to 146.520, Dec 12.454 to 15.463; rate east -2.57 (-3.22 to -2.19), north 0.86 (0.72 to 1.07) arcsec/h; scatter of the rate at a given place 0.234 east, 0.077 north; distance 33.1 to 48.3 au
+  B (20000 samples): centre 142.3456 +14.1072; 1-sigma 0.881 x 0.166 deg at PA 108; 95% area 2.244 deg2; RA 140.468 to 144.150, Dec 13.059 to 15.125; rate east -2.54 (-2.80 to -2.32), north 0.84 (0.77 to 0.93) arcsec/h; scatter of the rate at a given place 0.112 east, 0.037 north; distance 37.8 to 45.3 au
+
+2021-02-17, HSC HSC-r2, 12 deep frames of 240 s, 06:24 to 08:50 UT, fields hsc02091,hsc02121,hsc02152,hsc02156,hsc02279,hsc02311
+  images: HSCA25382000 HSCA25382200 HSCA25382600 HSCA25383000 HSCA25383800 HSCA25384200 HSCA25386200 HSCA25386400 HSCA25386800 HSCA25387200 HSCA25388000 HSCA25388400
+  T (20000 samples): centre 150.9525 +11.5415; 1-sigma 2.456 x 0.106 deg at PA 110; 95% area 3.809 deg2; RA 146.014 to 154.933, Dec 9.737 to 13.435; rate east -3.48 (-6.15 to -2.48), north 1.33 (0.88 to 2.43) arcsec/h; scatter of the rate at a given place 0.458 east, 0.175 north; distance 22.7 to 47.6 au
+  M ( 3316 samples): centre 148.4097 +12.4666; 1-sigma 0.879 x 0.090 deg at PA 110; 95% area 1.155 deg2; RA 146.625 to 150.084, Dec 11.712 to 13.264; rate east -2.98 (-3.46 to -2.60), north 1.10 (0.94 to 1.30) arcsec/h; scatter of the rate at a given place 0.164 east, 0.060 north; distance 36.2 to 45.6 au
+  B (20000 samples): centre 148.0904 +12.5806; 1-sigma 0.411 x 0.087 deg at PA 110; 95% area 0.551 deg2; RA 147.225 to 148.931, Dec 12.020 to 13.081; rate east -2.91 (-3.12 to -2.72), north 1.07 (0.99 to 1.17) arcsec/h; scatter of the rate at a given place 0.078 east, 0.028 north; distance 39.2 to 44.0 au
+
+2023-03-21, HSC HSC-r2, 2 deep frames of 350 s, 05:42 to 10:26 UT, fields hsc02239b
+  images: HSCA30202800 HSCA30212800
+  T (20000 samples): centre 151.7388 +11.4351; 1-sigma 1.428 x 0.060 deg at PA 111; 95% area 1.255 deg2; RA 148.876 to 154.178, Dec 10.460 to 12.575; rate east -3.01 (-4.69 to -2.00), north 1.15 (0.73 to 1.84) arcsec/h; scatter of the rate at a given place 0.288 east, 0.110 north; distance 26.4 to 46.3 au
+  M ( 3316 samples): centre 150.2442 +11.9840; 1-sigma 0.508 x 0.056 deg at PA 110; 95% area 0.418 deg2; RA 149.224 to 151.215, Dec 11.525 to 12.463; rate east -2.46 (-2.84 to -2.11), north 0.93 (0.78 to 1.08) arcsec/h; scatter of the rate at a given place 0.097 east, 0.036 north; distance 37.4 to 44.9 au
+  B (20000 samples): centre 150.0545 +12.0531; 1-sigma 0.237 x 0.055 deg at PA 110; 95% area 0.201 deg2; RA 149.552 to 150.549, Dec 11.708 to 12.360; rate east -2.39 (-2.57 to -2.22), north 0.90 (0.82 to 0.99) arcsec/h; scatter of the rate at a given place 0.046 east, 0.017 north; distance 39.8 to 43.6 au

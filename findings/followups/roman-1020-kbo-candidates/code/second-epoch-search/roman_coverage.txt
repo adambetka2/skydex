@@ -1,0 +1,11 @@
+SH-R1020-007: Roman coverage of the orbit family. Visit index: 9151 rows, 5925 visits, 50 programs, 2026-09-14 to 2026-12-08
+step 1 (1.2 deg circle about each row's reference position): 19 rows of 10 visits hold any weight; 14 of them rows of the discovery stare (weights A 1.000, T 1.000, B 1.000)
+  other visits with weight: 3; with T > 0: 0; with B > 0: 0; largest weight of A in one other visit 0.00059; number with A >= 0.001: 0; by program: {1020: 3}
+ prog                visit                   start filt       typ   exptime      wA  wT  wB
+ 1020 r0102005010001001001 2026-11-29T13:54:25.878 f158 WFI_IMAGE 120.17387 0.00059 0.0 0.0
+ 1020 r0102005025001001001 2026-11-29T15:48:25.497 f184 WFI_IMAGE 120.17387 0.00059 0.0 0.0
+ 1020 r0102005009001001001 2026-11-29T13:46:45.569 f158 WFI_IMAGE 120.17387 0.00018 0.0 0.0
+
+step 2 (footprints and Roman's own state) for 2 visits (weight floor on A in step 1: 0.0005)
+  72 wcs files
+  visits with any covered weight after step 2: 0; total of A over them (an upper bound, visits overlap in samples): 0.00000

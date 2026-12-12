@@ -1,0 +1,245 @@
+RULES C: second epoch for SH-R1020-007 (object of the Skydex entry roman-1020-kbo-candidates). Written 2026-12-12 02:43 UTC, before
+any ranging, coverage or pixel result. Known at this point: the parent entry's catalogue row and 27 positions; the release-wide
+Roman visit index lists, within 6 deg of the discovery position, only the seven visits of the discovery stare itself.
+
+C1 RANGING (set-up fixed here).
+ Data: the parent entry's 27 positions (detections.csv), mid-exposure times and Roman's barycentric state from the metadata of
+ the 28 level-2 wcs files; the Sun's state from astropy's built-in ephemeris. Attributable (RA, Dec, two rates) at the mean time from
+ a straight-line fit in the tangent plane, with its covariance from the fit residuals (the 2.7 h arc carries no usable curvature).
+ Orbit family ("admissible region"): topocentric distance rho and line-of-sight velocity rho_dot are free. Tested range: rho from
+ 1 to 300 au. Kept: heliocentric two-body orbits that are bound with semi-major axis below 1000 au.
+ Prior A (main): uniform in log(rho) and in rho_dot over the kept region, the attributable drawn from its Gaussian. 20,000 samples.
+ Subset B (reported alongside, a population-motivated reading, not a second fit): the samples of A with eccentricity <= 0.3 and
+ heliocentric distance >= 25 au.
+ Propagation of the cloud: heliocentric two-body, light-time corrected. Observer: Roman's own state from the exposure metadata where
+ a Roman exposure is tested; Earth's centre plus 0.01 au away from the Sun for the daily Roman-era table; Earth's centre for ground
+ archives (topocentric parallax below 0.5 arcsec beyond 20 au; two-body error for distant orbits below 1 arcmin over 12 years,
+ small against the cloud; for rho below about 6 au the two-body positions over years are only indicative).
+ Reported per date (daily 2026-08-01 to 2026-12-08; every 10 days 2015-01-01 to 2026-08-01): weighted mean position, the 1-sigma
+ ellipse (semi-axes, angle), and the area holding 95% of the weight on a grid of cells, for A and for B; growth = major axis and 95%
+ area against time from the discovery epoch.
+
+C2 ROMAN.
+ Every row of the visit index (first and last exposure of every visit, all programs, WFI_IMAGE and others) is tested: the cloud at
+ that time against a circle of 0.6 deg about the pointing (the field is 0.8 x 0.4 deg). For every visit that holds any weight, all
+ its exposures and detectors are then tested with their footprints (s_region) and Roman's state from their own metadata.
+ Covered fraction of an exposure = summed weight of the samples inside any of its detector footprints. 'Useful' = at least 0.05 of
+ prior A in one visit (summed over its footprint, not over repeated exposures). The discovery stare itself is excluded.
+ Depth: the exposure's limiting AB magnitude for a point source (5 sigma, from the L4 catalogue of that exposure) against the
+ object's AB 23.7; an exposure 'reaches it' if its 5-sigma limit is fainter than 23.7 in that filter.
+ Pixel search (only for useful exposures): for each orbit sample the predicted position and rate in each exposure; catalogue or
+ forced detections within 0.3 arcsec of the predicted place in at least 3 exposures of the visit, with the motion between them
+ matching the sample's rate within 0.1 arcsec/h and magnitudes within 0.5 of 23.7 (colour allowed for by filter). Control: the
+ same search with the cloud displaced by +-(2, 4, 6) arcmin along and across the track (12 displaced clouds): the false-match rate
+ is the mean number of matches per displaced cloud. Injections of AB 23.7 point sources along 50 sampled tracks.
+ A RECOVERY needs: a match with zero expected false matches at the 5% level (fewer than 0.05 matches per displaced cloud), and one
+ N-body orbit fitting both epochs with residuals no larger than twice the first-epoch rms.
+
+C3 GROUND ARCHIVES (only if C2 gives no recovery, or to extend the arc).
+ Frame lists: CADC Solar System Object Image Search if it accepts orbits or an ephemeris without an account (documentation read
+ first; queries only), with a set of representative orbits drawn from the cloud; NOIRLab Astro Data Archive for DECam; CADC for
+ CFHT MegaCam; Subaru HSC through the same services if listed. Pan-STARRS, ZTF, SDSS: noted as too shallow, not searched.
+ A frame matters if its estimated 5-sigma point-source limit in its band is fainter than the object's expected magnitude there
+ (AB 23.7 measured in the Roman bands; r taken as the object's F062 magnitude; g = r + 0.7, i = r - 0.3, z = r - 0.4 assumed) by
+ 0.3 mag or more, AND it is one of at least 3 such frames of the same field within one night or two of adjacent nights (a single
+ frame cannot tell a slow mover from a star).
+ Depth estimate where the archive gives none: 5-sigma limit = m0(telescope, band, 1 s) + 1.25 log10(exposure time), with m0 fixed
+ before the lists are read: DECam g 21.6, r 21.4, i 20.9, z 20.2, VR 21.8; CFHT MegaCam g 21.8, r 21.5, i 21.0, z 20.0;
+ Subaru HSC g 22.6, r 22.3, i 21.9, z 21.2, y 20.4 (dark sky, about 1 arcsec seeing for DECam, 0.7 to 0.8 for the others).
+ Covered fraction of a frame: weight of the samples of prior A (and of B) inside the instrument's field at the frame's time
+ (circle of 1.05 deg radius for DECam, 0.5 deg half-side square for MegaCam, 0.75 deg radius for HSC; chip gaps ignored, said so).
+ Download and pixel search only for the best few groups, ranked by covered fraction of A times the number of deep frames; raw
+ frames deleted afterwards; disk budget 150 GB.
+ Search and control as in C2, with tolerances scaled to the seeing (0.5 x FWHM in position). Recovery criterion as in C2.
+
+C4 IF A SECOND EPOCH IS FOUND: N-body orbit fit to both epochs (elements with uncertainties from the covariance and from refits of
+ resampled astrometry), dynamical class by the fraction of the posterior in each class (classical: e < 0.24 and a 39.4-47.7 au;
+ resonant not testable without integration, flagged by period ratio only; scattering: q < 38 au and a > 30; detached: q > 38 and
+ e > 0.24), and the two-source fit of amendment 9 at the new epoch. No Minor Planet Center report is prepared.
+C5 IF NOT: covered probability per data set, stated with the prior.
+OTHER SH-R1020 OBJECTS: the Roman part of C2 (covered fractions only, no pixel search) with the same ranging, for the objects with
+ status 'uncatalogued candidate' in the parent catalogue.
+Amendments go below with date and reason.
+
+AMENDMENT C-1, 2026-12-12 02:46 UTC. After the first draw of the orbit family (no coverage or pixel result seen). What the draw showed: the
+admissible region ends near rho = 50 au; under prior A 75% of the samples have rho < 6 au and 86% are retrograde, i.e. A is
+dominated by orbits of a kind that is very rare among real bodies; only 17 of 20,000 samples fall in subset B (rho 42.4-44.1 au).
+Two changes, both to the set-up, none to a pass/fail rule:
+ (a) Curvature. For rho of 1-2 au the family predicts a departure from a straight line of some 0.03 arcsec/h^2, larger than the
+     error of the measured quadratic term (0.008). The statement in C1 that the arc carries no usable curvature is true only for
+     distant orbits. Each sample is therefore weighted by exp(-chi2/2), chi2 = sum over the 27 positions of the squared difference
+     between the data's residuals from a straight line and the sample's own (two-body, Roman's state per exposure), in units of the
+     residual rms of the straight-line fit. All cloud statistics use these weights.
+ (b) Sets reported. A as defined (weighted). T = the part of A with rho >= 25 au and prograde motion ("distant"), sampled on its
+     own with 20,000 samples so that it is not represented by a few hundred. B = e <= 0.3 and heliocentric distance >= 25 au,
+     likewise sampled on its own with 20,000 samples. The share of A's weight held by T and by B is stated. Which set describes
+     the object is a judgement about populations (a slow prograde mover exactly along the ecliptic at 56 deg elongation is what a
+     distant low-inclination body does; near solutions need retrograde or near-radial orbits) and is given as such, not computed.
+     Coverage fractions are given for all three. 'Useful' in C2 and the ranking in C3 are judged on T.
+
+NOTE C-2, 2026-12-12 02:55 UTC. Set-up error found and fixed before any cloud table existed: the first version of the separate draws for T and B
+took rho_dot from a range centred on zero, where no bound orbit lies (Roman moves along the line of sight at 0.0146 au/d, so bound
+orbits have rho_dot within the escape speed of -0.0146 au/d); the draw never ended and was stopped. All draws now take rho_dot
+about -V.n with a half-width that holds every bound orbit (checked in the script). T and B are both drawn over rho 25-60 au.
+First numbers of the family (nothing else seen yet): no bound orbit beyond rho = 46.5 au. Prior mass of T is 0.029 of A, of B 0.0011.
+The curvature weights of amendment C-1 did NOT remove the near orbits: chi2 of a straight line is 50.0 (54 values), the best
+near samples (rho 1.0-1.1 au) reach 47.0, the distant sets 50.4-50.6, samples at rho 2-6 au 56 and more. With the weights A holds
+65% at rho < 2 au, 3% at 2-6 au and 6.6% in T. A difference of 3.5 in chi2 is not evidence (the measured quadratic term is
++0.012 +- 0.008 arcsec/h^2 east), and the centroid of a blended pair whose flux ratio changes with filter can shift by 10-20 mas
+in step with the filter sequence, which is also the time sequence. Read as: the arc cannot tell near from distant orbits; it
+disfavours rho of 2-6 au. A is reported both unweighted and weighted.
+
+RESULT C2, 2026-12-12 03:16 UTC (Roman). All 9151 rows of the visit index tested (1.2 deg circle, stand-in observer), then footprints of every
+exposure of the visits holding 0.0005 or more of A: outside the discovery stare no public Roman exposure covers any sample of
+A, T or B (three visits of program 1020 on 2026-11-29 pass within 1.2 deg of 0.0006 of A; their footprints hold none). No pixel
+search on Roman data: nothing to search. C3 applies.
+
+AMENDMENT C-3, 2026-12-12 03:16 UTC. Written after the frame-list queries were sent but before any list was read or tested against the cloud.
+Details the C3 rules left open:
+ (a) Expected magnitudes. F062 median of the 4 detections is 24.33, so r = 24.33, g = 25.03, i = 24.03, z = 23.93 by the rule.
+     Added: y = z; DECam VR and MegaCam wide gri = r + 0.2 (m0 for gri 21.9, as VR scaled to the telescope); Suprime-Cam
+     B = r + 1.0, V = r + 0.4, R = r, I = i, z = z with HSC's m0 of the nearest band (B, V as g; same telescope). u and narrow
+     bands: never deep enough for a red object, counted and not assessed. Near-infrared cameras (WIRCam and others): counted, not
+     assessed.
+ (b) Fields. Suprime-Cam: rectangle 0.28 x 0.22 deg half-sides, north up. For CADC planes the centre is the centroid of the
+     archive's footprint.
+ (c) Geometry of the ground test: the cloud is taken as seen from the Earth's centre (the parallax of the site is 0.2 arcsec at
+     40 au). The frame lists cover the box RA 131.5-159, Dec 5.5-19, which holds every sample of T and B from 2015 on with the
+     largest field added; A's near orbits leave this box within weeks and are covered by no frame list (said in the report).
+ (d) 'Same field' for the 3-frame rule: centres within 0.3 deg of each other; 'within one night or two adjacent nights':
+     start times within 1.5 days. Frames of a group need not share a band.
+ (e) Ranking as amended in C-1: covered weight of T times the number of deep frames in the group; B given beside it.
+ (f) The cloud ellipse of A in the tables is a tangent-plane figure and has no meaning once A is spread over tens of degrees;
+     entries of A with a semi-major axis above 30 deg are blanked.
+
+AMENDMENT C-4, 2026-12-12 03:48 UTC. Written after the Solar System Object Image Search (SSOIS) list was read (instruments, nights, exposure
+times, pointings) and before any covered fraction of a ground frame was computed (a first run of the coverage script with
+two-body motion was stopped unread and is discarded).
+ (a) SSOIS: its public form sends an anonymous GET to a results script; no account is involved; search by orbital elements is
+     offered and was used with 36 representative orbits (B: 4 quantiles of distance x 3 of line-of-sight velocity; T: 6 x 4),
+     2012-01-01 to 2026-12-08, 20 arcmin tolerance, one request at a time. Controls, both passed: by name, 2021 TK192 on
+     2025-10-11..14 returns the 'NepMoons' DECam frames reduced earlier in this project; by orbit, the service's own positions
+     agree with an independent N-body propagation of the same elements (code/movers/orbfit.py, imported unchanged) to 1 arcsec
+     over 2012-2026 (3.5 arcsec for the most eccentric orbit tried).
+ (b) What that control also showed: this project's heliocentric two-body propagation is good to under 1 arcsec within months
+     of the discovery but is off by 2 to 10 arcmin along the track by 2015 (the Sun's motion about the barycentre). The daily
+     tables of C1 for 2026 are unaffected. For the ground frames T and B are therefore propagated with the N-body model; A stays
+     two-body (its distant part is T; its near part is not covered by any frame list). The 10-day table of C1 keeps the two-body
+     figures for the size of the region, with this caveat (the error is a shift along the long axis, small against its length).
+ (c) Seen in the SSOIS list: runs of many short frames of one field in one night (for example 221 HSC r frames of 60 s). The C3
+     rule judges single frames, so such a run fails it although its stack along a track is deep. Added after the fact and
+     labelled so: a STACK GROUP is 10 or more frames of one telescope and band with centres within 0.3 deg in one night whose
+     stack limit, single-frame limit + 1.25 log10(N), is at least expected + 0.8 (0.3 as before plus 0.5 for the threshold a
+     search over many trial tracks needs). Stack groups are listed apart from the rule's groups. A recovery in either kind is
+     still judged by the unchanged criterion of C2.
+ (d) Band names as the archives give them (HSC 'r','g','i','Y' at CADC; Suprime-Cam 'SDSS_G','SDSS_I'): mapping completed in
+     the script; no change of rule.
+ (e) Instruments that appear only in the SSOIS list (VST OmegaCAM, INT WFC, KPNO Mosaic, Gemini GMOS, VLT, NTT, HST, LCO, ESA
+     and others): counted with their longest exposure; not tested against the cloud (fields of a few arcmin, or exposures of
+     at most 80 to 180 s on 2.5 m class telescopes).
+ (f) Machine ceiling changed by the coordinator at 03:45 UTC: analysis workers start only while the 1-minute load is below 28.
+
+NOTE C-5, 2026-12-12 03:51 UTC. Cross-check of the lists against each other (no covered fraction seen yet): every MegaCam image of the SSOIS
+list is in the CADC list (171 of 171); every pipeline-calibrated DECam image of the SSOIS list is in the NOIRLab list; but only
+38 of the 623 HSC images of the SSOIS list are in the CADC catalogue, whose Subaru records for this region stop in 2016. The
+CADC list is therefore not a complete HSC inventory. SSOIS returns no pointing centres, so its HSC frames cannot be put through
+the circle test. Added: SSOIS is used as the footprint test itself, with 60 random samples of B and 120 of T (seed fixed in the
+script), no tolerance, 2012-2026; a frame's covered fraction of a family is the share of that family's samples that fall on it
+(resolution 1/60 and 1/120). This is used for HSC and Suprime-Cam, and as an independent check of the circle/square figures for
+DECam and MegaCam. Depth rule, groups and stack groups as before. HSC and Suprime-Cam files: SSOIS gives no data link for
+them and the CADC catalogue lists no file for the one exposure asked; the Subaru archive (SMOKA) refused the connection from
+this machine on ports 80 and 443 (two attempts, 03:35 UTC), so its terms were not read. No HSC pixel can be searched from here.
+
+RESULT C3 (coverage), 2026-12-12 04:31 UTC. Numbers from C4_ground_cover.py (own lists, N-body, 20,000 samples, circle/square fields) and
+C5_ssois_cover.py (SSOIS footprints, 120 + 60 samples).
+ - SSOIS footprints are bounding boxes: for a DECam frame it returns orbits up to 1.2 deg from the centre (0.31 of T for a frame
+   where the 1.05 deg circle gives 0.14). SSOIS shares are therefore upper limits; where both exist the circle figure is quoted.
+ - Added family M (post hoc, for reading the result): the part of T with e <= 0.6, 0.17 of T's weight. T's flat prior in
+   rho_dot puts half its weight at e > 0.9.
+ - By the C3 rule (3 or more deep frames of one field within 1.5 d): no counting group of DECam or MegaCam holds more than
+   0.0001 of T, M or B. HSC by SSOIS (upper limits): counting groups hold T 0.42, B 0.25 (2016-01-11/12, 14 frames g and i of
+   200-220 s, B 0.25; 2018-02/03 and 2019-03 r 90 s survey fields, T only). Deep HSC pairs that do not count: 2021-02-17,
+   2 x 240 s r per field, B up to 0.90 in one field. HSC pixels cannot be had from here (note C-5).
+ - Deep single DECam frames: one pair of VR frames of one field 24 h apart (2024-03-18 and -19, 400 and 460 s) holds 0.13 of T
+   in both frames, none of M or B; every covered sample has e >= 0.85 (median 0.96, perihelion near 1.2 au).
+ - Stack groups (C-4 c): one that holds weight, DECam 2019-01-01, 88 x 40 s VR in 1.67 h, proposal 2018A-0273: T 0.049,
+   M 0.039, B 0. Two MegaCam groups hold 0.0001.
+DECISIONS, same time, before any ground pixel is read:
+ - The 2024 DECam pair is not searched: it fails the 3-frame rule fixed in advance, and it covers only orbits of a body of
+   some 100 km with perihelion near 1 au, a population with no known member. Listed in the report as available (0.64 GB).
+ - The 2019-01-01 DECam sequence is searched (the only accessible deep data holding part of M), although it holds less than
+   0.05 of T. Rules for that search (C6), fixed now:
+   Data: the 88 pipeline-calibrated exposures (28 GB), deleted afterwards. Method: B4_stack.py as used for the Neptune night
+   (binned 2x2, median template, masks, matched filter, half-sequence test), with the track of the family in place of
+   Neptune's. Per CCD: the samples of T whose N-body position at mid-sequence, seen from Cerro Tololo (code 807), falls on
+   the CCD (its WCS); track = their weighted mean track; rate grid = offsets on a 0.2 arcsec/h lattice covering every
+   covered sample's rate difference from the mean, padded by 0.1; a CCD is searched if it holds any sample.
+   Control 1 ('mirror'): the reversed track with the same grid; threshold T = smallest value >= 6.0 (steps of 0.25) at which
+   the mirror set of all CCDs searched keeps at most one peak passing the half-sequence test (S/N >= 3 in each half, half
+   fluxes within a factor 2.5), 20 binned pixels from CCD edges excluded.
+   MATCH: a peak of the family set with S/N >= T passing the half test, within 3 arcsec of the predicted position of at
+   least one T sample whose rate is within 0.15 arcsec/h (each axis) of the peak's best rate vector, and with VR within
+   0.7 mag of 24.33 (VR taken equal to F062).
+   Control 2 (displaced clouds): the same match test with the cloud displaced across its long axis by -12 to +12 arcmin in
+   steps of 2 (12 displaced clouds; displacement along the axis maps the strip onto itself and is not a control). A recovery
+   needs no match in any displaced cloud, and one N-body orbit through the 27 Roman positions and the DECam position with
+   Roman residuals within twice their first-epoch rms and the DECam residual within 0.3 arcsec; then the known-object check
+   (JPL) and the Skydex index.
+   Injections: the script's synthetic moving sources (VR 23-27); efficiency at VR 24.1-24.6 and the 50% depth are quoted.
+   The share of T, M, B actually searched = weight of the samples on searched CCDs, 20 px from the edges, times the
+   efficiency at the object's magnitude.
+
+AMENDMENT C-6a, 2026-12-12 04:33 UTC (no ground pixel read yet; the download has not started). The rate condition of the MATCH rule is not
+usable as written: over a 1.67 h sequence a rate error of 0.2 arcsec/h smears a source by 0.17 arcsec against 1.2 arcsec
+seeing, so the best of neighbouring rate vectors is decided by noise. Replaced by: the peak's best rate vector within
+0.45 arcsec/h (each axis) of the sample's rate. Position (3 arcsec), magnitude (0.7 mag), threshold T, half test and the
+displaced-cloud control are unchanged; the false-match rate is whatever the displaced clouds give.
+
+LATENT-IMAGE CHECK, 2026-12-12 04:35 UTC (required by the coordinator, AGENTS_COMMON section of 04:30 UTC; A16_latent_check.py). First epoch
+of SH-R1020-007: for each of the 27 detections, the L4 catalogue of WFI06 for the one and two preceding exposures (54 pairs;
+before the stare the last exposures of program 1049, 23 and 29 min earlier). No source brighter than AB 17.5 within 40 px of
+the object's pixel in any preceding exposure (brightest within 40 px AB 18.4; within 6 px one source of AB 21.1, 5.8 px away,
+two exposures earlier, in 1 of 54 pairs). The telescope dithers by about 1900 px between all exposures, the object is
+detected in exposure 1 of 6 of the 7 visits (missed once, in the first F213 exposure, its faintest band), and no two
+successive detections share a pixel. PASS: not a latent image. Any second-epoch recovery in Roman data must pass the same
+test; none was possible (C2: no public Roman exposure covers the family). The DECam search (C6) is on a CCD camera with a
+median template of 88 dithered frames; the test does not apply there.
+
+NOTE 2026-12-12 04:43 UTC. Machine ceiling lowered again by the coordinator (32 cores): workers start only while the 1-minute load is below 27; launchers changed (C2b_other_objects.sh, C6_run_gated.sh).
+
+AMENDMENT C-6b, 2026-12-12 04:50 UTC (set-up of the DECam search done from the reference exposure's headers; no pixel read). The archive
+serves single CCDs of an exposure (?hdus=), so only the CCDs to be searched are fetched from the other 87 exposures. 22 CCDs
+hold samples (T 0.037 of its weight on real CCD area, M 0.021; the 1.05 deg circle had given 0.049 and 0.039). Changed: a
+CCD is searched if it holds 0.0005 or more of T or of M; 15 CCDs (T 0.0364, M 0.0214); the 7 dropped hold 0.0007 of T and
+none of M between them (1 to 3 samples each). The mean rate of the covered samples is -2.0 east, +0.67 north arcsec/h.
+ Correction to the figures of C-6b (computed, not estimated): the 15 CCDs hold T 0.0362 and M 0.0213; the 7 dropped hold 0.0010 of T.
+ Note: a technical trial of B4_stack.py on CCD N28 with the first 13 exposures was run while the download went on (it ran through; it listed no peak of any kind above S/N 5); its outputs were deleted and the CCD is reduced again with all 88.
+
+DECISION C-6c, 2026-12-12 05:08 UTC: THE DECam PIXEL SEARCH IS STOPPED BEFORE IT IS RUN (download stopped at 27 of 88 exposures; frames
+deleted; nothing read except the trial noted above, which listed no peak). Reason, from the geometry of the family on the
+field (C6_sh007_2019-01-01_samples.npz; no pixel involved):
+ - The 715 covered samples are not a thin track. On 2019-01-01 they fill a band about 1.3 deg long and 0.4 to 0.8 deg wide
+   (rms 440 arcsec across; nearest-neighbour spacing of the samples 45 arcsec, so the 3 arcsec position test of the MATCH
+   rule would have missed a real object lying between samples; the rule as written was wrong for a region this broad).
+ - Inside that band the family's rate at a given place is spread by 0.17 arcsec/h east and 0.06 north, and a 1.67 h sequence
+   measures a rate to about 0.1 arcsec/h. Any trans-Neptunian object of similar brightness on these CCDs (0.7 deg2 on the
+   ecliptic) moves at the family's rate to within that, and for any position in the band some member of the family passes
+   through it. A slow mover found there could therefore not be tied to SH-R1020-007: the two position coordinates are
+   absorbed by the two free parameters (distance, line-of-sight velocity) and the rate and magnitude do not discriminate.
+   The number of unrelated objects expected is of order one or more (published sky densities of a few per deg2 at this
+   depth; not measured here).
+ - So the search could not have met the recovery criterion fixed in C2 whatever it found, and a null would have removed
+   0.035 of T and 0.021 of M. It is recorded as not searched. Scripts C6_fetch_decam.py, C6a_setup.py, C6b_collect.py
+   (written for the abandoned 3 arcsec rule), C6_run_gated.sh are kept; C6a's outputs are kept; C6b was never run.
+ - The same argument shows what would work: frames where the family is compact and the rate can be measured to a few
+   hundredths of an arcsec/h, i.e. two deep exposures of one field an hour or more apart at an epoch when B is small. The
+   HSC frames of 2021-02-17 (three adjacent fields, 2 x 230-250 s in r, 97 min apart; B and M inside them by the SSOIS
+   footprints) are of that kind; they are not retrievable from this machine.
+
+RESULT, OTHER OBJECTS (Roman part only), 2026-12-12 05:32 UTC. Ten of the eleven fields of the entry have no other public Roman visit within
+4.6 deg, so nothing of any distant family can be covered there. The field at RA 140.84, Dec +26.88 was observed twice
+(2026-10-24 and 2026-11-01); 5 of its 13 objects were run through C1 and C2 (048, 049, 050, 051, 061): the other stare
+holds all of T and B on a detector in 28 of 28 exposures for 048, in 14 of 28 for 049 and 051, and in none for 050 and
+061 (their families fall off the detectors). The other 8 (053-060) were not computed: the launchers waited 25 to 50 min
+for the machine load to fall below 27 and were stopped. To finish: bash code/satellite/C2b_other_objects.sh (skips what is
+done), then C2c_other_summary.py. No pixel of the other stare was searched for any of them (not asked).

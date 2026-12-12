@@ -1,0 +1,49 @@
+SH-R1020-007: search for a second epoch (2026-12-12). No second epoch was found; this note says what was covered.
+
+Orbit family. The 27 positions (2.62 h, seen from Roman; rate +2.246 +- 0.005 east, -0.848 +- 0.006 north arcsec/h) fix
+four numbers; distance and line-of-sight velocity are free. Distances of 1 to 300 au were tested: a bound orbit exists only
+below 46.5 au. The arc does not tell near from distant orbits (chi2 of the best near orbits 47.0, of distant ones 50.4, of a
+straight line 50.0, for 54 values); it disfavours 2 to 6 au. Families used, 20,000 samples each:
+  A  every bound orbit, flat in log(distance) and in line-of-sight velocity: 40% within 2 au, 86% retrograde.
+  T  distance >= 25 au, prograde (3% of A): 34-45 au, median eccentricity 0.89.
+  M  the part of T with e <= 0.6 (17% of T).
+  B  e <= 0.3: distance 42.0-44.3 au, a 33-59 au, inclination 2.0-4.8 deg.
+Which family holds the object is a judgement about populations, not a result: a slow prograde mover on the ecliptic at
+56 deg elongation is what a body near 43 au on a low-eccentricity orbit does.
+
+Size of the region (1-sigma long axis; area holding 95%). T grows by 1.2 arcsec/day within 45 days of the discovery and by
+0.37 to 0.45 deg per year going back; B by 0.25 arcsec/day and 0.06 to 0.08 deg per year.
+  2026-08-01: T 0.058 deg, 0.003 deg2; B 0.010 deg.      2021-02-17: T 2.46 deg, 3.8 deg2; B 0.41 deg, 0.55 deg2.
+  2026-12-08: T 0.035 deg, 0.001 deg2; B 0.006 deg.      2016-01-11: T 5.06 deg, 22 deg2;  B 0.88 deg, 2.2 deg2.
+A is 0.5 deg long 16 days after the discovery and spread over the sky beyond a month.
+
+Roman. Every row of the release-wide visit index (9,151 rows, 5,925 visits, 50 programs, 2026-09-14 to 2026-12-08) was
+tested against A, T and B. Outside the discovery stare no public exposure holds any sample (the nearest other visit is
+9.5 deg away; three visits of 2026-11-29 pass within 1.2 deg of 0.0006 of A and their footprints hold none). Covered
+probability 0 for every family; no pixel search was possible.
+
+Ground archives, 2012 to 2026. Frame lists: NOIRLab (DECam, 5,834 exposures in the region), CADC (CFHT MegaCam 2,818,
+Subaru records to 2016), and the CADC Solar System Object Image Search by orbital elements (no account; controls passed:
+a known object by name, and its positions against an independent N-body propagation to 1-3.5 arcsec over 14 years). The object
+is VR/r about 24.3; a frame counts as deep if its 5-sigma limit is 0.3 mag fainter.
+  DECam, MegaCam: no group of three or more deep frames of one field holds more than 0.0001 of T, M or B.
+    One DECam pair 24 h apart (2024-03-18/19, 400 and 460 s VR) holds 0.13 of T, none of M or B (all e >= 0.85). Not
+    searched. One DECam sequence (2019-01-01, 88 x 40 s VR) holds 0.036 of T and 0.021 of M on CCD area, none of B. Not
+    searched: there the family fills a band of 1.3 x 0.6 deg and a slow mover found in it could not be tied to the object.
+  Subaru HSC (from the SSOIS list; its footprints are boxes, so these shares are upper limits):
+    2021-02-17, three adjacent fields, each 2 x 230-250 s in r 97 min apart: all of B and of M, 0.39 of T.
+    2016-01-11 and -12, 7 x 200 s g and 7 x 220 s i of one field: 0.25 of B, 0.14 of M, 0.07 of T.
+    2018-02/03 and 2019-03, runs of 60-90 s r frames: up to 0.18 of T per field, none of B.
+    None of these could be read: the search service gives no data link for HSC, the CADC catalogue holds no file for
+    them, and the Subaru archive refused the connection from the machine used.
+  Pan-STARRS, ZTF, WISE, NEOSSat and the 0.4-2.5 m cameras in the SSOIS list hold the family many times and are 2 to 4 mag
+  too shallow.
+Covered probability with pixels actually searched: 0 for every family.
+
+Latent-image test of the first epoch: in the one and two exposures before each of the 27 detections there is no source
+brighter than AB 17.5 within 40 px of the object's pixel on the same detector (brightest AB 18.4); the pointing moves by
+about 1,900 px between all exposures. The detections are not latent images.
+
+Where to look: the six HSC exposures of 2021-02-17 (HSCA25382200, 25386400, 25382600, 25386800, 25383000, 25387200).
+B is then centred at RA 148.09, Dec +12.58 (1-sigma 0.41 x 0.09 deg along position angle 110), moving -2.91 east, +1.07
+north arcsec/h; within the family the rate at a given place is fixed to 0.08 and 0.03 arcsec/h.
