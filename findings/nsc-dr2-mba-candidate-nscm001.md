@@ -63,7 +63,7 @@ summary_rows:
     dim: "own fit; independent Find_Orb fit RMS 0.10\" with matching elements"
   - label: brightness
     value: "V ≈ 22.17 ± 0.23 · H ≈ 18.6"
-    dim: "r 2.75 au, Δ 1.78 au, phase 4.7–7.1°; ~1–2 km for p_V 0.05–0.15"
+    dim: "r 2.75 au, Δ 1.78 au, phase 4.7–7.1°; ~0.65–1.1 km for p_V 0.15–0.05"
   - label: known-object checks
     value: "0 catalogued objects within 60\" at all 5 nights"
     dim: "MPChecker, SkyBoT, JPL SBIdent each with an in-query positive control; MPC ITF 0 within 30\""
@@ -186,7 +186,7 @@ Sky motion ≈ 32"/h (retrograde near opposition). Full table with NSC measids i
 ## Inferred
 
 - Two-body heliocentric ecliptic J2000 elements at 2014-03-04.0: a = 3.1711 au, e = 0.1503, i = 10.915°, Ω = 292.42°, ω = 194.8°, M = 23.3° (formal 1σ 0.001 au, 0.001, 0.03°, 0.09°, 1.2°, 0.8°; formal errors from a 7-day arc are optimistic).
-- Outer main belt. H ≈ 18.6 (median V − 5 log rΔ = 18.74, minus about 0.15 mag for the 5–7° phase angle), roughly 1–2 km across.
+- Outer main belt. H ≈ 18.6 (median V − 5 log rΔ = 18.74, minus about 0.15 mag for the 5–7° phase angle), roughly 1 km across (0.65–1.1 km for p_V 0.15–0.05; dark albedos are typical in the outer belt).
 
 ## Confidence
 
