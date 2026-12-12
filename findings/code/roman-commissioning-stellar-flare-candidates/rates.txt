@@ -1,0 +1,160 @@
+Flare rates, effective star-hours and the comparison with Davenport et al. 2012 (arXiv:1202.1902).
+
+### rates, effective star-hours and expected numbers, final run (v2)
+published rate used: 0.02 per hour for Delta J >= 0.01 mag (fractional peak 0.0093) on M4-M6 dwarfs (Davenport et al. 2012, arXiv:1202.1902)
+candidates counted: real-mode survivors that pass the pixel tests P1-P5 (status 'flare candidate')
+
+== foreground dwarfs toward the LMC (colour- or Gaia-selected): 1907 light curves, 32509 star-hours, verified flare candidates 0
+   raw rate 0 per star-hour (68 % Poisson 0 to 5.66e-05; 95 % 0 to 0.000113); one-sided 95 % upper limit 9.22e-05
+   effective star-hours, t_half 2-8 min: A=0.00925: 0.4764, A=0.02: 774, A=0.03: 3784, A=0.05: 1.266e+04, A=0.1: 2.366e+04, A=0.2: 2.813e+04, A=0.5: 2.923e+04, A=1: 2.933e+04
+   effective star-hours, t_half 8-30 min: A=0.00925: 16.18, A=0.02: 2996, A=0.03: 1.088e+04, A=0.05: 2.045e+04, A=0.1: 2.652e+04, A=0.2: 2.731e+04, A=0.5: 2.743e+04, A=1: 2.739e+04
+   effective star-hours, t_half 30-120 min: A=0.00925: 0.3284, A=0.02: 1542, A=0.03: 7396, A=0.05: 1.508e+04, A=0.1: 1.99e+04, A=0.2: 2.031e+04, A=0.5: 1.968e+04, A=1: 1.95e+04
+   expected number at the published rate if every star were an M4-M6 dwarf: between 0.00953 (= 0.02 x 0.4764 effective star-hours for flares exactly at Delta J = 0.01 mag, t_half 2-8 min) and 650.2 (= 0.02 x 32509 star-hours, if every such flare were detectable)
+== field dwarfs toward M13 (colour- or Gaia-selected): 10916 light curves, 1.904e+05 star-hours, verified flare candidates 0
+   raw rate 0 per star-hour (68 % Poisson 0 to 9.67e-06; 95 % 0 to 1.94e-05); one-sided 95 % upper limit 1.57e-05
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 10.65, A=0.03: 756.1, A=0.05: 1.368e+04, A=0.1: 5.747e+04, A=0.2: 9.83e+04, A=0.5: 1.395e+05, A=1: 1.648e+05
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 46.49, A=0.03: 3507, A=0.05: 3.263e+04, A=0.1: 7.771e+04, A=0.2: 1.1e+05, A=0.5: 1.484e+05, A=1: 1.64e+05
+   effective star-hours, t_half 30-120 min: A=0.00925: 29.04, A=0.02: 97.38, A=0.03: 497.4, A=0.05: 1.794e+04, A=0.1: 5.102e+04, A=0.2: 7.228e+04, A=0.5: 9.506e+04, A=1: 1.042e+05
+   expected number at the published rate if every star were an M4-M6 dwarf: between 0 (= 0.02 x 0 effective star-hours for flares exactly at Delta J = 0.01 mag, t_half 2-8 min) and 3808 (= 0.02 x 1.904e+05 star-hours, if every such flare were detectable)
+== M13 main-sequence members: 297770 light curves, 5.109e+06 star-hours, verified flare candidates 1
+   raw rate 1.96e-07 per star-hour (68 % Poisson 3.38e-08 to 6.46e-07; 95 % 4.96e-09 to 1.09e-06); one-sided 95 % upper limit 9.29e-07
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 1151, A=0.03: 2.924e+04, A=0.05: 5.298e+05, A=0.1: 2.017e+06, A=0.2: 3.352e+06, A=0.5: 4.238e+06, A=1: 4.423e+06
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 2888, A=0.03: 1.062e+05, A=0.05: 1.151e+06, A=0.1: 2.638e+06, A=0.2: 3.69e+06, A=0.5: 4.275e+06, A=1: 4.355e+06
+   effective star-hours, t_half 30-120 min: A=0.00925: 611.3, A=0.02: 2179, A=0.03: 1.38e+04, A=0.05: 6.118e+05, A=0.1: 1.673e+06, A=0.2: 2.402e+06, A=0.5: 2.777e+06, A=1: 2.787e+06
+== LMC field, unclassified (mostly LMC members): 2890531 light curves, 4.0907e+07 star-hours, verified flare candidates 3
+   raw rate 7.33e-08 per star-hour (68 % Poisson 3.34e-08 to 1.45e-07; 95 % 1.51e-08 to 2.14e-07); one-sided 95 % upper limit 1.9e-07
+   effective star-hours, t_half 2-8 min: A=0.00925: 77.01, A=0.02: 2.354e+05, A=0.03: 1.153e+06, A=0.05: 4.98e+06, A=0.1: 1.803e+07, A=0.2: 3.114e+07, A=0.5: 3.568e+07, A=1: 3.63e+07
+   effective star-hours, t_half 8-30 min: A=0.00925: 3692, A=0.02: 9.187e+05, A=0.03: 3.439e+06, A=0.05: 1.089e+07, A=0.1: 2.766e+07, A=0.2: 3.307e+07, A=0.5: 3.318e+07, A=1: 3.272e+07
+   effective star-hours, t_half 30-120 min: A=0.00925: 53.1, A=0.02: 4.694e+05, A=0.03: 2.091e+06, A=0.05: 6.872e+06, A=0.1: 1.86e+07, A=0.2: 2.316e+07, A=0.5: 2.249e+07, A=1: 2.142e+07
+== program 1092 field stars: 55149 light curves, 8.6641e+05 star-hours, verified flare candidates 2
+   raw rate 2.31e-06 per star-hour (68 % Poisson 8.17e-07 to 5.35e-06; 95 % 2.8e-07 to 8.34e-06); one-sided 95 % upper limit 7.27e-06
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 0.03193, A=0.03: 15.44, A=0.05: 734.7, A=0.1: 2.823e+04, A=0.2: 9.003e+04, A=0.5: 1.509e+05, A=1: 1.935e+05
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 138.1, A=0.03: 1881, A=0.05: 2.491e+04, A=0.1: 1.116e+05, A=0.2: 1.697e+05, A=0.5: 2.361e+05, A=1: 2.815e+05
+   effective star-hours, t_half 30-120 min: A=0.00925: 0, A=0.02: 89.03, A=0.03: 1161, A=0.05: 1.377e+04, A=0.1: 4.33e+04, A=0.2: 5.767e+04, A=0.5: 8.191e+04, A=1: 9.66e+04
+== all light curves toward the LMC: 2892438 light curves, 4.0939e+07 star-hours, verified flare candidates 3
+   raw rate 7.33e-08 per star-hour (68 % Poisson 3.34e-08 to 1.45e-07; 95 % 1.51e-08 to 2.14e-07); one-sided 95 % upper limit 1.89e-07
+   effective star-hours, t_half 2-8 min: A=0.00925: 77.49, A=0.02: 2.361e+05, A=0.03: 1.156e+06, A=0.05: 4.993e+06, A=0.1: 1.805e+07, A=0.2: 3.117e+07, A=0.5: 3.571e+07, A=1: 3.633e+07
+   effective star-hours, t_half 8-30 min: A=0.00925: 3709, A=0.02: 9.217e+05, A=0.03: 3.45e+06, A=0.05: 1.091e+07, A=0.1: 2.769e+07, A=0.2: 3.31e+07, A=0.5: 3.321e+07, A=1: 3.274e+07
+   effective star-hours, t_half 30-120 min: A=0.00925: 53.42, A=0.02: 4.71e+05, A=0.03: 2.099e+06, A=0.05: 6.887e+06, A=0.1: 1.862e+07, A=0.2: 2.318e+07, A=0.5: 2.251e+07, A=1: 2.144e+07
+== all light curves toward M13: 371982 light curves, 6.3797e+06 star-hours, verified flare candidates 2
+   raw rate 3.13e-07 per star-hour (68 % Poisson 1.11e-07 to 7.27e-07; 95 % 3.8e-08 to 1.13e-06); one-sided 95 % upper limit 9.87e-07
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 1345, A=0.03: 3.292e+04, A=0.05: 5.963e+05, A=0.1: 2.335e+06, A=0.2: 3.988e+06, A=0.5: 5.199e+06, A=1: 5.502e+06
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 3473, A=0.03: 1.192e+05, A=0.05: 1.298e+06, A=0.1: 3.093e+06, A=0.2: 4.438e+06, A=0.5: 5.287e+06, A=1: 5.431e+06
+   effective star-hours, t_half 30-120 min: A=0.00925: 680.6, A=0.02: 2553, A=0.03: 1.582e+04, A=0.05: 6.862e+05, A=0.1: 1.953e+06, A=0.2: 2.878e+06, A=0.5: 3.434e+06, A=1: 3.482e+06
+== all light curves of the program 1092 field: 77824 light curves, 1.2226e+06 star-hours, verified flare candidates 2
+   raw rate 1.64e-06 per star-hour (68 % Poisson 5.79e-07 to 3.79e-06; 95 % 1.98e-07 to 5.91e-06); one-sided 95 % upper limit 5.15e-06
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 0.07983, A=0.03: 20.5, A=0.05: 876.7, A=0.1: 3.145e+04, A=0.2: 1.042e+05, A=0.5: 1.968e+05, A=1: 2.723e+05
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 165, A=0.03: 2285, A=0.05: 2.824e+04, A=0.1: 1.284e+05, A=0.2: 2.13e+05, A=0.5: 3.344e+05, A=1: 4.006e+05
+   effective star-hours, t_half 30-120 min: A=0.00925: 0, A=0.02: 106.2, A=0.03: 1405, A=0.05: 1.55e+04, A=0.1: 5.043e+04, A=0.2: 7.464e+04, A=0.5: 1.168e+05, A=1: 1.355e+05
+
+### the same for the run frozen before unblinding (v1)
+published rate used: 0.02 per hour for Delta J >= 0.01 mag (fractional peak 0.0093) on M4-M6 dwarfs (Davenport et al. 2012, arXiv:1202.1902)
+candidates counted: real-mode survivors that pass the pixel tests P1-P5 (status 'flare candidate')
+
+== foreground dwarfs toward the LMC (colour- or Gaia-selected): 1907 light curves, 32509 star-hours, verified flare candidates 0
+   raw rate 0 per star-hour (68 % Poisson 0 to 5.66e-05; 95 % 0 to 0.000113); one-sided 95 % upper limit 9.22e-05
+   effective star-hours, t_half 2-8 min: A=0.00925: 0.4764, A=0.02: 774, A=0.03: 3784, A=0.05: 1.266e+04, A=0.1: 2.366e+04, A=0.2: 2.734e+04, A=0.5: 2.288e+04, A=1: 2.197e+04
+   effective star-hours, t_half 8-30 min: A=0.00925: 16.18, A=0.02: 2996, A=0.03: 1.088e+04, A=0.05: 2.045e+04, A=0.1: 2.632e+04, A=0.2: 2.452e+04, A=0.5: 8257, A=1: 5287
+   effective star-hours, t_half 30-120 min: A=0.00925: 0.3284, A=0.02: 1542, A=0.03: 7396, A=0.05: 1.508e+04, A=0.1: 1.978e+04, A=0.2: 1.931e+04, A=0.5: 1.378e+04, A=1: 1.276e+04
+   expected number at the published rate if every star were an M4-M6 dwarf: between 0.00953 (= 0.02 x 0.4764 effective star-hours for flares exactly at Delta J = 0.01 mag, t_half 2-8 min) and 650.2 (= 0.02 x 32509 star-hours, if every such flare were detectable)
+== field dwarfs toward M13 (colour- or Gaia-selected): 10916 light curves, 1.904e+05 star-hours, verified flare candidates 0
+   raw rate 0 per star-hour (68 % Poisson 0 to 9.67e-06; 95 % 0 to 1.94e-05); one-sided 95 % upper limit 1.57e-05
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 10.65, A=0.03: 756.1, A=0.05: 1.368e+04, A=0.1: 5.747e+04, A=0.2: 9.83e+04, A=0.5: 1.241e+05, A=1: 1.333e+05
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 45.99, A=0.03: 3466, A=0.05: 3.26e+04, A=0.1: 7.769e+04, A=0.2: 1.086e+05, A=0.5: 1.107e+05, A=1: 8.935e+04
+   effective star-hours, t_half 30-120 min: A=0.00925: 29.04, A=0.02: 97.38, A=0.03: 497.4, A=0.05: 1.794e+04, A=0.1: 5.102e+04, A=0.2: 7.211e+04, A=0.5: 9.064e+04, A=1: 9.547e+04
+   expected number at the published rate if every star were an M4-M6 dwarf: between 0 (= 0.02 x 0 effective star-hours for flares exactly at Delta J = 0.01 mag, t_half 2-8 min) and 3808 (= 0.02 x 1.904e+05 star-hours, if every such flare were detectable)
+== M13 main-sequence members: 297770 light curves, 5.109e+06 star-hours, verified flare candidates 1
+   raw rate 1.96e-07 per star-hour (68 % Poisson 3.38e-08 to 6.46e-07; 95 % 4.96e-09 to 1.09e-06); one-sided 95 % upper limit 9.29e-07
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 1151, A=0.03: 2.924e+04, A=0.05: 5.298e+05, A=0.1: 2.017e+06, A=0.2: 3.352e+06, A=0.5: 3.715e+06, A=1: 3.388e+06
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 2887, A=0.03: 1.053e+05, A=0.05: 1.15e+06, A=0.1: 2.638e+06, A=0.2: 3.639e+06, A=0.5: 2.974e+06, A=1: 1.868e+06
+   effective star-hours, t_half 30-120 min: A=0.00925: 611.3, A=0.02: 2179, A=0.03: 1.38e+04, A=0.05: 6.118e+05, A=0.1: 1.673e+06, A=0.2: 2.396e+06, A=0.5: 2.631e+06, A=1: 2.508e+06
+== LMC field, unclassified (mostly LMC members): 2890531 light curves, 4.0907e+07 star-hours, verified flare candidates 3
+   raw rate 7.33e-08 per star-hour (68 % Poisson 3.34e-08 to 1.45e-07; 95 % 1.51e-08 to 2.14e-07); one-sided 95 % upper limit 1.9e-07
+   effective star-hours, t_half 2-8 min: A=0.00925: 77.01, A=0.02: 2.354e+05, A=0.03: 1.153e+06, A=0.05: 4.98e+06, A=0.1: 1.803e+07, A=0.2: 3.09e+07, A=0.5: 3.234e+07, A=1: 2.816e+07
+   effective star-hours, t_half 8-30 min: A=0.00925: 3692, A=0.02: 9.187e+05, A=0.03: 3.439e+06, A=0.05: 1.089e+07, A=0.1: 2.761e+07, A=0.2: 3.213e+07, A=0.5: 2.305e+07, A=1: 9.124e+06
+   effective star-hours, t_half 30-120 min: A=0.00925: 53.1, A=0.02: 4.694e+05, A=0.03: 2.091e+06, A=0.05: 6.875e+06, A=0.1: 1.858e+07, A=0.2: 2.28e+07, A=0.5: 1.935e+07, A=1: 1.448e+07
+== program 1092 field stars: 55149 light curves, 8.6641e+05 star-hours, verified flare candidates 2
+   raw rate 2.31e-06 per star-hour (68 % Poisson 8.17e-07 to 5.35e-06; 95 % 2.8e-07 to 8.34e-06); one-sided 95 % upper limit 7.27e-06
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 0.03193, A=0.03: 15.44, A=0.05: 734.7, A=0.1: 2.823e+04, A=0.2: 9.003e+04, A=0.5: 1.507e+05, A=1: 1.932e+05
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 138.1, A=0.03: 1881, A=0.05: 2.491e+04, A=0.1: 1.116e+05, A=0.2: 1.697e+05, A=0.5: 2.279e+05, A=1: 2.681e+05
+   effective star-hours, t_half 30-120 min: A=0.00925: 0, A=0.02: 89.03, A=0.03: 1161, A=0.05: 1.377e+04, A=0.1: 4.33e+04, A=0.2: 5.767e+04, A=0.5: 8.053e+04, A=1: 9.433e+04
+== all light curves toward the LMC: 2892438 light curves, 4.0939e+07 star-hours, verified flare candidates 3
+   raw rate 7.33e-08 per star-hour (68 % Poisson 3.34e-08 to 1.45e-07; 95 % 1.51e-08 to 2.14e-07); one-sided 95 % upper limit 1.89e-07
+   effective star-hours, t_half 2-8 min: A=0.00925: 77.49, A=0.02: 2.361e+05, A=0.03: 1.156e+06, A=0.05: 4.993e+06, A=0.1: 1.805e+07, A=0.2: 3.092e+07, A=0.5: 3.237e+07, A=1: 2.818e+07
+   effective star-hours, t_half 8-30 min: A=0.00925: 3709, A=0.02: 9.217e+05, A=0.03: 3.45e+06, A=0.05: 1.091e+07, A=0.1: 2.764e+07, A=0.2: 3.216e+07, A=0.5: 2.306e+07, A=1: 9.13e+06
+   effective star-hours, t_half 30-120 min: A=0.00925: 53.42, A=0.02: 4.71e+05, A=0.03: 2.099e+06, A=0.05: 6.89e+06, A=0.1: 1.86e+07, A=0.2: 2.282e+07, A=0.5: 1.936e+07, A=1: 1.45e+07
+== all light curves toward M13: 371982 light curves, 6.3797e+06 star-hours, verified flare candidates 2
+   raw rate 3.13e-07 per star-hour (68 % Poisson 1.11e-07 to 7.27e-07; 95 % 3.8e-08 to 1.13e-06); one-sided 95 % upper limit 9.87e-07
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 1345, A=0.03: 3.292e+04, A=0.05: 5.963e+05, A=0.1: 2.335e+06, A=0.2: 3.988e+06, A=0.5: 4.614e+06, A=1: 4.284e+06
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 3469, A=0.03: 1.182e+05, A=0.05: 1.297e+06, A=0.1: 3.092e+06, A=0.2: 4.38e+06, A=0.5: 3.823e+06, A=1: 2.497e+06
+   effective star-hours, t_half 30-120 min: A=0.00925: 680.6, A=0.02: 2553, A=0.03: 1.582e+04, A=0.05: 6.862e+05, A=0.1: 1.953e+06, A=0.2: 2.872e+06, A=0.5: 3.269e+06, A=1: 3.152e+06
+== all light curves of the program 1092 field: 77824 light curves, 1.2226e+06 star-hours, verified flare candidates 2
+   raw rate 1.64e-06 per star-hour (68 % Poisson 5.79e-07 to 3.79e-06; 95 % 1.98e-07 to 5.91e-06); one-sided 95 % upper limit 5.15e-06
+   effective star-hours, t_half 2-8 min: A=0.00925: 0, A=0.02: 0.07983, A=0.03: 20.5, A=0.05: 876.7, A=0.1: 3.145e+04, A=0.2: 1.042e+05, A=0.5: 1.966e+05, A=1: 2.719e+05
+   effective star-hours, t_half 8-30 min: A=0.00925: 0, A=0.02: 165, A=0.03: 2285, A=0.05: 2.824e+04, A=0.1: 1.284e+05, A=0.2: 2.13e+05, A=0.5: 3.253e+05, A=1: 3.845e+05
+   effective star-hours, t_half 30-120 min: A=0.00925: 0, A=0.02: 106.2, A=0.03: 1405, A=0.05: 1.55e+04, A=0.1: 5.043e+04, A=0.2: 7.464e+04, A=0.5: 1.153e+05, A=1: 1.328e+05
+
+### star-hours by population and candidate physics, final run
+light curves searched (quality stars) and star-hours by population:
+   ds  date            pop  light_curves  span_h   star_hours  mag_med  sigma_med
+  lmc     0      fg_colour           549  6.9153 3.796474e+03  20.4392     0.0088
+  lmc     0        fg_gaia             9  6.9153 6.223730e+01  18.7916     0.0073
+  lmc     0 lmc_or_unknown       1430068  6.9153 9.889283e+06  21.6779     0.0117
+  lmc     1      fg_colour          1321 21.2381 2.805558e+04  20.4880     0.0057
+  lmc     1        fg_gaia            28 21.2381 5.946680e+02  18.8215     0.0039
+  lmc     1 lmc_or_unknown       1460463 21.2381 3.101752e+07  21.7768     0.0113
+  m13     0   field_colour          7703 17.5565 1.352379e+05  23.2585     0.0205
+  m13     0     field_gaia          1757 17.5565 3.084681e+04  18.8458     0.0101
+  m13     0    m13_evolved          4151 17.5565 7.287713e+04  18.4089     0.0119
+  m13     0         m13_ms        159494 17.5565 2.800160e+06  23.0953     0.0184
+  m13     0   m13_nocolour          8270 17.5565 1.451925e+05  23.3894     0.0280
+  m13     0          other         14858 17.5565 2.608548e+05  23.5467     0.0264
+  m13     1   field_colour          1385 16.6974 2.312584e+04  24.8390     0.0886
+  m13     1     field_gaia            71 16.6974 1.185513e+03  19.8978     0.0105
+  m13     1    m13_evolved          3848 16.6974 6.425144e+04  18.3064     0.0376
+  m13     1         m13_ms        138276 16.6974 2.308844e+06  23.0265     0.0230
+  m13     1   m13_nocolour          8602 16.6974 1.436307e+05  23.0731     0.0266
+  m13     1          other         23567 16.6974 3.935067e+05  23.2914     0.0304
+s1092     0       extended         22675 15.7103 3.562318e+05  23.6559     0.0354
+s1092     0          field         55149 15.7103 8.664091e+05  22.7051     0.0174
+total 3342244 light curves, 4.8542e+07 star-hours
+
+candidates in flare_catalogue.csv: 34
+               name  mag_AB            pop                               cls                         status  peak_frac_obs  t_half_min  ED_fit_s  ED_sum_s  d_pc_parallax  E_band_erg_parallax
+ lmc_wfi06_d0_34678 21.2702 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0641      1.0293   20.1833   21.2376            NaN                  NaN
+ lmc_wfi07_d0_14578 20.7465 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.1308      2.2368   33.7154   32.6371            NaN                  NaN
+ lmc_wfi07_d0_77867 22.2041 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.3186      2.2368  115.2298  123.2340            NaN                  NaN
+  lmc_wfi08_d0_6824 19.4865 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0761      0.6135   21.7735   13.5803            NaN                  NaN
+ lmc_wfi10_d0_60750 21.5693 lmc_or_unknown Roman periodic-variable catalogue    not verified at pixel level         0.1359     38.5135  348.8069 1067.5135            NaN                  NaN
+  lmc_wfi13_d0_9156 19.1551 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0435      2.2368   16.1474   15.0964            NaN                  NaN
+ lmc_wfi15_d0_17442 20.4068 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0658     13.6825   69.7102   55.1489            NaN                  NaN
+ lmc_wfi16_d0_13603 20.1513 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.1156      1.7269   27.3214   43.0389            NaN                  NaN
+  lmc_wfi18_d0_3798 18.9745 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0667      0.7947   18.5918   -5.4962            NaN                  NaN
+ lmc_wfi01_d1_23745 20.8809 lmc_or_unknown                flare-shaped event flare candidate (passes P1-P5)         0.1275     85.9941 1067.5866 1152.8799            NaN                  NaN
+ lmc_wfi04_d1_21040 20.9008 lmc_or_unknown                flare-shaped event flare candidate (passes P1-P5)         0.1160     85.9941 1141.0641  944.9906            NaN                  NaN
+  lmc_wfi12_d1_9278 19.2982 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0316      2.2983   12.8430   11.6412            NaN                  NaN
+ lmc_wfi12_d1_38618 21.4604 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0484     23.5862  135.3396  125.1112            NaN                  NaN
+ lmc_wfi13_d1_22246 20.7373 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0705     51.2559  305.0273  690.9336            NaN                  NaN
+  lmc_wfi18_d1_3374 19.1667 lmc_or_unknown                flare-shaped event    not verified at pixel level         0.0255      2.2983    8.1393    6.7251            NaN                  NaN
+ lmc_wfi18_d1_29637 21.3776 lmc_or_unknown                flare-shaped event flare candidate (passes P1-P5)         0.1036     85.9941  837.6331  735.8132            NaN                  NaN
+ m13_wfi01_d0_19072 25.5255          other                flare-shaped event    not verified at pixel level         0.8104      1.6148  203.6252  178.0067            NaN                  NaN
+ m13_wfi02_d0_29403 20.4571         m13_ms                flare-shaped event    not verified at pixel level         0.0610      1.6148   13.9673    9.7479            NaN                  NaN
+ m13_wfi02_d0_34681 20.9926         m13_ms                flare-shaped event    not verified at pixel level         0.0514      0.5737   10.4058    9.5160            NaN                  NaN
+ m13_wfi02_d0_41816 20.6034         m13_ms                flare-shaped event    not verified at pixel level         0.0804      2.0916   22.8395   29.1542            NaN                  NaN
+ m13_wfi02_d0_51547 23.2264   m13_nocolour                flare-shaped event    not verified at pixel level         0.1559      0.5737   30.5460   27.8186            NaN                  NaN
+ m13_wfi02_d0_62442 21.0458         m13_ms                flare-shaped event    not verified at pixel level         0.0706      0.3419   13.2757   13.4603            NaN                  NaN
+ m13_wfi02_d0_81071 20.2498         m13_ms                flare-shaped event    not verified at pixel level         0.0832      1.2467   17.7637   17.7345            NaN                  NaN
+m13_wfi02_d0_102859 23.6637         m13_ms                flare-shaped event    not verified at pixel level         0.1905      1.6148   52.6439   39.0141            NaN                  NaN
+   m13_wfi05_d0_978 19.7897         m13_ms                flare-shaped event    not verified at pixel level         0.0555      0.7431   11.4052   10.4812            NaN                  NaN
+  m13_wfi05_d0_1911 20.7634         m13_ms                flare-shaped event    not verified at pixel level         0.0446      4.5453   21.5797   16.7296            NaN                  NaN
+  m13_wfi05_d0_1929 20.1395         m13_ms                flare-shaped event    not verified at pixel level         0.0690      0.9625   12.1883   12.7660            NaN                  NaN
+  m13_wfi11_d0_3973 20.9299         m13_ms                flare-shaped event flare candidate (passes P1-P5)         0.0523      2.0916   15.8802   20.9065            NaN                  NaN
+  m13_wfi12_d0_3697 23.2365         m13_ms                flare-shaped event    not verified at pixel level         0.1029      7.6258   87.7413   85.5490            NaN                  NaN
+  m13_wfi10_d1_2343 22.3601         m13_ms                flare-shaped event    not verified at pixel level         0.1749      0.9625   85.3831   36.5547            NaN                  NaN
+ m13_wfi14_d1_18266 20.3190         m13_ms                flare-shaped event    not verified at pixel level         0.0673      0.4429   10.5491   13.0489            NaN                  NaN
+  m13_wfi18_d1_5755 22.8617          other                flare-shaped event flare candidate (passes P1-P5)         0.3721     12.7941  574.0186  526.4144            NaN                  NaN
+s1092_wfi01_d0_1847 22.0239          field                flare-shaped event flare candidate (passes P1-P5)         0.1075      8.2174  118.6045  107.3755            NaN                  NaN
+s1092_wfi11_d0_1111 20.7513          field                     periodic (V2) flare candidate (passes P1-P5)         0.2904      8.2174  334.1865  304.1299            NaN                  NaN
+
+blackbody fraction of bolometric flux inside the band (numerical): 6000 K: F146 0.2478, F184 0.02892; 10000 K: F146 0.0883, F184 0.00850; 20000 K: F146 0.0156, F184 0.00132
+

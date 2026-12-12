@@ -1,0 +1,432 @@
+Cut-flow tables of the Roman flare search: events passing each cut, real against the four controls.
+
+### cutflow of the run frozen before unblinding (v1)
+cuts: {"S_trig": 7.5, "dchi2_min": 60.0, "a_min": 5.0, "n_run_min": 3, "dchi2_rev_min": 9.0, "dchi2_sym_min": 4.0, "n_pre_min": 8, "n_post_min": 8, "th_max_cad": 64.0, "max_gap": 2.5, "sig_ratio_max": 2.0, "iso_frac_max": 0.01, "ap_snr_min": 3.0, "ap_ratio_min": 0.35, "ap_ratio_max": 1.5, "n_cluster_max": 3, "cluster_tol": 2.0, "dchi2_drop1_min": 25.0, "dchi2_rev_frac": 0.1, "dchi2_sym_frac": 0.05, "opp_frac": 0.5}
+
+light curves and star-hours searched (F0 quality stars):
+   ds  date  sets   nstar   nqual    span_h   star_hours
+  lmc     0    18 1851040 1430626  6.915253 9.893141e+06
+  lmc     1    18 1861129 1461812 21.238142 3.104617e+07
+  m13     0    18  305780  196233 17.556525 3.445170e+06
+  m13     1    18  255009  175749 16.697359 2.934544e+06
+s1092     0    18  148207   77824 15.710332 1.222641e+06
+total: 3342244 light curves, 4.854e+07 star-hours
+mode real: events failing only one cut: F0: 0, F1: 10, F2: 38, F3: 49, F4: 68, F5: 377, F6: 109, F7: 115, F8: 0
+mode inv: events failing only one cut: F0: 0, F1: 3, F2: 76, F3: 32, F4: 963, F5: 165, F6: 182, F7: 27, F8: 0
+mode rev: events failing only one cut: F0: 0, F1: 12, F2: 20, F3: 46, F4: 78, F5: 414, F6: 95, F7: 117, F8: 0
+mode invrev: events failing only one cut: F0: 0, F1: 10, F2: 78, F3: 38, F4: 967, F5: 158, F6: 141, F7: 26, F8: 0
+mode scr: events failing only one cut: F0: 0, F1: 6, F2: 3, F3: 35, F4: 31, F5: 6, F6: 208, F7: 37, F8: 0
+
+survivors under the frozen rules (amendment 3) / the amended rules (amendment 4, made after unblinding):
+mode           real      inv    rev   invrev    scr
+ds    date                                         
+lmc   0       9 / 9  22 / 22  9 / 9  25 / 25  2 / 2
+      1       6 / 7    6 / 6  4 / 4    3 / 5  4 / 4
+m13   0     13 / 13    2 / 2  8 / 8    2 / 2  4 / 4
+      1       3 / 3    0 / 0  3 / 3    0 / 0  2 / 2
+s1092 0       2 / 2    0 / 0  0 / 0    0 / 0  0 / 0
+        frozen_amendment3  amended_amendment4
+mode                                         
+real                   33                  34
+inv                    30                  30
+rev                    24                  24
+invrev                 30                  32
+scr                    12                  12
+
+===== lmc date 0: events passing each cut cumulatively (real against controls)
+mode                                             real    inv    rev  invrev    scr
+cut                                                                               
+F0 star quality (pre-trigger S>=6.5)            40753  29497  41606   28647  26612
+F1 trigger                                      25488  16696  25926   16384  15656
+F2 fit dchi2, amplitude                         18822   8321  19286    8402  14911
+F3 resolved (>=3 consecutive, not one point)     3573   4738   3776    4764   1567
+F4 flare-shaped (beats reversed and symmetric)    725    982    709     969    321
+F5 contained, baseline both sides                 498    454    432     408    266
+F6 quiet star                                      80     45     79      46     16
+F7 second aperture                                  9     22      9      25      2
+F8 simultaneity veto                                9     22      9      25      2
+
+===== lmc date 1: events passing each cut cumulatively (real against controls)
+mode                                             real    inv    rev  invrev    scr
+cut                                                                               
+F0 star quality (pre-trigger S>=6.5)            31339  26287  31014   26784  19023
+F1 trigger                                      21317  18286  20980   18635  12148
+F2 fit dchi2, amplitude                          6991   6023   7116    6030  10377
+F3 resolved (>=3 consecutive, not one point)     2759   4426   2815    4452   1964
+F4 flare-shaped (beats reversed and symmetric)   1206    229   1260     225    447
+F5 contained, baseline both sides                 240     57    220      58    390
+F6 quiet star                                      24      7     25       6     12
+F7 second aperture                                  7      6      4       5      4
+F8 simultaneity veto                                7      6      4       5      4
+
+===== m13 date 0: events passing each cut cumulatively (real against controls)
+mode                                             real   inv    rev  invrev    scr
+cut                                                                              
+F0 star quality (pre-trigger S>=6.5)            10771  5007  10743    4912  10250
+F1 trigger                                       5726  3046   5687    3007   5421
+F2 fit dchi2, amplitude                          5127  2590   5086    2573   4813
+F3 resolved (>=3 consecutive, not one point)     1413   737   1401     774   1236
+F4 flare-shaped (beats reversed and symmetric)    386   144    377     202    311
+F5 contained, baseline both sides                 337   131    328     169    286
+F6 quiet star                                      29     3     23       4      6
+F7 second aperture                                 13     2      8       2      4
+F8 simultaneity veto                               13     2      8       2      4
+
+===== m13 date 1: events passing each cut cumulatively (real against controls)
+mode                                             real   inv    rev  invrev    scr
+cut                                                                              
+F0 star quality (pre-trigger S>=6.5)            23619  8155  23294    8032  22587
+F1 trigger                                      16034  4345  16058    4377  15449
+F2 fit dchi2, amplitude                         14242  2375  14353    2115  14054
+F3 resolved (>=3 consecutive, not one point)     3965  1184   4089     998   3642
+F4 flare-shaped (beats reversed and symmetric)    990   368   1140     258    957
+F5 contained, baseline both sides                 882   225   1044     165    883
+F6 quiet star                                      14     2     14       2     15
+F7 second aperture                                  3     0      3       0      2
+F8 simultaneity veto                                3     0      3       0      2
+
+===== s1092 date 0: events passing each cut cumulatively (real against controls)
+mode                                            real  inv  rev  invrev  scr
+cut                                                                        
+F0 star quality (pre-trigger S>=6.5)             192  270  185     259  112
+F1 trigger                                       133  186  126     178   63
+F2 fit dchi2, amplitude                           84  129   87     130   45
+F3 resolved (>=3 consecutive, not one point)      65   80   66      83   20
+F4 flare-shaped (beats reversed and symmetric)    10   10    7       4    4
+F5 contained, baseline both sides                  4    1    1       2    0
+F6 quiet star                                      2    0    0       0    0
+F7 second aperture                                 2    0    0       0    0
+F8 simultaneity veto                               2    0    0       0    0
+
+===== all sets
+mode                                              real    inv     rev  invrev    scr
+cut                                                                                 
+F0 star quality (pre-trigger S>=6.5)            106674  69216  106842   68634  78584
+F1 trigger                                       68698  42559   68777   42581  48737
+F2 fit dchi2, amplitude                          45266  19438   45928   19250  44200
+F3 resolved (>=3 consecutive, not one point)     11775  11165   12147   11071   8429
+F4 flare-shaped (beats reversed and symmetric)    3317   1733    3493    1658   2040
+F5 contained, baseline both sides                 1961    868    2025     802   1825
+F6 quiet star                                      149     57     141      58     49
+F7 second aperture                                  34     30      24      32     12
+F8 simultaneity veto                                34     30      24      32     12
+
+### cutflow of the final run (v2: fit also seeded at the brightest point)
+cuts: {"S_trig": 7.5, "dchi2_min": 60.0, "a_min": 5.0, "n_run_min": 3, "dchi2_rev_min": 9.0, "dchi2_sym_min": 4.0, "n_pre_min": 8, "n_post_min": 8, "th_max_cad": 64.0, "max_gap": 2.5, "sig_ratio_max": 2.0, "iso_frac_max": 0.01, "ap_snr_min": 3.0, "ap_ratio_min": 0.35, "ap_ratio_max": 1.5, "n_cluster_max": 3, "cluster_tol": 2.0, "dchi2_drop1_min": 25.0, "dchi2_rev_frac": 0.1, "dchi2_sym_frac": 0.05, "opp_frac": 0.5}
+
+light curves and star-hours searched (F0 quality stars):
+   ds  date  sets   nstar   nqual    span_h   star_hours
+  lmc     0    18 1851040 1430626  6.915253 9.893141e+06
+  lmc     1    18 1861129 1461812 21.238142 3.104617e+07
+  m13     0    18  305780  196233 17.556525 3.445170e+06
+  m13     1    18  255009  175749 16.697359 2.934544e+06
+s1092     0    18  148207   77824 15.710332 1.222641e+06
+total: 3342244 light curves, 4.854e+07 star-hours
+mode real: events failing only one cut: F0: 0, F1: 10, F2: 36, F3: 50, F4: 75, F5: 369, F6: 113, F7: 112, F8: 0
+mode inv: events failing only one cut: F0: 0, F1: 4, F2: 49, F3: 31, F4: 954, F5: 63, F6: 178, F7: 26, F8: 0
+mode rev: events failing only one cut: F0: 0, F1: 11, F2: 17, F3: 44, F4: 78, F5: 408, F6: 96, F7: 114, F8: 0
+mode invrev: events failing only one cut: F0: 0, F1: 12, F2: 49, F3: 36, F4: 952, F5: 62, F6: 141, F7: 28, F8: 0
+mode scr: events failing only one cut: F0: 0, F1: 6, F2: 3, F3: 35, F4: 31, F5: 5, F6: 210, F7: 37, F8: 0
+
+survivors under the frozen rules (amendment 3) / the amended rules (amendment 4, made after unblinding):
+mode           real      inv    rev   invrev    scr
+ds    date                                         
+lmc   0       9 / 9  23 / 23  9 / 9  25 / 25  2 / 2
+      1       6 / 7    2 / 2  4 / 4    1 / 1  4 / 4
+m13   0     13 / 13    2 / 2  8 / 8    2 / 2  4 / 4
+      1       3 / 3    0 / 0  3 / 3    0 / 0  2 / 2
+s1092 0       2 / 2    0 / 0  0 / 0    0 / 0  0 / 0
+        frozen_amendment3  amended_amendment4
+mode                                         
+real                   33                  34
+inv                    27                  27
+rev                    24                  24
+invrev                 28                  28
+scr                    12                  12
+
+===== lmc date 0: events passing each cut cumulatively (real against controls)
+mode                                             real    inv    rev  invrev    scr
+cut                                                                               
+F0 star quality (pre-trigger S>=6.5)            40753  29497  41606   28647  26612
+F1 trigger                                      25488  16696  25926   16384  15656
+F2 fit dchi2, amplitude                         19154   8715  19659    8763  14966
+F3 resolved (>=3 consecutive, not one point)     3416   4942   3633    4968   1542
+F4 flare-shaped (beats reversed and symmetric)    710    994    706     949    315
+F5 contained, baseline both sides                 497    488    431     433    259
+F6 quiet star                                      77     45     76      48     16
+F7 second aperture                                  9     23      9      25      2
+F8 simultaneity veto                                9     23      9      25      2
+
+===== lmc date 1: events passing each cut cumulatively (real against controls)
+mode                                             real    inv    rev  invrev    scr
+cut                                                                               
+F0 star quality (pre-trigger S>=6.5)            31339  26287  31014   26784  19023
+F1 trigger                                      21317  18286  20980   18635  12148
+F2 fit dchi2, amplitude                          7306   6133   7398    6136  10469
+F3 resolved (>=3 consecutive, not one point)     3010   4491   3026    4523   2022
+F4 flare-shaped (beats reversed and symmetric)   1176    111   1228     134    454
+F5 contained, baseline both sides                 231     53    212      55    391
+F6 quiet star                                      24      3     25       2     12
+F7 second aperture                                  7      2      4       1      4
+F8 simultaneity veto                                7      2      4       1      4
+
+===== m13 date 0: events passing each cut cumulatively (real against controls)
+mode                                             real   inv    rev  invrev    scr
+cut                                                                              
+F0 star quality (pre-trigger S>=6.5)            10771  5007  10743    4912  10250
+F1 trigger                                       5726  3046   5687    3007   5421
+F2 fit dchi2, amplitude                          5170  2625   5133    2612   4864
+F3 resolved (>=3 consecutive, not one point)     1416   741   1382     757   1237
+F4 flare-shaped (beats reversed and symmetric)    372   144    372     192    308
+F5 contained, baseline both sides                 324   130    327     159    282
+F6 quiet star                                      29     3     23       4      6
+F7 second aperture                                 13     2      8       2      4
+F8 simultaneity veto                               13     2      8       2      4
+
+===== m13 date 1: events passing each cut cumulatively (real against controls)
+mode                                             real   inv    rev  invrev    scr
+cut                                                                              
+F0 star quality (pre-trigger S>=6.5)            23619  8155  23294    8032  22587
+F1 trigger                                      16034  4345  16058    4377  15449
+F2 fit dchi2, amplitude                         14392  2456  14475    2196  14145
+F3 resolved (>=3 consecutive, not one point)     3968  1229   4065    1046   3612
+F4 flare-shaped (beats reversed and symmetric)    959   361   1105     243    926
+F5 contained, baseline both sides                 853   215   1012     159    853
+F6 quiet star                                      14     2     14       2     15
+F7 second aperture                                  3     0      3       0      2
+F8 simultaneity veto                                3     0      3       0      2
+
+===== s1092 date 0: events passing each cut cumulatively (real against controls)
+mode                                            real  inv  rev  invrev  scr
+cut                                                                        
+F0 star quality (pre-trigger S>=6.5)             192  270  185     259  112
+F1 trigger                                       133  186  126     178   63
+F2 fit dchi2, amplitude                           85  131   87     129   45
+F3 resolved (>=3 consecutive, not one point)      65   81   65      80   20
+F4 flare-shaped (beats reversed and symmetric)    10   11    8       5    4
+F5 contained, baseline both sides                  3    1    1       2    0
+F6 quiet star                                      2    0    0       0    0
+F7 second aperture                                 2    0    0       0    0
+F8 simultaneity veto                               2    0    0       0    0
+
+===== all sets
+mode                                              real    inv     rev  invrev    scr
+cut                                                                                 
+F0 star quality (pre-trigger S>=6.5)            106674  69216  106842   68634  78584
+F1 trigger                                       68698  42559   68777   42581  48737
+F2 fit dchi2, amplitude                          46107  20060   46752   19836  44489
+F3 resolved (>=3 consecutive, not one point)     11875  11484   12171   11374   8433
+F4 flare-shaped (beats reversed and symmetric)    3227   1621    3419    1523   2007
+F5 contained, baseline both sides                 1908    887    1983     808   1785
+F6 quiet star                                      146     53     138      56     49
+F7 second aperture                                  34     27      24      28     12
+F8 simultaneity veto                                34     27      24      28     12
+
+### comparison of the runs and rules; catalogue; control survivors
+survivors of all cuts F0-F8, all data sets (run / rule against mode):
+mode                       real  inv  rev  invrev  scr
+run rule                                              
+v1  amended (amendment 4)    34   30   24      32   12
+    frozen (amendment 3)     33   30   24      30   12
+v2  amended (amendment 4)    34   27   24      28   12
+    frozen (amendment 3)     33   27   24      28   12
+
+by data set and date:
+mode                                  real  inv  rev  invrev  scr
+run rule                  ds    date                             
+v1  amended (amendment 4) lmc   0        9   22    9      25    2
+                                1        7    6    4       5    4
+                          m13   0       13    2    8       2    4
+                                1        3    0    3       0    2
+                          s1092 0        2    0    0       0    0
+    frozen (amendment 3)  lmc   0        9   22    9      25    2
+                                1        6    6    4       3    4
+                          m13   0       13    2    8       2    4
+                                1        3    0    3       0    2
+                          s1092 0        2    0    0       0    0
+v2  amended (amendment 4) lmc   0        9   23    9      25    2
+                                1        7    2    4       1    4
+                          m13   0       13    2    8       2    4
+                                1        3    0    3       0    2
+                          s1092 0        2    0    0       0    0
+    frozen (amendment 3)  lmc   0        9   23    9      25    2
+                                1        6    2    4       1    4
+                          m13   0       13    2    8       2    4
+                                1        3    0    3       0    2
+                          s1092 0        2    0    0       0    0
+
+catalogue: 34 real-mode survivors in the union; status: {'not verified at pixel level': 27, 'flare candidate (passes P1-P5)': 7}
+               name tier band  mag_AB            pop    dchi2  peak_frac_obs  t_half_min  ED_sum_s  rise_cad  pass_v1_frozen  pass_v1_amended  pass_v2_frozen  pass_v2_amended                         status
+ lmc_wfi04_d1_21040    A F146  20.901 lmc_or_unknown 1892.007          0.116      85.994   944.991       5.0            True             True            True             True flare candidate (passes P1-P5)
+  m13_wfi18_d1_5755    A F146  22.862          other 1591.720          0.372      12.794   526.414       2.0            True             True            True             True flare candidate (passes P1-P5)
+ lmc_wfi01_d1_23745    A F146  20.881 lmc_or_unknown 1179.338          0.127      85.994  1152.880       3.0           False             True           False             True flare candidate (passes P1-P5)
+s1092_wfi11_d0_1111    A F184  20.751          field  909.228          0.290       8.217   304.130       1.0            True             True            True             True flare candidate (passes P1-P5)
+ lmc_wfi07_d0_77867    C F146  22.204 lmc_or_unknown  879.841          0.319       2.237   123.234       2.0            True             True            True             True    not verified at pixel level
+ lmc_wfi18_d1_29637    A F146  21.378 lmc_or_unknown  658.680          0.104      85.994   735.813      10.0            True             True            True             True flare candidate (passes P1-P5)
+  m13_wfi10_d1_2343    C F146  22.360         m13_ms  260.048          0.175       0.962    36.555       1.0            True             True            True             True    not verified at pixel level
+ lmc_wfi07_d0_14578    C F146  20.746 lmc_or_unknown  233.497          0.131       2.237    32.637       1.0            True             True            True             True    not verified at pixel level
+  lmc_wfi08_d0_6824    C F146  19.487 lmc_or_unknown  214.954          0.076       0.614    13.580       1.0            True             True            True             True    not verified at pixel level
+ lmc_wfi16_d0_13603    C F146  20.151 lmc_or_unknown  181.631          0.116       1.727    43.039       1.0            True             True            True             True    not verified at pixel level
+ lmc_wfi12_d1_38618    C F146  21.460 lmc_or_unknown  162.823          0.048      23.586   125.111       3.0            True             True            True             True    not verified at pixel level
+s1092_wfi01_d0_1847    A F184  22.024          field  161.965          0.108       8.217   107.376       2.0            True             True            True             True flare candidate (passes P1-P5)
+  lmc_wfi18_d0_3798    C F146  18.974 lmc_or_unknown  159.507          0.067       0.795    -5.496       1.0            True             True            True             True    not verified at pixel level
+ m13_wfi02_d0_62442    C F146  21.046         m13_ms  148.893          0.071       0.342    13.460       1.0            True             True            True             True    not verified at pixel level
+ lmc_wfi13_d1_22246    C F146  20.737 lmc_or_unknown  147.421          0.071      51.256   690.934       6.0            True             True            True             True    not verified at pixel level
+ m13_wfi02_d0_41816    C F146  20.603         m13_ms  113.159          0.080       2.092    29.154       1.0            True             True            True             True    not verified at pixel level
+ m13_wfi02_d0_81071    C F146  20.250         m13_ms  112.321          0.083       1.247    17.734       2.0            True             True            True             True    not verified at pixel level
+ lmc_wfi10_d0_60750    C F146  21.569 lmc_or_unknown  106.677          0.136      38.514  1067.514       9.0            True             True            True             True    not verified at pixel level
+  lmc_wfi12_d1_9278    C F146  19.298 lmc_or_unknown   99.612          0.032       2.298    11.641       1.0            True             True            True             True    not verified at pixel level
+ m13_wfi14_d1_18266    C F146  20.319         m13_ms   97.713          0.067       0.443    13.049       1.0            True             True            True             True    not verified at pixel level
+  m13_wfi05_d0_1929    C F146  20.140         m13_ms   96.566          0.069       0.962    12.766       2.0            True             True            True             True    not verified at pixel level
+ m13_wfi01_d0_19072    C F146  25.525          other   92.752          0.810       1.615   178.007       2.0            True             True            True             True    not verified at pixel level
+m13_wfi02_d0_102859    C F146  23.664         m13_ms   92.652          0.191       1.615    39.014       1.0            True             True            True             True    not verified at pixel level
+  m13_wfi12_d0_3697    C F146  23.237         m13_ms   90.274          0.103       7.626    85.549       3.0            True             True            True             True    not verified at pixel level
+ lmc_wfi15_d0_17442    C F146  20.407 lmc_or_unknown   87.697          0.066      13.682    55.149       4.0            True             True            True             True    not verified at pixel level
+ lmc_wfi06_d0_34678    C F146  21.270 lmc_or_unknown   84.771          0.064       1.029    21.238       1.0            True             True            True             True    not verified at pixel level
+ m13_wfi02_d0_34681    C F146  20.993         m13_ms   78.224          0.051       0.574     9.516       2.0            True             True            True             True    not verified at pixel level
+ m13_wfi02_d0_51547    C F146  23.226   m13_nocolour   77.517          0.156       0.574    27.819       1.0            True             True            True             True    not verified at pixel level
+  lmc_wfi18_d1_3374    C F146  19.167 lmc_or_unknown   70.129          0.025       2.298     6.725       1.0            True             True            True             True    not verified at pixel level
+  lmc_wfi13_d0_9156    C F146  19.155 lmc_or_unknown   68.347          0.044       2.237    15.096       1.0            True             True            True             True    not verified at pixel level
+   m13_wfi05_d0_978    C F146  19.790         m13_ms   66.901          0.055       0.743    10.481       1.0            True             True            True             True    not verified at pixel level
+ m13_wfi02_d0_29403    C F146  20.457         m13_ms   63.635          0.061       1.615     9.748       1.0            True             True            True             True    not verified at pixel level
+  m13_wfi05_d0_1911    C F146  20.763         m13_ms   62.896          0.045       4.545    16.730       2.0            True             True            True             True    not verified at pixel level
+  m13_wfi11_d0_3973    A F146  20.930         m13_ms   60.878          0.052       2.092    20.907       1.0            True             True            True             True flare candidate (passes P1-P5)
+
+control survivors in the union: 100; by mode {'invrev': 33, 'inv': 31, 'rev': 24, 'scr': 12}
+pixel verdicts of control survivors (flare-shaped ones were sent to the pixel test):
+mode    status                                                                        
+inv     not sent to the pixel test (classified periodic or known variable)                 6
+        not verified at pixel level                                                       23
+        pixel test failed to run                                                           1
+        pixel test not possible                                                            1
+invrev  flare candidate (passes P1-P5)                                                     1
+        not sent to the pixel test (classified periodic or known variable)                 5
+        not verified at pixel level                                                       27
+rev     not verified at pixel level                                                       23
+        pixel test not possible                                                            1
+scr     not testable (a scrambled light curve has no time order to test in the images)    12
+
+real events with no control survivor (any run, any rule) of the same data set and date at least as strong: lmc_wfi04_d1_21040, m13_wfi18_d1_5755, lmc_wfi01_d1_23745, s1092_wfi11_d0_1111, s1092_wfi01_d0_1847
+tier-A events and the control survivors at least as strong (inv / rev / invrev / scr): lmc_wfi04_d1_21040 0/0/0/0; m13_wfi18_d1_5755 0/0/0/0; lmc_wfi01_d1_23745 0/0/0/0; s1092_wfi11_d0_1111 0/0/0/0; lmc_wfi18_d1_29637 2/0/0/0; s1092_wfi01_d0_1847 0/0/0/0; m13_wfi11_d0_3973 1/6/2/4
+
+### control-only threshold check tune_controls_20261212T0105Z.txt
+control-only threshold check, 2026-12-12T01:05Z
+provisional cuts: {'S_trig': 7.5, 'dchi2_min': 60.0, 'a_min': 3.0, 'n_run_min': 3, 'dchi2_rev_min': 9.0, 'dchi2_sym_min': 4.0, 'n_pre_min': 8, 'n_post_min': 8, 'th_max_cad': 64.0, 'max_gap': 1.5, 'sig_ratio_max': 2.0, 'iso_frac_max': 0.01, 'ap_snr_min': 3.0, 'ap_ratio_min': 0.35, 'ap_ratio_max': 1.5, 'n_cluster_max': 3, 'cluster_tol': 2.0, 'dchi2_drop1_min': 25.0}
+lmc d0 inv     evaluated   1126 | cumulative F0:1126 F1:630 F2:350 F3:245 F4:73 F5:16 F6:1 F7:0 F8:0
+lmc d0 invrev  evaluated   1196 | cumulative F0:1196 F1:661 F2:348 F3:245 F4:72 F5:15 F6:1 F7:0 F8:0
+lmc d0 scr     evaluated   1736 | cumulative F0:1736 F1:1004 F2:970 F3:119 F4:30 F5:30 F6:1 F7:0 F8:0
+lmc d1 inv     evaluated   1639 | cumulative F0:1639 F1:1109 F2:509 F3:403 F4:78 F5:15 F6:4 F7:4 F8:4
+missing the project root/work/flare/search/lmc/wfi01_d1_invrev.parquet
+missing the project root/work/flare/search/lmc/wfi01_d1_scr.parquet
+m13 d0 inv     evaluated    224 | cumulative F0:224 F1:158 F2:151 F3:29 F4:10 F5:10 F6:0 F7:0 F8:0
+m13 d0 invrev  evaluated    231 | cumulative F0:231 F1:159 F2:148 F3:27 F4:8 F5:5 F6:0 F7:0 F8:0
+m13 d0 scr     evaluated    326 | cumulative F0:326 F1:121 F2:97 F3:18 F4:4 F5:2 F6:0 F7:0 F8:0
+m13 d1 inv     evaluated    178 | cumulative F0:178 F1:142 F2:116 F3:67 F4:33 F5:19 F6:1 F7:0 F8:0
+m13 d1 invrev  evaluated    173 | cumulative F0:173 F1:139 F2:101 F3:64 F4:17 F5:8 F6:0 F7:0 F8:0
+m13 d1 scr     evaluated    105 | cumulative F0:105 F1:79 F2:72 F3:30 F4:8 F5:8 F6:0 F7:0 F8:0
+
+control survivors (all cuts) on wfi01 versus (S_trig, dchi2_min); columns: lmc d0, lmc d1, m13 d0, m13 d1, each inv/invrev/scr
+S_trig  6.5 dchi2  40: 1/0/1   6/-/-   0/0/2   0/0/0
+S_trig  6.5 dchi2  60: 0/0/0   4/-/-   0/0/1   0/0/0
+S_trig  6.5 dchi2  80: 0/0/0   3/-/-   0/0/0   0/0/0
+S_trig  6.5 dchi2 100: 0/0/0   3/-/-   0/0/0   0/0/0
+S_trig  7.0 dchi2  40: 1/0/0   5/-/-   0/0/0   0/0/0
+S_trig  7.0 dchi2  60: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  7.0 dchi2  80: 0/0/0   3/-/-   0/0/0   0/0/0
+S_trig  7.0 dchi2 100: 0/0/0   3/-/-   0/0/0   0/0/0
+S_trig  7.5 dchi2  40: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  7.5 dchi2  60: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  7.5 dchi2  80: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  7.5 dchi2 100: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  8.0 dchi2  40: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  8.0 dchi2  60: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  8.0 dchi2  80: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  8.0 dchi2 100: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  8.5 dchi2  40: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  8.5 dchi2  60: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  8.5 dchi2  80: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  8.5 dchi2 100: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  9.0 dchi2  40: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  9.0 dchi2  60: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  9.0 dchi2  80: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig  9.0 dchi2 100: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig 10.0 dchi2  40: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig 10.0 dchi2  60: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig 10.0 dchi2  80: 0/0/0   4/-/-   0/0/0   0/0/0
+S_trig 10.0 dchi2 100: 0/0/0   4/-/-   0/0/0   0/0/0
+
+leave-one-out: control events passing all cuts but one (provisional thresholds), summed over the wfi01 control tables
+{'ok_F0': 4, 'ok_F1': 7, 'ok_F2': 5, 'ok_F3': 8, 'ok_F4': 79, 'ok_F5': 38, 'ok_F6': 20, 'ok_F7': 8, 'ok_F8': 4}
+
+('lmc', 1, 'inv'): control survivors
+        sid        mag      S   dchi2     a     th      tp  n_run  dchi2_rev  dchi2_sym  sig_ratio  S_opp_else  ap_snr  ap_ratio
+681   24393  20.700001  26.95  624.09  5.70  57.22  395.75     24     105.52      12.37       1.05        3.41   22.92      0.70
+859   34343  21.090000  26.82  542.56  5.94  57.22  119.75     74      73.53      22.30       1.78        7.14   23.67      0.72
+940   38940  21.270000  18.29  199.06  3.18  57.22  139.00      5      57.23      25.70       1.32        4.19   13.08      0.69
+1482  80015  21.799999  31.21  892.17  7.99  44.18  243.75     41      34.49      23.22       1.43        5.76   28.43      0.68
+
+### control-only threshold check tune_controls_20261212T0127Z.txt
+control-only threshold check, 2026-12-12T01:27Z
+provisional cuts: {'S_trig': 7.5, 'dchi2_min': 60.0, 'a_min': 3.0, 'n_run_min': 3, 'dchi2_rev_min': 9.0, 'dchi2_sym_min': 4.0, 'n_pre_min': 8, 'n_post_min': 8, 'th_max_cad': 64.0, 'max_gap': 2.5, 'sig_ratio_max': 2.0, 'iso_frac_max': 0.01, 'ap_snr_min': 3.0, 'ap_ratio_min': 0.35, 'ap_ratio_max': 1.5, 'n_cluster_max': 3, 'cluster_tol': 2.0, 'dchi2_drop1_min': 25.0, 'dchi2_rev_frac': 0.1, 'dchi2_sym_frac': 0.05}
+lmc d0 inv     evaluated   1126 | cumulative F0:1126 F1:630 F2:350 F3:245 F4:59 F5:16 F6:1 F7:0 F8:0
+lmc d0 invrev  evaluated   1196 | cumulative F0:1196 F1:661 F2:348 F3:245 F4:53 F5:14 F6:1 F7:0 F8:0
+lmc d0 scr     evaluated   1736 | cumulative F0:1736 F1:1004 F2:970 F3:119 F4:27 F5:27 F6:1 F7:0 F8:0
+lmc d1 inv     evaluated   1639 | cumulative F0:1639 F1:1109 F2:509 F3:403 F4:27 F5:7 F6:1 F7:1 F8:1
+lmc d1 invrev  evaluated   1678 | cumulative F0:1678 F1:1135 F2:536 F3:426 F4:78 F5:11 F6:2 F7:2 F8:2
+lmc d1 scr     evaluated   1046 | cumulative F0:1046 F1:629 F2:561 F3:100 F4:38 F5:30 F6:0 F7:0 F8:0
+m13 d0 inv     evaluated    224 | cumulative F0:224 F1:158 F2:151 F3:29 F4:6 F5:6 F6:0 F7:0 F8:0
+m13 d0 invrev  evaluated    231 | cumulative F0:231 F1:159 F2:148 F3:27 F4:7 F5:5 F6:0 F7:0 F8:0
+m13 d0 scr     evaluated    326 | cumulative F0:326 F1:121 F2:97 F3:18 F4:4 F5:2 F6:0 F7:0 F8:0
+m13 d1 inv     evaluated    178 | cumulative F0:178 F1:142 F2:116 F3:67 F4:30 F5:26 F6:1 F7:0 F8:0
+m13 d1 invrev  evaluated    173 | cumulative F0:173 F1:139 F2:101 F3:64 F4:15 F5:11 F6:0 F7:0 F8:0
+m13 d1 scr     evaluated    105 | cumulative F0:105 F1:79 F2:72 F3:30 F4:6 F5:6 F6:0 F7:0 F8:0
+
+control survivors (all cuts) on wfi01 versus (S_trig, dchi2_min); columns: lmc d0, lmc d1, m13 d0, m13 d1, each inv/invrev/scr
+S_trig  6.5 dchi2  40: 1/0/1   4/3/0   0/0/2   0/0/0
+S_trig  6.5 dchi2  60: 0/0/0   2/1/0   0/0/1   0/0/0
+S_trig  6.5 dchi2  80: 0/0/0   1/0/0   0/0/0   0/0/0
+S_trig  6.5 dchi2 100: 0/0/0   1/0/0   0/0/0   0/0/0
+S_trig  7.0 dchi2  40: 1/0/0   3/0/0   0/0/0   0/0/0
+S_trig  7.0 dchi2  60: 0/0/0   2/0/0   0/0/0   0/0/0
+S_trig  7.0 dchi2  80: 0/0/0   1/0/0   0/0/0   0/0/0
+S_trig  7.0 dchi2 100: 0/0/0   1/0/0   0/0/0   0/0/0
+S_trig  7.5 dchi2  40: 0/0/0   1/2/0   0/0/0   0/0/0
+S_trig  7.5 dchi2  60: 0/0/0   1/2/0   0/0/0   0/0/0
+S_trig  7.5 dchi2  80: 0/0/0   1/2/0   0/0/0   0/0/0
+S_trig  7.5 dchi2 100: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  8.0 dchi2  40: 0/0/0   1/2/0   0/0/0   0/0/0
+S_trig  8.0 dchi2  60: 0/0/0   1/2/0   0/0/0   0/0/0
+S_trig  8.0 dchi2  80: 0/0/0   1/2/0   0/0/0   0/0/0
+S_trig  8.0 dchi2 100: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  8.5 dchi2  40: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  8.5 dchi2  60: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  8.5 dchi2  80: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  8.5 dchi2 100: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  9.0 dchi2  40: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  9.0 dchi2  60: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  9.0 dchi2  80: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig  9.0 dchi2 100: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig 10.0 dchi2  40: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig 10.0 dchi2  60: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig 10.0 dchi2  80: 0/0/0   1/1/0   0/0/0   0/0/0
+S_trig 10.0 dchi2 100: 0/0/0   1/1/0   0/0/0   0/0/0
+
+scaled shape cut F4 (dchi2_rev >= max(9, fr*dchi2), dchi2_sym >= max(4, fs*dchi2)) at the provisional S_trig, dchi2_min; same columns
+fr 0.00 fs 0.00: 0/0/0   6/6/0   0/0/0   0/1/0
+fr 0.10 fs 0.05: 0/0/0   1/2/0   0/0/0   0/0/0
+fr 0.15 fs 0.08: 0/0/0   1/0/0   0/0/0   0/0/0
+fr 0.20 fs 0.10: 0/0/0   1/0/0   0/0/0   0/0/0
+fr 0.25 fs 0.12: 0/0/0   1/0/0   0/0/0   0/0/0
+
+leave-one-out: control events passing all cuts but one (provisional thresholds), summed over the wfi01 control tables
+{'ok_F0': 3, 'ok_F1': 7, 'ok_F2': 4, 'ok_F3': 7, 'ok_F4': 160, 'ok_F5': 49, 'ok_F6': 37, 'ok_F7': 7, 'ok_F8': 3}
+
+('lmc', 1, 'inv'): control survivors
+       sid    mag      S   dchi2     a     th     tp  n_run  dchi2_rev  dchi2_sym  sig_ratio  S_opp_else  ap_snr  ap_ratio
+940  38940  21.27  18.29  199.06  3.18  57.22  139.0      5      57.09       25.7       1.32        4.29   13.08      0.69
+
+('lmc', 1, 'invrev'): control survivors
+        sid    mag      S   dchi2     a     th      tp  n_run  dchi2_rev  dchi2_sym  sig_ratio  S_opp_else  ap_snr  ap_ratio
+1308  63752  21.90  18.35  241.11  4.13  44.18  427.75     15      35.32      14.41       1.23        7.08   15.50      0.70
+1623  89110  22.32   8.24   88.66  3.09  34.11  263.50      5       9.84       5.24       1.22        7.34    8.44      0.65
+

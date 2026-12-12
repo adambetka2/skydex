@@ -1,0 +1,4 @@
+# Roman WFI filter band edges, read from https://roman.gsfc.nasa.gov/science/WFI_technical.html on 2026-12-12 (UTC) (saved page: wfi_technical.html)
+filter,min_um,max_um,center_um,width_um
+F184,1.683,2.000,1.842,0.317
+F146,0.927,2.000,1.464,1.030

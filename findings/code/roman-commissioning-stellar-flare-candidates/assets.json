@@ -1,0 +1,100 @@
+{
+ "n_catalogue": 34,
+ "n_verified": 7,
+ "cutouts": [
+  {
+   "name": "lmc_wfi04_d1_21040",
+   "before": "lmc_wfi04_d1_21040_before.webp",
+   "difference": "lmc_wfi04_d1_21040_difference.webp",
+   "bytes": [
+    946,
+    3542
+   ],
+   "n_pre": 10,
+   "n_event": 12,
+   "diff_scale_nJy": 299.7047391395363
+  },
+  {
+   "name": "m13_wfi18_d1_5755",
+   "before": "m13_wfi18_d1_5755_before.webp",
+   "difference": "m13_wfi18_d1_5755_difference.webp",
+   "bytes": [
+    1522,
+    4288
+   ],
+   "n_pre": 10,
+   "n_event": 12,
+   "diff_scale_nJy": 98.7490722253225
+  },
+  {
+   "name": "lmc_wfi01_d1_23745",
+   "before": "lmc_wfi01_d1_23745_before.webp",
+   "difference": "lmc_wfi01_d1_23745_difference.webp",
+   "bytes": [
+    1558,
+    3626
+   ],
+   "n_pre": 10,
+   "n_event": 12,
+   "diff_scale_nJy": 337.07427193064876
+  },
+  {
+   "name": "s1092_wfi11_d0_1111",
+   "before": "s1092_wfi11_d0_1111_before.webp",
+   "difference": "s1092_wfi11_d0_1111_difference.webp",
+   "bytes": [
+    944,
+    1738
+   ],
+   "n_pre": 10,
+   "n_event": 2,
+   "diff_scale_nJy": 707.5781319170821
+  },
+  {
+   "name": "lmc_wfi18_d1_29637",
+   "before": "lmc_wfi18_d1_29637_before.webp",
+   "difference": "lmc_wfi18_d1_29637_difference.webp",
+   "bytes": [
+    944,
+    3820
+   ],
+   "n_pre": 10,
+   "n_event": 12,
+   "diff_scale_nJy": 221.99340507297663
+  },
+  {
+   "name": "s1092_wfi01_d0_1847",
+   "before": "s1092_wfi01_d0_1847_before.webp",
+   "difference": "s1092_wfi01_d0_1847_difference.webp",
+   "bytes": [
+    1106,
+    4840
+   ],
+   "n_pre": 10,
+   "n_event": 2,
+   "diff_scale_nJy": 82.3586513713451
+  },
+  {
+   "name": "m13_wfi11_d0_3973",
+   "before": "m13_wfi11_d0_3973_before.webp",
+   "difference": "m13_wfi11_d0_3973_difference.webp",
+   "bytes": [
+    1064,
+    3038
+   ],
+   "n_pre": 10,
+   "n_event": 3,
+   "diff_scale_nJy": 315.4487959104661
+  }
+ ],
+ "lightcurves": {
+  "lmc_wfi04_d1_21040": 242,
+  "m13_wfi18_d1_5755": 265,
+  "lmc_wfi01_d1_23745": 244,
+  "s1092_wfi11_d0_1111": 87,
+  "lmc_wfi18_d1_29637": 245,
+  "s1092_wfi01_d0_1847": 58,
+  "m13_wfi11_d0_3973": 267
+ },
+ "plot_points": 1408
+}
