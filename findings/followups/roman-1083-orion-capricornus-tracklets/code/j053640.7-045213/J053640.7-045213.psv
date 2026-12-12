@@ -1,0 +1,32 @@
+# version=2022
+# observatory
+! mpcCode 289
+! name Nancy Grace Roman Space Telescope
+# submitter
+! name Henry Paradiz
+# observers
+! name Nancy Grace Roman Space Telescope
+# measurers
+! name Henry Paradiz
+# telescope
+! name Nancy Grace Roman Space Telescope
+! design Three-mirror anastigmat
+! aperture 2.4
+! detector WFI H4RG-10 HgCdTe CMOS
+# software
+! astrometry Roman L4 PSF centroids registered to local F146 stars with Gaia DR3 WCS
+! photometry Roman L4 catalog PSF flux
+! objectDetection Navi Harness with GPT 6-2/6.3 Astra
+# fundingSource personal
+# comment
+! line Local candidate J053640.7-045213 (HPF36407). Unconfirmed, one observing night.
+! line Roman Program 1083, WFI08. WFI Level 2 calibration version 1.2.0.
+! line UTC midpoints. Geocentric ICRF positions from JPL Horizons, target -211, center 399.
+! line Magnitudes are AB. Roman filter names and frame counts are in remarks.
+trkSub|obsSubID|mode|stn|sys|ctr|pos1|pos2|pos3|obsTime|ra|dec|rmsRA|rmsDec|astCat|mag|rmsMag|band|exp|notes|remarks
+HPF36407|HPF36407-F062-E0001|CMO|289|ICRF_KM|399|1416233.364|-244299.792|-292661.527|2026-10-08T10:48:07.009500Z|84.17056866|-4.86862360|||Gaia3|26.791|0.2242|UNK|294.1|Z|Roman 1083 WFI08 F062 E0001, single exposure, 69.730 nJy AB
+HPF36407|HPF36407-F106-E0001|CMO|289|ICRF_KM|399|1417245.074|-243333.328|-291769.854|2026-10-08T13:28:22.584500Z|84.16988771|-4.86972102|||Gaia3|25.924|0.1364|IR|294.1|Z|Roman 1083 WFI08 F106 E0001, single exposure, 155.091 nJy AB
+HPF36407|HPF36407-F158-E0001|CMO|289|ICRF_KM|399|1417990.300|-242614.079|-291106.385|2026-10-08T15:26:57.349000Z|84.16938596|-4.87055105|||Gaia3|26.105|0.1734|IR|294.1|Z|Roman 1083 WFI08 F158 E0001, single exposure, 131.184 nJy AB
+HPF36407|HPF36407-F158-E0002|CMO|289|ICRF_KM|399|1418025.006|-242580.429|-291075.347|2026-10-08T15:32:29.356000Z|84.16936394|-4.87058415|||Gaia3|25.875|0.1456|IR|294.1|Z|Roman 1083 WFI08 F158 E0002, single exposure, 162.138 nJy AB
+HPF36407|HPF36407-F146-E0001|CMO|289|ICRF_KM|399|1418944.251|-241684.106|-290248.713|2026-10-08T17:59:24.825499Z|84.16873084|-4.87160243|||Gaia3|26.356|0.1090|IR|294.1|Z|Roman 1083 WFI08 F146 E0001, single exposure, 104.160 nJy AB
+HPF36407|HPF36407-F146-E0002|CMO|289|ICRF_KM|399|1418978.786|-241650.241|-290217.485|2026-10-08T18:04:56.833000Z|84.16870585|-4.87163524|||Gaia3|26.034|0.0900|IR|294.1|Z|Roman 1083 WFI08 F146 E0002, single exposure, 140.115 nJy AB
