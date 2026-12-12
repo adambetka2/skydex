@@ -1,6 +1,6 @@
 ---
 id: kbonus-hz-earth-like
-name: Gaia DR3 2076270655003194240
+name: KIC 10016864
 batch_count: 6
 short_description: Six Earth-sized transit signals in the habitable zones of Kepler background stars
 claim: I report six periodic transit signals of Earth-sized bodies (0.56–1.51 R⊕) in the habitable zones of five K
@@ -9,7 +9,7 @@ claim: I report six periodic transit signals of Earth-sized bodies (0.56–1.51 
   ephemeris. At MES 5.8–8.4 I cannot validate them with Kepler Bonus photometry alone, and each shows at least one
   centroid, seasonal-depth or depth-scatter inconsistency.
 claim_type: new discovery
-kind: transit-signal
+kind: exoplanet-transit-signal
 moving: false
 discoverer: Adam Betka (@adambetka2)
 discovered_date: '2026-12-07'
@@ -23,8 +23,8 @@ images:
     linear out-of-transit fit; grey, single cadences; white, 20 bins over ±2.5 transit durations. Right, single-event
     S/N of each transit in time order, with 0 and 3σ dotted. Host tiles follow the same order.
 coords:
-  ra_deg: 295.205294
-  dec_deg: 39.642039
+  ra_deg: 294.019785
+  dec_deg: 46.995143
 identifiers:
 - Gaia DR3 2076270655003194240
 - Gaia DR3 2105266765182103168
