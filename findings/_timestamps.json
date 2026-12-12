@@ -3226,6 +3226,10 @@
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
     },
+    "tyc-3134-244-1/kepler-pixels-support-pair": {
+      "at": "2026-12-12T09:30:16Z",
+      "sha": "6d1dbe5"
+    },
     "tyc-5538-1204-1/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
@@ -3461,6 +3465,9 @@
     ],
     "tyc-3134-244-1/dark-2msun-companion-confirmed-kepler-spot-signal": [
       "findings/followups/tyc-3134-244-1/assets/dark-2msun-companion-confirmed-kepler-spot-signal/kepler_4p86d.webp"
+    ],
+    "tyc-3134-244-1/kepler-pixels-support-pair": [
+      "findings/followups/tyc-3134-244-1/assets/kepler-pixels-support-pair/flicker_position.webp"
     ],
     "vultur-tess-candidates/second-transit-search": [
       "findings/followups/vultur-tess-candidates/assets/second-transit-search/ev_438342844.png",
