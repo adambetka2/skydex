@@ -1,10 +1,10 @@
 ---
 id: tess-decam-dtn0001
 name: DTN0001
-short_description: "400-700 km object beyond Neptune on a steep, nearly circular 277-year orbit"
-subtitle: "TNO candidate · a = 42.46 AU · e = 0.028 · i = 41.55 deg · TESS 2019-2026 + DECam 2018-2019"
-claim: "Candidate large trans-Neptunian object (DTN0001) found by an AI-run shift-and-stack search of NASA TESS full-frame images (2019, 2023, 2026) and recovered in archival CTIO DECam (W84) images on three nights (2018-08-01, 2018-08-04, 2019-02-19). One two-body orbit fits all six DECam positions with residuals of 0.07\" or less: a = 42.46 AU, e = 0.028, i = 41.55 deg, H ~ 4.2 (about 400-700 km)."
-claim_type: new discovery
+short_description: "Independent TESS detection of J. Gao's 400-700 km object beyond Neptune"
+subtitle: "TNO found first by J. Gao (Gaia DR4) · independent detection · a = 42.46 AU · e = 0.028 · i = 41.55 deg · TESS 2019-2026 + DECam 2018-2019"
+claim: "Independent detection of a large trans-Neptunian object that Jiapeng Gao found first in Gaia DR4 data and posted publicly on 2026-12-04. Without knowledge of his work, an AI-run shift-and-stack search of NASA TESS full-frame images found it on 2026-12-10 in images from 2019, 2023 and 2026, and recovered it in archival CTIO DECam (W84) images on three nights (2018-08-01, 2018-08-04, 2019-02-19). One two-body orbit fits all six DECam positions with residuals of 0.07\" or less: a = 42.46 AU, e = 0.028, i = 41.55 deg, H ~ 4.2 (about 400-700 km)."
+claim_type: confirmation
 status: reported
 kind: trans-neptunian-object
 moving: true
@@ -48,6 +48,9 @@ summary_rows:
   - label: known check
     value: "no known object at the DECam positions"
     dim: "JPL Small-Body Identification, 2026-12-10"
+  - label: found first
+    value: "J. Gao, Gaia DR4, posted 2026-12-04"
+    dim: "this entry: independent TESS detection, 2026-12-10"
   - label: reported
     value: "MPC, 2026-12-10, accepted for processing"
     dim: "submission 2026-12-10T17:11:48.692_0000COZP"
@@ -86,7 +89,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS; CTIO 4-m Blanco DECam: C. Zucker (2018, program 2018B-0271, PI D. Finkbeiner) and A. Walker (2019, program 2013A-9999)"
   measured_by: "Danielius Stasiulis with Claude (Anthropic)"
-  found_by: "Danielius Stasiulis with Claude (Anthropic)"
+  found_by: "Jiapeng Gao (first; Gaia DR4, public 2026-12-04); found independently in TESS by Danielius Stasiulis with Claude (Anthropic), 2026-12-10"
 data:
   survey: "NASA TESS full-frame images; CTIO 4-m Blanco DECam (W84)"
   release: "TESS FFIs via MAST; DECam InstCal via the NOIRLab Astro Data Archive"
@@ -131,6 +134,8 @@ DECam (W84) positions, Gaussian PSF fits on the InstCal images with each image's
 ## Confidence
 Claude's estimate is about 99% that the object is real. This is a judgment, not a computed probability. It rests on two independent data sets, TESS and DECam, agreeing on one orbit. The orbit comes from a short arc and needs new observations.
 
+Update 2026-12-12: Jiapeng Gao's independent Gaia DR4 detections (2014-2020) and archival photographic plates (back to 1954) confirm that the object is real. His much longer arc supersedes the orbit on this page.
+
 ## Left out
 - The TESS positions were not reported to the MPC, because TESS pixels are 21" wide.
 - Colours are not quoted yet. The g and Y zero points look wrong in this reddened field near the Galactic plane: field stars show the same blue offset.
@@ -146,3 +151,4 @@ DECam: InstCal images from the NOIRLab Astro Data Archive (programs 2018B-0271 a
 
 ## Corrections
 - 2026-12-10: first posting.
+- 2026-12-12: credit corrected. After posting this page, I learned that Jiapeng Gao found this object first, in Gaia DR4 data, and posted it publicly on GitHub on 2026-12-04 (github.com/Gaojiapeng/gaia_dr4_tno_search), six days before this page. The discovery is his. My search found the object independently in TESS images, without knowing of his work, so this entry is now an independent confirmation: the claim, claim type, summary and credit are updated. His orbit, from Gaia (2014-2020), DECam (2013-2019) and photographic plates back to 1954, supersedes the short-arc orbit above. The TESS detections from 2023 and 2026 are, as far as I know, the only ones after 2020. My known-object check of 2026-12-10 searched catalogues only, not public code repositories, which is why it missed his report.
