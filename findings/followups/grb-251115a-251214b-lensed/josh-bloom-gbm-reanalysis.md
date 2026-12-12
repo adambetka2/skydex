@@ -3,7 +3,7 @@ parent: grb-251115a-251214b-lensed
 id: josh-bloom-gbm-reanalysis
 title: "GRB 251115A / 251214B lensing claim: comments and a GBM-vs-GBM reanalysis"
 kind: follow-up
-author: "Josh Bloom (UC Berkeley)"
+author: "Josh Bloom"
 date: "2026-12-11"
 summary: >-
   Independent Fermi GBM-vs-GBM reanalysis and review comments: within GBM, GRB 251214B is consistent with a
@@ -30,7 +30,7 @@ evidence:
     value: "Short HST/WFC3 or JWST/NIRCam DDT exposure for lensed host counter-image + Keck spectrum before Sun gap (~1 mo)"
 ---
 
-*Submitted verbatim with permission from Josh Bloom's PDF note (`grb-251115A-251214B-comments-and-gbm-reanalysis.pdf`, 11 December 2026).*
+*Submitted verbatim with permission from Josh Bloom (UC Berkeley) (`grb-251115A-251214B-comments-and-gbm-reanalysis.pdf`, 11 December 2026).*
 
 This is a big result if it holds up. Part 1 gives my comments so far on the [SkyDex post](https://skydex.org/grb-251115a-251214b-lensed); I am still reading. Part 2 is an independent test using Fermi GBM data for both bursts. Within GBM, GRB 251214B is consistent with a fainter copy of GRB 251115A: one spectral shape fits both bursts, and the flux ratio is 2.75 (2.56–2.98) with no significant trend in energy.
 
@@ -111,6 +111,8 @@ The raw count ratio with all detectors is 4.2, because 251115A has more detector
 
 GRB 251214B scaled up by the fitted ratio overlays GRB 251115A in both bands that carry signal, and the residuals scatter like noise.
 
+![GBM light curves overlaid (NaI n6+n7+n8 vs n3+n4, 256 ms bins): 8–50 keV (p = 0.05), 50–300 keV (p = 0.57), and 300–1000 keV (no burst signal in either event).](findings/assets/followups/grb-251115a-251214b-lensed/josh-bloom-gbm-reanalysis/fig1_gbm_light_curves_by_band.webp)
+
 | Band | Flux ratio, all detectors | Flux ratio, n8 vs n4 | Same-shape test, 256 ms bins | Correlation r | r expected for identical shapes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 8–50 keV | 2.77 (2.55–3.03) | 2.86 (2.59–3.16) | deviance 80.0 for 61 dof, p = 0.05 | 0.75 | 0.79 (0.75–0.83) |
@@ -131,9 +133,13 @@ Lensing predicts a stretch of exactly 1. The errors come from 400 simulations of
 
 **Finer energy split.** In four bands from 8 to 300 keV the flux ratio scatters between 2.3 and 3.9. A constant ratio fits with χ² = 5.8 for 3 dof (p = 0.12). Split further by pulse, eight cells give χ² = 5.7 for 7 dof (p = 0.58). The 8–300 keV ratio is 3.06 (2.82–3.36) in pulse 1 and 2.78 (2.45–3.20) in pulse 2.
 
+![Flux ratio by energy band, whole burst (ratio of GBM counts, corrected for each burst's detector response) vs joint spectral fit (2.74) and SkyDex post (2.64 ± 0.23).](findings/assets/followups/grb-251115a-251214b-lensed/josh-bloom-gbm-reanalysis/fig2_flux_ratio_by_energy_band.webp)
+
 ### Joint spectral fits
 
 One shared spectral shape, with only the normalization free, fits both bursts as well as separate shapes do. This is the deciding step, and it does not reject lensing.
+
+![One spectral shape fits both bursts: shared Band model (Epeak 41 keV, α −0.82, β −2.17, p = 0.56), only the normalization differs.](findings/assets/followups/grb-251115a-251214b-lensed/josh-bloom-gbm-reanalysis/fig3_joint_spectral_fit_band_model.webp)
 
 **Whole burst** (251115A: T0 − 0.5 to +12.0 s; 251214B: T0 − 1.1 to +11.4 s, the same interval after the −0.60 s shift)
 
