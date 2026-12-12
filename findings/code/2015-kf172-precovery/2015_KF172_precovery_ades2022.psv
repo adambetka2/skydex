@@ -1,0 +1,47 @@
+# version=2022
+# observatory
+! mpcCode W84
+# submitter
+! name N. V. Sharma
+# observers
+! name David Herrera
+! name Cesar Fuentes
+! name David James
+! name Armin Rest
+! name Mitch McNanna
+! name Allison Hughes
+! name Alfredo Zenteno
+! name Scott Sheppard
+! name Clecio Bom
+! name Ani Chiti
+! name Kathy Vivas
+! name Nora Sherman
+! name Laurella Marin
+# measurers
+! name N. V. Sharma
+# telescope
+! design Reflector
+! aperture 4.0
+! detector CCD
+! fRatio 2.7
+! name Blanco 4m + DECam (NOIRLab Archival InstCal)
+# software
+! astrometry Gaia-DR3 PM-propagated (J2016.0 to epoch) PSF centroid
+! photometry DECam InstCal MAGZERO (PS1_DR1 / Gaia-DR3 checked) circular aperture
+# comment
+! line Archival DECam (W84) precovery/recovery astrometry for 2015 KF172 (K15KH2F).
+! line Extends 2-opp (2015,2018) MPC arc to 8 oppositions (2015-2023, 7.91 yr).
+! line Gaia-DR3 PM-propagated WCS (J2016.0 to epoch); 8-planet N-body RMS_1D=0.190 as.
+! line Original NOIRLab DECam proposals: 2013B-0536, 2016B-0301, 2019A-0305, 2019B-0323,
+! line 2020B-0300.
+provID      |stn|mode|obsTime                 |ra         |dec        |rmsRA|rmsDec|astCat|mag  |rmsMag|band|photCat|notes|remarks
+2015 KF172  |W84|CCD |2016-05-01T04:42:11.62Z |226.1560005|-24.0393412| 0.05|  0.05|Gaia3 |23.47|  0.06|w   |PS1_DR1|     |DECam exp=538386 S4 VR 100s prop=2013B-0536 SNR=17.2
+2015 KF172  |W84|CCD |2016-05-01T04:44:20.04Z |226.1559853|-24.0393347| 0.05|  0.05|Gaia3 |23.41|  0.06|w   |PS1_DR1|     |DECam exp=538387 S4 VR 100s prop=2013B-0536 SNR=18.2
+2015 KF172  |W84|CCD |2017-01-27T08:29:59.74Z |227.4196111|-24.3298178| 0.05|  0.05|Gaia3 |23.93|  0.11|w   |PS1_DR1|     |DECam exp=613520 N11 VR 150s prop=2016B-0301 SNR=9.7
+2015 KF172  |W84|CCD |2017-01-27T08:32:59.01Z |227.4196243|-24.3298799| 0.05|  0.05|Gaia3 |23.86|  0.10|w   |PS1_DR1|     |DECam exp=613521 N11 VR 150s prop=2016B-0301 SNR=10.4
+2015 KF172  |W84|CCD |2019-06-10T00:48:15.10Z |227.6011709|-24.7903761| 0.05|  0.05|Gaia3 |22.80|  0.12|i   |PS1_DR1|     |DECam exp=864373 N15 i 90s prop=2019A-0305 SNR=9.2
+2015 KF172  |W84|CCD |2019-08-18T00:56:00.40Z |227.2223699|-24.6104021| 0.06|  0.06|Gaia3 |23.31|  0.15|r   |PS1_DR1|     |DECam exp=887782 N23 r 95s prop=2019B-0323 SNR=7.2
+2015 KF172  |W84|CCD |2021-06-09T23:45:52.45Z |228.9735509|-25.3863665| 0.05|  0.05|Gaia3 |23.61|  0.05|w   |PS1_DR1|     |DECam exp=1008831 N6 VR 500s prop=2020B-0300 SNR=22.5
+2015 KF172  |W84|CCD |2021-06-10T03:45:56.47Z |228.9712883|-25.3857346| 0.05|  0.05|Gaia3 |23.56|  0.05|w   |PS1_DR1|     |DECam exp=1008853 N6 VR 650s prop=2020B-0300 SNR=27.4
+2015 KF172  |W84|CCD |2022-05-11T03:35:32.27Z |230.1189800|-25.7913228| 0.05|  0.05|Gaia3 |22.67|  0.12|i   |PS1_DR1|     |DECam exp=1094232 N3 i 90s prop=2019A-0305 SNR=9.1
+2015 KF172  |W84|CCD |2023-04-16T07:41:07.69Z |231.2059998|-26.1494622| 0.08|  0.08|Gaia3 |23.73|  0.21|r   |PS1_DR1|     |DECam exp=1195060 N26 r 90s prop=2019A-0305 SNR=5.3
