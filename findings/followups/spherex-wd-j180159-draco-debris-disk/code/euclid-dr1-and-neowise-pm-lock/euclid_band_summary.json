@@ -1,0 +1,119 @@
+{
+  "target": {
+    "name": "WISEA J180159.88+723239.6",
+    "gaia_dr4_id": "2266816879074358272",
+    "ra_g4_deg": 270.499607119069,
+    "dec_g4_deg": 72.544305056444,
+    "epoch_g4_yr": 2017.5,
+    "pmra_g4_masyr": 2.732,
+    "pmdec_g4_masyr": -40.63,
+    "teff_wd_k": 16235.0,
+    "dist_pc": 190.4
+  },
+  "euclid_tile": 102162571,
+  "euclid_date_utc": "2025-08-09",
+  "euclid_epoch_yr": 2025.605,
+  "euclid_band_centroids": {
+    "VIS": {
+      "date_obs": "2025-08-09T12:02:30",
+      "dra_from_g4_as": 0.0249,
+      "ddec_from_g4_as": -0.3198,
+      "sep_from_g4_as": 0.3208,
+      "ee_03_over_12": 0.8875,
+      "ee_06_over_12": 0.9622
+    },
+    "NIR-Y": {
+      "date_obs": "2025-08-09T11:15:05",
+      "dra_from_g4_as": 0.0331,
+      "ddec_from_g4_as": -0.3187,
+      "sep_from_g4_as": 0.3204,
+      "ee_03_over_12": 0.6036,
+      "ee_06_over_12": 0.9278
+    },
+    "NIR-J": {
+      "date_obs": "2025-08-09T11:14:55",
+      "dra_from_g4_as": 0.0202,
+      "ddec_from_g4_as": -0.3162,
+      "sep_from_g4_as": 0.3168,
+      "ee_03_over_12": 0.5617,
+      "ee_06_over_12": 0.9129
+    },
+    "NIR-H": {
+      "date_obs": "2025-08-09T11:14:53",
+      "dra_from_g4_as": 0.0159,
+      "ddec_from_g4_as": -0.3195,
+      "sep_from_g4_as": 0.3199,
+      "ee_03_over_12": 0.4939,
+      "ee_06_over_12": 0.8626
+    }
+  },
+  "uncatalogued_wing_source": {
+    "sep_from_wd_as": 1.6,
+    "dx_px": 16,
+    "dy_px": 1,
+    "direction": "West",
+    "vis_ujy_mirror_sub": 0.261,
+    "y_ujy_mirror_sub": 0.366,
+    "j_ujy_mirror_sub": 0.315,
+    "h_ujy_mirror_sub": 0.366,
+    "h_ab_approx": 24.99,
+    "vis_ab_approx": 25.36,
+    "ratio_vs_wd_h": 0.0044
+  },
+  "prior_work_catalog": {
+    "bibcode": "2024A&A...688A.168M",
+    "authors": "Madurga Favieres et al. (2024)",
+    "vizier_table": "J/A+A/688/A168/table3",
+    "recno": 7438,
+    "sep_arcsec": 0.061,
+    "final_excess": "Color+Mag",
+    "sptype_in_catalog": "No",
+    "chiW1": 39.49,
+    "chiW2": 50.41,
+    "sigmaW12": 7.72
+  },
+  "parent_opt_wise_sed": [
+    {
+      "band": "PS1_g",
+      "wl_um": 0.481,
+      "flux_ujy": 347.91,
+      "err_ujy": 6.87
+    },
+    {
+      "band": "PS1_r",
+      "wl_um": 0.617,
+      "flux_ujy": 269.22,
+      "err_ujy": 0.96
+    },
+    {
+      "band": "PS1_i",
+      "wl_um": 0.752,
+      "flux_ujy": 209.48,
+      "err_ujy": 0.61
+    },
+    {
+      "band": "PS1_z",
+      "wl_um": 0.866,
+      "flux_ujy": 167.27,
+      "err_ujy": 0.8
+    },
+    {
+      "band": "PS1_y",
+      "wl_um": 0.962,
+      "flux_ujy": 145.98,
+      "err_ujy": 3.83
+    },
+    {
+      "band": "CatWISE_W1",
+      "wl_um": 3.3526,
+      "flux_ujy": 141.88,
+      "err_ujy": 2.48
+    },
+    {
+      "band": "CatWISE_W2",
+      "wl_um": 4.6028,
+      "flux_ujy": 135.95,
+      "err_ujy": 2.5
+    }
+  ]
+}
