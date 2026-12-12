@@ -2862,6 +2862,10 @@
       "at": "2026-12-12T06:29:58Z",
       "sha": "71d3f38"
     },
+    "grb-251115a-251214b-lensed/vlt-uvot-astrometry-sie-audit": {
+      "at": "2026-12-12T07:44:03Z",
+      "sha": "95f7f2f"
+    },
     "grb-251115a-251214b-lensed/wep-fors2-lens-group-audit": {
       "at": "2026-12-12T06:35:58Z",
       "sha": "f1020ce"
@@ -3262,6 +3266,9 @@
     ],
     "grb-251115a-251214b-lensed/spectral-lightcurve-xray-audit": [
       "findings/followups/grb-251115a-251214b-lensed/assets/spectral-lightcurve-xray-audit/fig_lc_spec.webp"
+    ],
+    "grb-251115a-251214b-lensed/vlt-uvot-astrometry-sie-audit": [
+      "findings/followups/grb-251115a-251214b-lensed/assets/vlt-uvot-astrometry-sie-audit/fig_vlt_uvot_sie_audit.webp"
     ],
     "roman-1020-kbo-candidates/binary-candidate": [
       "findings/followups/roman-1020-kbo-candidates/assets/binary-candidate/sh-r1020-007_stack.webp"
