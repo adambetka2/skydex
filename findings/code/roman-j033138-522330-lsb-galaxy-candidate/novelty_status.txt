@@ -1,0 +1,6 @@
+known-object list of the field (a03_known.py, 5465 rows; controls in work/dwarfgal/known/known_summary.csv): checked
+NED TAP cone: checked (control NGC1433: 5 objects, nearest NGC 1433:[LME2024] 044) 2026-12-12T04:12:43+00:00
+SIMBAD TAP cone: checked via https://simbad.harvard.edu/simbad/sim-tap/sync (control NGC1433: 3 objects, first [LB2005] NGC  1433 X1) 2026-12-12T04:12:43+00:00
+VizieR (CfA mirror) cone in 16 dwarf/LSB catalogues: checked (control NGC1433 in the 50 Mpc Galaxy Catalog: found) 2026-12-12T04:12:43+00:00
+HyperLEDA: NOT CHECKED, the service refused the scripted request (control query for NGC 1316 returned HTTP 403) 2026-12-12T04:12:45+00:00
+Skydex index (81727 positions, rebuilt now): checked, 30 arcsec; control on the first indexed position returned 3 line(s); candidate matches: 3 query position(s), radius 30.0 arcsec: 0 match(es) in 0 Skydex finding(s)  2026-12-12T04:13:37+00:00
